@@ -11,7 +11,9 @@
   <a href="#run-locally">Run locally</a>
 </p>
 
-[![ApexGrid home page featuring Lewis Hamilton, the Silverstone circuit and the next Grand Prix](docs/screenshots/home.png)](https://apexgrid-topaz.vercel.app/)
+[![Lewis Hamilton and the Ferrari SF-26 under the floodlights, with the next race and calendar](docs/screenshots/home.png)](https://apexgrid-topaz.vercel.app/)
+
+Choose a portrait on the homepage to switch drivers. Select the car to open its team in the **3D Garage**, the circuit to see its layout and records, or **Race Weekend** for the next session times. The car images show the team’s 2026 livery and may carry the other driver’s number.
 
 ## A lap around Bahrain
 
@@ -116,4 +118,4 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
 - [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
 - The [driver directory](src/Grid.jsx), [driver profiles](src/DriverProfile.jsx), [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
-- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.
+- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The floodlit circuit backdrop, four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

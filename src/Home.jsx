@@ -1,10 +1,12 @@
-import { TeamIndex } from "./Lineup";
+import { TeamIndex, RacingSuit, TeamMark, Livery } from "./Lineup";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  RefreshCw,
+  Trophy,
+  ArrowUp,
+  CalendarRange,
   ChevronLeft,
   ChevronRight,
   CalendarDays,
@@ -12,18 +14,9 @@ import {
   Rotate3d,
   X,
 } from "lucide-react";
-import {
-  useApp,
-  Save,
-  Name,
-  DriverArt,
-  Flag,
-  Track,
-  Countdown,
-  Tabs,
-  Table,
-} from "./ui";
+import { useApp, Save, Name, Flag, Track, Countdown, Tabs, Table } from "./ui";
 import { country, season, last, when, weekend, pad, color } from "./api";
+import { grid } from "./cars";
 import news from "./news.json";
 import { layouts, preload } from "./spotlight.json";
 
@@ -129,7 +122,7 @@ export function Hero() {
         if (Math.abs(dx) > 64) step(dx < 0 ? 1 : -1);
       }}
     >
-      <div className="posterStage wrap">
+      <div className="spotStage wrap">
         <div className="posterNumber" aria-hidden="true" key={"no" + id}>
           {info.number}
         </div>
@@ -137,7 +130,7 @@ export function Hero() {
           className="posterDriver"
           key={id}
           src={"/studio/" + id + ".webp"}
-          alt=""
+          alt={info.name}
           fetchPriority="high"
           draggable="false"
         />
@@ -155,6 +148,7 @@ export function Hero() {
             {country(info.country)}
             <i />
             <Link to={"/constructors/" + team}>
+              <TeamMark key={team} team={team} />{" "}
               {app?.db?.teams[team]?.name || "Ferrari"}
             </Link>
           </div>
@@ -165,15 +159,57 @@ export function Hero() {
             {app && <Save to={path} label={info.name} />}
           </div>
         </div>
-        <Link className="circuitMark" to={"/circuits/" + c.id}>
-          <TrackGraphic circuit={c} />
-          <span>Home circuit</span>
-          <strong>
-            {c.short}
-            <ArrowUpRight size={18} />
-          </strong>
+        <Link
+          to={"/garage?team=" + team}
+          className="spotCar"
+          title={"2026 " + grid[team][0] + " · Open 3D Garage"}
+          aria-label={"See the 2026 " + grid[team][0] + " in 3D Garage"}
+        >
+          <Livery key={team} team={team} />
+          <span>
+            <Rotate3d size={15} /> {grid[team][0]} · 3D Garage{" "}
+            <ArrowUpRight size={15} />
+          </span>
         </Link>
+        <div className="spotRecords">
+          <button
+            className="careerReadout"
+            title="Show next career statistic"
+            onClick={() => stat((metric + 1) % records.length)}
+          >
+            <span>
+              <Trophy size={17} />
+              {records[metric][0]}
+              <ChevronRight size={16} />
+            </span>
+            <b aria-live="polite" key={metric + id}>
+              {records[metric][1].toLocaleString("en-US")}
+            </b>
+            <i aria-hidden="true">
+              {records.map(([name], n) => (
+                <i key={name} className={metric === n ? "on" : ""} />
+              ))}
+            </i>
+          </button>
+          <Link className="circuitMark" to={"/circuits/" + c.id}>
+            <TrackGraphic circuit={c} />
+            <div>
+              <span>Home circuit</span>
+              <strong>
+                {c.short} <ArrowUpRight size={16} />
+              </strong>
+            </div>
+          </Link>
+        </div>
         <div className="spotFooter">
+          <button
+            className="spotArrow"
+            disabled={!app}
+            aria-label="Previous slide"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft size={19} />
+          </button>
           <div className="spotChoices">
             {lineup.map((key, i) => (
               <button
@@ -190,43 +226,19 @@ export function Hero() {
                 />
               </button>
             ))}
-            <Link to="/drivers" aria-label="All drivers">
-              All
-            </Link>
           </div>
-          <div className="spotPager">
-            <button
-              disabled={!app}
-              aria-label="Previous slide"
-              onClick={() => step(-1)}
-            >
-              <ChevronLeft size={19} />
-            </button>
-            <span>
-              {pad(index + 1)} <i>/</i> <small>{pad(lineup.length)}</small>
-            </span>
-            <button
-              disabled={!app}
-              aria-label="Next slide"
-              onClick={() => step(1)}
-            >
-              <ChevronRight size={19} />
-            </button>
-          </div>
+          <button
+            className="spotArrow"
+            disabled={!app}
+            aria-label="Next slide"
+            onClick={() => step(1)}
+          >
+            <ChevronRight size={19} />
+          </button>
+          <Link to="/drivers">
+            All drivers <ArrowUpRight size={16} />
+          </Link>
         </div>
-        <button
-          className="careerReadout"
-          title="Show next career statistic"
-          onClick={() => stat((metric + 1) % records.length)}
-        >
-          <span>
-            {records[metric][0]}
-            <RefreshCw size={15} />
-          </span>
-          <b aria-live="polite" key={metric + id}>
-            {records[metric][1].toLocaleString("en-US")}
-          </b>
-        </button>
       </div>
     </section>
   );
@@ -394,7 +406,7 @@ function Directory() {
       <div className="covers">
         {doors.map(([name, url], i) => (
           <Link className="cover" key={url} to={"/" + url}>
-            <img alt="" src={"/studio/edition-" + i + ".webp"} />
+            <img alt="" loading="lazy" src={"/studio/edition-" + i + ".webp"} />
             <h3>{name}</h3>
             <ArrowUpRight size={22} />
           </Link>
@@ -404,20 +416,42 @@ function Directory() {
   );
 }
 function Agenda() {
-  const { db, next, now } = useApp(),
+  const { db, now } = useApp(),
     [offset, shift] = useState(0);
   const all = db.seasons[season].races.filter(
     (r) => !r.cancelled && when(r) > now,
   );
   if (!all.length) return null;
-  const x = Math.min(offset, Math.max(0, all.length - 3));
+  const x = Math.min(offset, Math.floor((all.length - 1) / 3) * 3);
   return (
     <section className="wrap featureShelf">
       <SectionTitle
         title="Upcoming races"
         link="/calendar"
         action="Full calendar"
-      />
+      >
+        {" "}
+        {all.length > 3 && (
+          <div className="pager">
+            <button
+              className="round"
+              disabled={!x}
+              aria-label="Previous races"
+              onClick={() => shift(Math.max(0, x - 3))}
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              className="round"
+              aria-label="Later races"
+              disabled={x + 3 >= all.length}
+              onClick={() => shift(x + 3)}
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        )}
+      </SectionTitle>
       <div className="raceRoll">
         {all.slice(x, x + 3).map((r) => (
           <Link key={r.round} to={"/calendar/" + r.year + "/" + r.round}>
@@ -426,32 +460,15 @@ function Agenda() {
                 <Flag code={r.country} /> Round {pad(r.round)}
               </div>
               <h3>{r.name.replace("Grand Prix", "GP")}</h3>
-              <small>{weekend(r)}</small>
+              <small>
+                <CalendarDays size={15} />
+                {weekend(r)}
+              </small>
             </div>
             <Track r={r} />
           </Link>
         ))}
       </div>
-      {all.length > 3 && (
-        <div className="pager">
-          <button
-            className="round"
-            disabled={!x}
-            aria-label="Previous races"
-            onClick={() => shift(Math.max(0, x - 3))}
-          >
-            <ChevronLeft />
-          </button>
-          <button
-            className="round"
-            aria-label="Later races"
-            disabled={x + 3 >= all.length}
-            onClick={() => shift(x + 3)}
-          >
-            <ChevronRight />
-          </button>
-        </div>
-      )}
     </section>
   );
 }
@@ -467,9 +484,9 @@ function Standings() {
   if (!id) return null;
   const url = (team ? "/constructors/" : "/drivers/") + id;
   return (
-    <section className="wrap featureShelf">
+    <section className="boardSection">
       <SectionTitle
-        title={"Championship standings"}
+        title="Standings"
         link={"/standings?year=" + year + "&view=" + tab}
         action="Full standings"
       />
@@ -500,19 +517,26 @@ function Standings() {
               ])}
           />
         </div>
-        <Link className="leaderImage" key={id} to={url}>
-          <img
-            src={"/photos/" + (team ? "team-" : "") + id + ".webp"}
-            alt=""
-            loading="lazy"
-          />
+        <Link
+          className="leaderImage"
+          key={id}
+          to={url}
+          style={{ "--team": color(team ? id : leader.team) }}
+        >
+          {team ? (
+            <Livery team={id} />
+          ) : (
+            <RacingSuit driver={db.drivers[id]} side={1} loading="lazy" />
+          )}
           <div>
             <span>
-              {year} {year === last ? "World Champion" : "Championship Leader"}
+              <Trophy size={16} /> {year}{" "}
+              {year === last ? "World Champion" : "Championship Leader"}
             </span>
             <h3>{db[team ? "teams" : "drivers"][id].name}</h3>
             <small>
-              {leader.wins} wins &nbsp; · &nbsp; {leader.points} points
+              {leader.wins} {leader.wins === 1 ? "win" : "wins"} &nbsp; · &nbsp;{" "}
+              {leader.points} points
             </small>
           </div>
         </Link>
@@ -539,9 +563,12 @@ function DriverGallery() {
               key={d.id}
               style={{ "--team": color(entry.team) }}
             >
-              <DriverArt id={d.id} team={entry.team} />
+              <b aria-hidden="true">{entry.number}</b>
+              <RacingSuit driver={db.drivers[d.id]} side={1} loading="lazy" />
               <div>
-                <small>{db.teams[entry.team]?.name}</small>
+                <small>
+                  <TeamMark team={entry.team} /> {db.teams[entry.team]?.name}
+                </small>
                 <h3>{db.drivers[d.id].name}</h3>
               </div>
             </Link>
@@ -576,20 +603,27 @@ function News() {
       .catch(() => {});
   }, []);
   return (
-    <section className="featureShelf wrap">
+    <section className="newsSection">
       <SectionTitle title="Latest news" />
       <div className="journal">
-        {stories.slice(0, 3).map(([title, url, d]) => (
+        {stories.slice(0, 3).map(([title, url, d], i) => (
           <a href={url} target="_blank" rel="noreferrer" key={url}>
-            <small>
-              {url.includes("espn.com") ? "ESPN" : "Autosport"} ·{" "}
-              {new Date(d).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
-            </small>
-            <h3>{title}</h3>
+            <img
+              alt=""
+              loading="lazy"
+              src={"/img/" + ["wide-0", "story1", "story2"][i] + ".webp"}
+            />
+            <div>
+              <small>
+                {url.includes("espn.com") ? "ESPN" : "Autosport"} ·{" "}
+                {new Date(d).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </small>
+              <h3>{title}</h3>
+            </div>
             <ArrowUpRight size={21} />
           </a>
         ))}
@@ -642,8 +676,11 @@ export default function Home() {
       <Hero />
       <NextRace />
       <Agenda />
+      <div className="homeReport wrap featureShelf">
+        <Standings />
+        <News />
+      </div>
       <Directory />
-      <Standings />
       <Studio />
       <DriverGallery />
       <section className="featureShelf wrap">
@@ -655,7 +692,14 @@ export default function Home() {
         <TeamIndex ids={["mclaren", "aston-martin", "ferrari"]} />
       </section>
       <Technical />
-      <News />
+      <div className="homeEnd wrap">
+        <Link to="/calendar">
+          <CalendarRange size={18} /> {season} race calendar
+        </Link>
+        <button onClick={() => window.scrollTo({ top: 0 })}>
+          Back to top <ArrowUp size={17} />
+        </button>
+      </div>
     </div>
   );
 }

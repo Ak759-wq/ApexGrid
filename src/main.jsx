@@ -28,12 +28,12 @@ import { get, refresh, season, norm, when, shortDate } from "./api";
 import Home, { Hero } from "./Home";
 import "./style.css";
 import "./sections.css";
-import "./home.css";
 import "./edition.css";
 import "./paddock.css";
 import "./lineup.css";
 import "./drivers.css";
 import "./profile.css";
+import "./home.css";
 const routes = {
   teams: lazy(() => import("./Teams")),
   calendar: lazy(() =>

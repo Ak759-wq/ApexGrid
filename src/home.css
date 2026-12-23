@@ -1,807 +1,994 @@
+/* Home masthead and driver feature */
+header.landingNav {
+  background: #090a0ef5;
+  border-bottom: 1px solid #ffffff18;
+}
+.landingNav .routeLink:focus-visible {
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+.landingNav .actions .avatar {
+  border-radius: 9px;
+}
+.landingNav .actions .avatar:hover {
+  background: #ffdadd;
+}
 .front {
-  --rail: clamp(52px, 5.4vw, 100px);
   --gap: clamp(16px, 1.5vw, 30px);
-  --bright: #ffcf2e;
+  --rail: clamp(44px, 4.35vw, 84px);
+  --sun: #ffda59;
+  --edge: 1px solid #ffffff1f;
   background: #090a0e;
-  color: #fff;
+  color: white;
   overflow: clip;
 }
-.poster {
-  --sun: #ffd329;
-  --h: clamp(660px, 49.3vw, 955px);
-  --wash: #961024;
-  --flare: #ef3245;
-  --twilight: #344f66;
-  isolation: isolate;
+.front :is(h1, h2, h3) {
+  font-family: ArchivoWide, sans-serif;
+  margin: 0;
+  letter-spacing: -0.038em;
+  text-transform: none;
+  line-height: 1.09;
+}
+.front :is(a, button):hover {
+  color: white;
+}
+.front .poster {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
-  background:
-    linear-gradient(
-      0deg,
-      #0a111b78 0%,
-      transparent 34%,
-      transparent 82%,
-      #0e081445
-    ),
-    radial-gradient(ellipse at 88% 115%, var(--twilight), transparent 43%),
-    radial-gradient(ellipse at 28% 110%, #172c3a 1%, transparent 43%),
-    radial-gradient(ellipse 43% 65% at 68% 4%, var(--flare), transparent 99%),
-    radial-gradient(
-      ellipse 85% 85% at 39% 15%,
-      var(--wash) 10%,
-      transparent 92%
-    ),
-    #0b0d15;
-}
-.livery-red-bull {
-  --wash: #14215a;
-  --flare: #4462da;
-  --twilight: #263551;
+  padding-top: var(--navH);
+  --hue: 0deg;
+  --accent: #ff3745;
+  background: #0b090d;
 }
 .livery-mclaren {
-  --wash: #762000;
-  --flare: #f37417;
-  --twilight: #3f4651;
+  --hue: 34deg;
+  --accent: #ff902e;
 }
-.poster:before {
-  content: "";
+.livery-red-bull {
+  --hue: 230deg;
+  --accent: #5096ff;
+}
+.front .poster:before,
+.front .poster:after {
   position: absolute;
-  inset: 0;
-  background: url(/studio/grain.svg);
-  opacity: 0.075;
+  inset: var(--navH) 0 0;
+  content: "";
   pointer-events: none;
+  z-index: -2;
 }
-.posterStage {
-  isolation: isolate;
-  height: var(--h);
+.front .poster:before {
+  background: url(/studio/floodlights.webp) 50% 47% / cover no-repeat;
+  filter: hue-rotate(var(--hue));
+}
+.front .poster:after {
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #090a0e 0%, #090a0e50 19%, transparent 50%),
+    linear-gradient(
+      90deg,
+      #090a0eef 0%,
+      #0a090db0 24%,
+      #16060816 49%,
+      #090a0e11 66%,
+      #0809109c 83%,
+      #090a0eac
+    ),
+    linear-gradient(180deg, #0b0b0f80, transparent 25%);
+}
+.spotStage {
   position: relative;
-  display: flex;
-  align-items: center;
+  isolation: isolate;
+  container-type: inline-size;
+  height: clamp(525px, 39.2vw, 744px);
 }
 .posterNumber {
   position: absolute;
-  left: 50%;
-  top: 10%;
-  transform: translateX(-50%) scaleX(1.15);
-  font:
-    810 calc(var(--h) * 0.68)/0.98 ArchivoWide,
-    sans-serif;
-  font-variation-settings: "wdth" 125;
   z-index: -3;
-  letter-spacing: -0.09em;
-  padding-right: 0.09em;
-  background: linear-gradient(180deg, #fff2 0%, #fff4 56%, #fff0 85%);
-  background-clip: text;
-  color: transparent;
+  left: 55%;
+  top: -3%;
+  transform: translateX(-54%) skew(-11deg);
+  font:
+    900 33cqw/1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.083em;
+  font-variation-settings: "wdth" 125;
+  color: #ffffff20;
+  -webkit-text-stroke: 1.5px #ffffff55;
+  mask-image: linear-gradient(#000 29%, transparent 95%);
 }
 .posterDriver {
   position: absolute;
-  z-index: -2;
-  top: calc(var(--navH) + 4px);
-  height: calc((var(--h) - var(--navH)) * 1.12);
+  top: 3%;
+  height: 111%;
+  max-width: none;
   width: auto;
-  left: 50.8%;
+  left: 56%;
   transform: translateX(-50%);
+  mask-image: linear-gradient(black 66%, transparent 86%);
+  filter: drop-shadow(0 0 28px #18020a60);
   pointer-events: none;
-  animation: arrive 0.46s ease-out;
-  filter: drop-shadow(0 10px 34px #10001140);
+  z-index: -2;
 }
-.posterStage:after {
-  content: "";
+.spotCar {
   position: absolute;
-  inset: auto -40vw 0;
-  height: 26%;
-  z-index: -1;
-  background: linear-gradient(transparent, #070c1390);
-  pointer-events: none;
+  bottom: 3%;
+  width: 57%;
+  right: 1.5%;
+  filter: drop-shadow(0 11px 8px #000a);
+}
+.spotCar:hover .livery {
+  transform: translateY(-3%);
 }
 .spotCopy {
-  position: relative;
-  z-index: 2;
-  padding-top: 2%;
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+}
+.spotTeam,
+.spotTeam a,
+.spotActions,
+.spotFooter,
+.spotChoices,
+.spotFooter a,
+.spotArrow,
+.circuitMark,
+.circuitMark strong,
+.careerReadout span,
+.overline,
+.profileLink,
+.studioActions,
+.studioActions > *,
+.raceLabel,
+.raceDetails,
+.raceDetails span,
+.raceTitle h2,
+.raceSummary,
+.raceInfo,
+.scheduleLink,
+.sectionLine,
+.sectionLine a,
+.pager,
+.roundName,
+.raceRoll small,
+.homeEnd,
+.homeEnd > * {
+  display: flex;
+  align-items: center;
 }
 .overline,
 .raceLabel,
 .roundName,
+.finish,
 .leaderImage span,
-.journal small,
+.journal small {
+  font-size: clamp(11px, 0.88vw, 16px);
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+}
+.overline,
+.finish {
+  gap: 13px;
+}
 .finish {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: clamp(0.75rem, 0.87vw, 1.03rem);
-  line-height: 1.3;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: #fff;
 }
-.overline i,
-.raceLabel .checked {
+.overline i {
+  width: 23px;
+  height: 12px;
+  transform: skew(-28deg);
   margin-left: 3px;
-  width: 21px;
-  height: 13px;
-  transform: skewX(-26deg);
   background: repeating-linear-gradient(
-    to right,
-    var(--sun) 0 4px,
-    transparent 4px 8px
+    90deg,
+    var(--accent, #ff3542) 0 5px,
+    transparent 5px 9px
   );
 }
 .spotCopy h1 {
   font:
-    600 clamp(5.6rem, 7.9vw, 9.75rem)/0.93 Manrope,
-    Arial,
+    520 5.6cqw/1 ArchivoWide,
     sans-serif;
-  letter-spacing: -0.079em;
-  margin: 0.19em 0 0.28em -0.053em;
-  color: #fff;
-  animation: arrive 0.5s ease-out;
-  text-shadow: 0 3px 28px #1c031321;
-}
-.spotCopy h1.name-1 {
-  font-size: clamp(4.5rem, 6.6vw, 8.2rem);
+  letter-spacing: -0.048em;
+  margin: 1.65cqw 0 1.9cqw;
 }
 .spotCopy h1 span {
   display: block;
+  font-weight: 830;
+  line-height: 0.99;
+  font-size: 8.04cqw;
+  letter-spacing: -0.058em;
+}
+.spotCopy h1.name-1 span {
+  font-size: 6.72cqw;
 }
 .spotTeam,
-.spotActions,
-.spotFooter,
-.spotChoices,
-.spotPager,
-.spotPager span,
-.spotActions a,
-.careerReadout span,
-.circuitMark strong,
-.studioActions,
-.studioActions > * {
-  display: flex;
-  align-items: center;
-}
-.spotTeam {
-  gap: 13px;
-  font-weight: 500;
-  letter-spacing: -0.018em;
-  font-size: clamp(1rem, 1.18vw, 1.45rem);
-  color: #eeeef2;
+.spotTeam a {
+  gap: 10px;
+  font-size: clamp(14px, 1.23cqw, 22px);
+  font-weight: 610;
 }
 .spotTeam .flag {
-  height: 1.27em;
-  width: 1.27em;
+  width: 1.4em;
+  height: 1.4em;
   border-radius: 50%;
+  object-fit: cover;
 }
 .spotTeam i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #fff9;
+  height: 1.1em;
+  width: 1px;
+  background: #ffffff52;
+  margin: 0 0.49em;
+}
+.spotTeam .constructorMark {
+  height: 1.48em;
+  max-width: 3.4em;
 }
 .spotActions {
-  gap: 12px;
-  margin-top: clamp(26px, 2.2vw, 42px);
+  gap: 13px;
+  margin-top: 2.4cqw;
 }
-.spotActions a,
+.profileLink,
 .spotActions .save,
-.studioActions > * {
-  height: clamp(48px, 3.7vw, 65px);
+.studioActions > *,
+.scheduleLink {
+  height: clamp(46px, 3.6vw, 64px);
   justify-content: center;
-  border-radius: 4px;
-}
-.spotActions a,
-.studioActions > * {
-  font-size: clamp(0.95rem, 1.06vw, 1.24rem);
-  font-weight: 650;
-  color: #101015;
   background: #fff;
-  gap: 22px;
-  padding: 0 clamp(20px, 1.75vw, 34px);
-}
-.spotActions a:hover,
-.studioActions button:hover {
-  background: var(--sun);
-  color: #101015;
+  border-radius: 11px;
+  color: #101116;
+  font-size: clamp(14px, 1.08vw, 19px);
+  font-weight: 720;
+  padding: 0 1.5em;
+  gap: 1.25em;
 }
 .spotActions .save {
-  width: clamp(48px, 3.7vw, 65px);
-  background: #ffffff0c;
-  border: 1px solid #ffffff51;
-  backdrop-filter: blur(12px);
+  aspect-ratio: 1;
+  width: auto;
+  padding: 0;
+  border: 1px solid #ffffff60;
+  background: #16151b85;
+  backdrop-filter: blur(9px);
+  color: white;
+}
+.spotActions .save.accent {
+  color: #ff4752;
+  background: #fff;
+}
+.front .profileLink:hover,
+.studioActions button:hover {
+  background: #e9e9f3;
+  color: #090a0f;
+  transform: translateY(-2px);
 }
 .spotActions .save:hover,
-.spotActions .save.accent {
-  color: var(--sun);
-  border-color: var(--sun);
-}
-.circuitMark {
-  position: absolute;
-  right: 0;
-  top: 23%;
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-}
-.homeTrack {
-  width: clamp(192px, 16.4vw, 310px);
-  height: auto;
-  margin: -11% 0 -4%;
-  filter: drop-shadow(0 3px 5px #34001d36);
-  transition: transform 0.35s;
-}
-.circuitMark:hover .homeTrack {
-  transform: scale(1.055);
-}
-.circuitMark span,
-.careerReadout span {
-  font-size: clamp(0.93rem, 1.1vw, 1.35rem);
-  color: #e0dee3;
-  letter-spacing: -0.01em;
-}
-.circuitMark strong {
-  gap: 12px;
-  font-size: clamp(1.45rem, 1.95vw, 2.4rem);
-  font-weight: 570;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
-}
-.circuitMark:hover {
-  color: var(--sun);
-}
-.careerReadout {
-  position: absolute;
-  right: 0;
-  bottom: 7.1%;
-  text-align: right;
-}
-.careerReadout span {
-  justify-content: flex-end;
-  gap: 12px;
-}
-.careerReadout b {
-  display: block;
-  color: var(--sun);
-  font:
-    550 clamp(4rem, 5.85vw, 7.4rem)/1.04 Manrope,
-    Arial,
-    sans-serif;
-  letter-spacing: -0.078em;
-  padding-right: 0.04em;
-  margin-top: 0.08em;
-  animation: arrive 0.35s ease-out;
-}
-.careerReadout:hover svg {
-  transform: rotate(60deg);
-}
-.careerReadout svg {
-  transition: transform 0.35s;
+.spotArrow:hover {
+  background: #ffffff34;
 }
 .spotFooter {
   position: absolute;
-  bottom: 7.4%;
-  left: 0;
-  gap: clamp(20px, 2.2vw, 44px);
+  bottom: 7%;
+  gap: 1.07cqw;
+}
+.spotArrow {
+  border: var(--edge);
+  border-radius: 50%;
+  width: clamp(31px, 2.8cqw, 50px);
+  aspect-ratio: 1;
+  justify-content: center;
+  background: #11121670;
 }
 .spotChoices {
-  padding-left: 3px;
+  gap: 0.72cqw;
 }
-.spotChoices button,
-.spotChoices a {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: clamp(45px, 3.53vw, 66px);
+.spotChoices button {
+  width: clamp(38px, 3.7cqw, 68px);
   aspect-ratio: 1;
-  overflow: hidden;
-  background: #30313a;
-  border: 2px solid #191921;
   border-radius: 50%;
-  margin-left: -6px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #5b5961, #1b1b23);
+  border: 1px solid #ffffff33;
 }
-.spotChoices img {
-  position: absolute;
-  inset: 0;
-  display: block;
+.spotChoices button img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% top;
-  transform: scale(1.34);
-  transform-origin: 50% 0;
-}
-.spotChoices button:hover,
-.spotChoices a:hover {
-  z-index: 4;
-  transform: translateY(-3px);
+  object-position: top;
+  transform: scale(1.27);
+  transform-origin: top;
 }
 .spotChoices button[aria-pressed="true"] {
-  z-index: 3;
-  border-color: var(--sun);
-  background: #612629;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  background: color-mix(in srgb, var(--accent), #080911 38%);
 }
-.spotChoices a {
-  background: var(--sun);
-  font-weight: 650;
-  color: #0d0d14;
-  font-size: clamp(0.89rem, 1vw, 1.23rem);
+.spotChoices button:hover {
+  transform: translateY(-3px);
 }
-.spotPager {
-  gap: 15px;
+.spotFooter a {
+  gap: 5px;
+  font-weight: 640;
+  font-size: clamp(13px, 1.06cqw, 19px);
+  border-left: 1px solid #fff4;
+  padding-left: 1.55cqw;
+  color: #e3e3ec;
+  margin-left: 0.4cqw;
 }
-.spotPager span {
-  gap: 8px;
-  font:
-    500 0.9rem Numbers,
-    monospace;
-}
-.spotPager span i,
-.spotPager span small {
-  font: inherit;
-  color: #adb4c1;
-}
-.spotPager button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #ffffff58;
+.spotRecords {
+  position: absolute;
+  top: 16%;
+  right: 0;
   display: grid;
-  place-items: center;
-  background: #07080c29;
+  justify-items: end;
+  gap: 2.5cqw;
 }
-.spotPager button:hover {
-  background: white;
-  color: #101115;
+.careerReadout {
+  text-align: right;
 }
-@keyframes arrive {
-  from {
-    opacity: 0.1;
-    translate: 0 6px;
+.careerReadout span,
+.circuitMark span {
+  color: #f5ebea;
+  font-size: clamp(14px, 1.15cqw, 19px);
+  font-weight: 620;
+  gap: 9px;
+  justify-content: flex-end;
+}
+.careerReadout span svg:first-child {
+  color: var(--sun);
+}
+.careerReadout b {
+  display: block;
+  font:
+    700 5.24cqw/1.16 Numbers,
+    sans-serif;
+  letter-spacing: -0.058em;
+  font-variant-numeric: tabular-nums;
+}
+.careerReadout > i {
+  margin-top: 8px;
+  display: flex;
+  gap: 5px;
+  justify-content: flex-end;
+}
+.careerReadout i i {
+  width: 1.4cqw;
+  height: 3px;
+  background: #fff4;
+  border-radius: 2px;
+}
+.careerReadout .on {
+  background: var(--sun);
+}
+.circuitMark {
+  gap: 0.9cqw;
+  text-align: right;
+}
+.homeTrack {
+  width: 7.3cqw;
+  filter: drop-shadow(0 2px 8px #000a);
+}
+.circuitMark strong {
+  justify-content: flex-end;
+  gap: 0.4em;
+  font-size: clamp(19px, 1.91cqw, 34px);
+  letter-spacing: -0.045em;
+}
+.circuitMark:hover strong,
+.careerReadout:hover span {
+  color: var(--sun);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .posterDriver,
+  .spotCar img,
+  .careerReadout b {
+    animation: intoView 0.38s ease-out;
   }
-  to {
-    opacity: 1;
-    translate: 0 0;
+  @keyframes intoView {
+    from {
+      opacity: 0.3;
+      translate: 1.2% 0;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }
+/* Race weekend */
 .raceSummary,
 .raceSkeleton {
-  position: relative;
-  isolation: isolate;
-}
-.raceSkeleton {
-  height: 154px;
+  padding: clamp(24px, 2.1vw, 42px) 2.4%;
+  margin-top: 14px;
+  border-radius: 18px;
+  border: var(--edge);
+  background: linear-gradient(110deg, #211b22, #13141b 62%);
 }
 .raceSummary {
-  display: grid;
-  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr) max-content;
-  gap: clamp(25px, 3.8vw, 82px);
-  align-items: center;
-  padding: clamp(27px, 2.2vw, 43px) 0;
+  gap: 2.45vw;
+  position: relative;
+  isolation: isolate;
+  justify-content: space-between;
+  overflow: hidden;
 }
-.raceSummary:before {
+.raceSummary.gulf:before {
   content: "";
   position: absolute;
+  inset: 0 37% 0 0;
+  background:
+    linear-gradient(90deg, #0c0c13ce, #11121ab5 54%, #14151c),
+    url(/img/story0.webp) center/cover;
   z-index: -1;
-  inset: 0 -50vw;
-  border-block: 1px solid #ffffff22;
-  background: #111218;
+  mask-image: linear-gradient(90deg, black 64%, transparent);
 }
-.raceInfo,
-.raceTitle h2,
-.raceDetails,
-.raceDetails span,
-.scheduleLink {
-  display: flex;
-  align-items: center;
+.raceSummary:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 23%;
+  height: 54%;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: #ff3446;
 }
 .raceInfo {
+  flex: 1;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 .raceLabel {
-  --sun: var(--bright);
-  color: #b1b1bb;
-  letter-spacing: 0.12em;
-}
-.raceLabel .checked {
-  background: conic-gradient(
-      var(--sun) 25%,
-      transparent 0 50%,
-      var(--sun) 0 75%,
-      transparent 0
-    )
-    0 0/10px 10px;
-  height: 15px;
-  transform: skewX(-12deg);
+  gap: 11px;
+  color: #d7d5df;
+  letter-spacing: 0.11em;
 }
 .raceLabel strong {
-  color: var(--bright);
-  font-weight: 620;
+  color: var(--sun);
 }
 .raceLabel span {
+  height: 1.1em;
   width: 1px;
-  height: 1em;
-  background: #ffffff47;
+  background: #fff4;
+}
+.checked {
+  width: 20px;
+  height: 13px;
+  background: conic-gradient(
+      white 25%,
+      transparent 25% 50%,
+      white 50% 75%,
+      transparent 75%
+    )
+    0 0/9px 9px;
+  transform: skew(-14deg);
 }
 .raceTitle h2 {
-  font-size: clamp(1.65rem, 2.2vw, 2.6rem);
-  font-weight: 600;
-  gap: 0.5em;
-  letter-spacing: -0.045em;
-  margin: 0.33em 0;
+  gap: 0.42em;
+  font-size: clamp(23px, 2.22vw, 42px);
+  font-weight: 750;
+  margin: 0.36em 0;
 }
 .raceTitle .flag {
-  width: 1em;
-  height: 1em;
-  border-radius: 50%;
+  height: 0.74em;
+  width: 1.13em;
+  object-fit: cover;
+  border-radius: 4px;
 }
 .raceDetails {
-  gap: 6px 16px;
+  gap: 15px;
   flex-wrap: wrap;
+  font-weight: 530;
+  color: #e4e3eb;
 }
 .raceDetails span {
-  gap: 8px;
-  font-size: clamp(0.875rem, 0.99vw, 1.14rem);
-  color: #c2c2cb;
+  gap: 6px;
+  font-size: clamp(12px, 0.94vw, 18px);
 }
 .raceDetails svg {
-  height: 1.15em;
-  width: 1.15em;
-}
-.trackArt {
-  width: 26%;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
+  height: 1.19em;
+  width: 1.19em;
+  color: #cac8cf;
 }
 .trackArt .track {
-  width: 100%;
-  height: auto;
-  margin: -21% 0;
-  transition: transform 0.32s;
+  width: clamp(100px, 9vw, 180px);
+  height: clamp(72px, 6.9vw, 134px);
+  object-fit: contain;
+  transition: transform 0.25s;
 }
 .trackArt:hover .track {
   transform: scale(1.05);
 }
 .raceTime {
-  border-left: 1px solid #ffffff26;
-  padding-left: 14%;
+  padding: 6px 0 6px 2.4vw;
+  border-left: 1px solid #ffffff29;
 }
 .raceTime .countdown {
-  justify-content: space-between;
   font:
-    550 clamp(1.9rem, 2.82vw, 3.7rem)/1 Numbers,
+    700 clamp(31px, 2.68vw, 54px)/1 Numbers,
     sans-serif;
-  font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
+  gap: 0.34em;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  text-align: center;
+}
+.raceTime .countdown div {
+  min-width: 1.4em;
 }
 .raceTime .countdown small {
-  font:
-    550 clamp(0.75rem, 0.8vw, 0.94rem)/1 Manrope,
-    sans-serif;
+  display: block;
+  color: #bcbecd;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
   margin-top: 10px;
+  font:
+    600 clamp(10px, 0.75vw, 15px) Manrope,
+    sans-serif;
 }
 .raceTime .countdown em {
-  color: #8a8a96;
-  font-size: 0.66em;
-  line-height: 1.35;
+  color: #797b89;
+  align-self: flex-start;
+  line-height: 0.95;
 }
 .scheduleLink {
-  height: clamp(48px, 3.6vw, 66px);
-  justify-content: center;
-  border: 1px solid #ffffff54;
-  border-radius: 4px;
-  gap: 23px;
-  font-weight: 590;
-  font-size: clamp(0.95rem, 1.06vw, 1.2rem);
-  padding: 0 clamp(20px, 1.8vw, 34px);
+  background: #ec2636;
+  color: white;
+  gap: 1em;
+  white-space: nowrap;
 }
 .scheduleLink:hover {
-  background: #fff;
-  color: #111119;
+  background: #ff3947;
+  transform: translateY(-2px);
 }
+/* Calendar and editorial sections */
 .featureShelf {
   margin-top: var(--rail);
 }
 .sectionLine {
-  display: flex;
+  gap: 1.3em;
+  margin-bottom: clamp(18px, 1.65vw, 32px);
   justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: clamp(23px, 2vw, 38px);
 }
-.sectionLine h2 {
-  font-size: clamp(1.88rem, 2.38vw, 3rem);
-  font-weight: 630;
-  letter-spacing: -0.047em;
+.sectionLine h2,
+.front .sectionLine h2 {
+  font:
+    730 clamp(26px, 2.3vw, 44px)/1.1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.044em;
   display: flex;
   align-items: center;
-  gap: 0.46em;
+  gap: 0.42em;
+  color: white;
 }
-.sectionLine a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 520;
-  font-size: clamp(0.94rem, 1.02vw, 1.2rem);
-  white-space: nowrap;
+.front .sectionLine h2:before {
+  content: "";
+  width: 0.15em;
+  height: 0.77em;
+  transform: skew(-18deg);
+  background: var(--red);
+  border-radius: 0.03em;
+  margin-left: 0.08em;
 }
-.sectionLine a svg {
-  color: var(--bright);
+.sectionLine a,
+.homeEnd > * {
+  color: #c3c5cf;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 640;
+  gap: 0.6em;
 }
-.covers,
-.specials,
-.driversRow,
-.seasonBoard,
-.journal,
-.raceRoll {
+.sectionLine a svg,
+.homeEnd svg {
+  color: #ff5360;
+}
+.pager {
+  margin-left: auto;
+  gap: 8px;
+}
+.front .round {
+  width: 34px;
+  height: 34px;
+  border: var(--edge);
+  background: #14151b;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  place-items: center;
+  border-radius: 50%;
+}
+.front .round svg {
+  width: 17px;
+}
+.front .round:not(:disabled):hover {
+  background: #292b34;
+}
+.raceRoll,
+.covers,
+.driversRow,
+.specials,
+.homeReport,
+.seasonBoard {
+  display: grid;
   gap: var(--gap);
 }
-.cover,
-.leaderImage {
-  display: flex;
+.raceRoll {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.raceRoll a {
+  isolation: isolate;
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  align-items: flex-end;
+  border-radius: 15px;
+  border: var(--edge);
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  aspect-ratio: 1.33;
-  border-radius: 13px;
-  padding: 8%;
-  color: white !important;
-  background: #111924;
+  padding: clamp(18px, 1.75vw, 32px);
+  background: linear-gradient(123deg, #191a20, #111218);
 }
-.cover img,
-.leaderImage img,
-.cover:after,
-.leaderImage:after {
+.raceRoll a:before {
   position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    125deg,
+    #ffffff0d 0 1px,
+    transparent 1px 6px
+  );
+  mask-image: linear-gradient(90deg, transparent 27%, #000);
+}
+.raceRoll a:hover {
+  border-color: #ff5963;
+}
+.roundName {
+  gap: 10px;
+  font-size: clamp(11px, 0.84vw, 15px);
+  color: #d4d6e1;
+  letter-spacing: 0.1em;
+}
+.roundName .flag {
+  width: 2em;
+  height: 1.35em;
+  border-radius: 3px;
+  object-fit: cover;
+}
+.front .raceRoll h3 {
+  margin: 0.6em 0 0.47em;
+  font-size: clamp(20px, 1.7vw, 32px);
+  font-weight: 700;
+}
+.raceRoll small {
+  font-weight: 500;
+  color: #c6c8d3;
+  gap: 7px;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.raceRoll .track {
+  width: 32%;
+  height: clamp(65px, 6vw, 115px);
+  object-fit: contain;
+  transition: transform 0.3s;
+  opacity: 0.87;
+}
+.raceRoll a:hover .track {
+  transform: scale(1.08);
+  opacity: 1;
+}
+.homeReport {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 3vw;
+}
+.homeReport > section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.seasonBoard,
+.journal {
+  flex: 1;
+}
+.seasonBoard {
+  grid-template-columns: minmax(0, 1fr);
+  background: #14151b;
+  border: var(--edge);
+  border-radius: 16px;
+  overflow: hidden;
+  gap: 0;
+}
+.leaderTable {
+  min-width: 0;
+  padding: 0 4% 1.5%;
+}
+.leaderTable .spread {
+  padding: 9px 0 2px;
+  align-items: center;
+}
+.front .leaderTable .tabs {
+  gap: 22px;
+  border: 0;
+  margin: 0;
+}
+.front .leaderTable .tabs button {
+  padding: 12px 0;
+  font-weight: 640;
+  font-size: clamp(13px, 1.05vw, 18px);
+}
+.front .leaderTable .tabs button.selected {
+  border-color: #ff404c;
+  color: white;
+}
+.leaderTable table {
+  width: 100%;
+  min-width: 0;
+}
+.leaderTable :is(th, td) {
+  padding: clamp(7px, 0.72vw, 14px) 4px;
+  font-size: clamp(13px, 1vw, 18px);
+  border-bottom: 1px solid #ffffff12;
+}
+.leaderTable td:first-child {
+  font:
+    600 1.03em Numbers,
+    sans-serif;
+  color: #bfc1cf;
+}
+.leaderTable th {
+  font-size: clamp(10px, 0.78vw, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #aaadba;
+}
+.leaderTable :is(th, td):last-child {
+  text-align: right;
+}
+.leaderTable td b {
+  font:
+    700 1.15em Numbers,
+    sans-serif;
+}
+.leaderTable td .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.leaderTable td .name i {
+  height: 15px;
+  width: 3px;
+  border-radius: 5px;
+}
+.leaderTable .portrait,
+.leaderTable .silhouette {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 50%;
+}
+.leaderTable tr:last-child td {
+  border: 0;
+}
+.leaderImage {
+  grid-row: 1;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: clamp(132px, 11vw, 210px);
+  padding: 18px 4%;
+  background: linear-gradient(
+    110deg,
+    #13151d 5%,
+    color-mix(in srgb, var(--team) 27%, #11141a) 57%,
+    var(--team) 114%
+  );
+}
+.leaderImage img,
+.leaderImage > .archivePose {
+  position: absolute;
+  width: 34%;
+  top: 3%;
+  right: 7%;
+  z-index: -1;
+  filter: drop-shadow(-10px 0 17px #0002);
+}
+.leaderImage .livery {
+  top: auto;
+  bottom: 12%;
+  right: 2%;
+  width: 51%;
+}
+.leaderImage span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sun);
+  letter-spacing: 0.1em;
+  font-size: clamp(10px, 0.79vw, 15px);
+}
+.front .leaderImage h3 {
+  font-size: clamp(27px, 2.46vw, 48px);
+  margin: 10px 0 6px;
+  font-weight: 750;
+}
+.leaderImage small {
+  color: #edf0f7;
+  font-weight: 580;
+}
+.journal {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.journal a {
+  display: flex;
+  align-items: center;
+  gap: 1.4vw;
+  position: relative;
+  padding-right: 6px;
+}
+.journal a:not(:last-child):after {
+  position: absolute;
+  bottom: calc(var(--gap) * -0.5);
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: #ffffff1a;
+}
+.journal img {
+  width: 32%;
+  object-fit: cover;
+  aspect-ratio: 1.25;
+  max-height: 140px;
+  border-radius: 13px;
+}
+.journal small {
+  font-size: clamp(10px, 0.8vw, 15px);
+  color: #a9acba;
+  letter-spacing: 0.065em;
+}
+.front .journal h3 {
+  font:
+    660 clamp(16px, 1.31vw, 25px)/1.29 Manrope,
+    sans-serif;
+  letter-spacing: -0.023em;
+  margin-top: 0.58em;
+}
+.journal a:hover h3 {
+  color: #ff8188;
+}
+.journal a svg {
+  flex: none;
+  color: #bfc0ce;
+}
+.covers,
+.driversRow,
+.specials {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.front :is(.cover, .driversRow a) {
+  isolation: isolate;
+  position: relative;
+  border-radius: 15px;
+  border: var(--edge);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  justify-content: space-between;
+  aspect-ratio: 1.55;
+  padding: 7%;
+}
+.front .cover img,
+.front .cover:before,
+.driversRow a:before {
+  position: absolute;
+  z-index: -2;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -2;
-  transition: transform 0.55s;
+  transition: transform 0.45s;
 }
-.cover:after,
-.leaderImage:after {
+.front .cover:before,
+.driversRow a:before {
   content: "";
+  background: linear-gradient(0deg, #07080bfc, #06070b48 54%, transparent);
   z-index: -1;
-  background: linear-gradient(0deg, #04080fee, #04091257 34%, transparent 66%);
-  box-shadow: inset 0 0 0 1px #ffffff17;
-  border-radius: inherit;
 }
-.cover h3,
-.leaderImage h3 {
-  font-weight: 620;
-  font-size: clamp(1.37rem, 1.75vw, 2.12rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+.front .cover h3,
+.front .driversRow h3 {
+  font-weight: 720;
+  font-size: clamp(18px, 1.63vw, 32px);
 }
-.cover svg {
-  align-self: flex-end;
-  margin-bottom: 2px;
-  transition: transform 0.3s;
+.front .cover svg {
+  flex: none;
+  width: 1.38em;
+  height: 1.38em;
 }
-.cover:hover img,
-.leaderImage:hover img {
+.front .cover:hover img {
   transform: scale(1.06);
 }
-.cover:hover svg {
-  transform: translate(3px, -3px);
-  color: var(--bright);
+.front .driversRow a {
+  aspect-ratio: 0.94;
+  background:
+    radial-gradient(ellipse at top right, var(--team), transparent 87%), #18191f;
+  container-type: inline-size;
 }
-.raceRoll,
-.journal {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: clamp(28px, 2.6vw, 50px) 0;
-  border-block: 1px solid var(--line);
-  gap: 0;
+.driversRow a > b {
+  font:
+    800 29cqw/1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.065em;
+  color: #fff8;
+  transform: skew(-9deg);
+  position: absolute;
+  top: 5%;
+  left: 6%;
+  z-index: -3;
 }
-.raceRoll a,
-.journal a {
-  padding-inline: 2.5vw;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
+.driversRow .racePose,
+.driversRow .archivePose {
+  position: absolute;
+  top: 2%;
+  width: 99%;
+  right: -0.5%;
+  z-index: -2;
+  transition: scale 0.32s;
+  transform-origin: top;
 }
-.raceRoll a + a,
-.journal a + a {
-  border-left: 1px solid var(--line);
+.driversRow a:hover .racePose {
+  scale: 1.045;
 }
-.raceRoll a:first-child,
-.journal a:first-child {
-  padding-left: 0;
-}
-.raceRoll a:last-child,
-.journal a:last-child {
-  padding-right: 0;
-}
-.roundName,
-.journal small,
-.leaderImage span {
-  color: #aeb7c6;
-  font-weight: 550;
-  font-size: 0.78rem;
-  letter-spacing: 0.11em;
-  gap: 10px;
-}
-.raceRoll h3 {
-  margin: 17px 0 8px;
-  font-size: clamp(1.35rem, 1.9vw, 2.25rem);
-  font-weight: 580;
-}
-.raceRoll .track {
-  width: 31%;
-  height: auto;
-  opacity: 0.82;
-}
-.raceRoll small {
-  font-size: 0.97rem;
-}
-.pager {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin: 18px 0 -28px;
-}
-.seasonBoard {
-  grid-template-columns: 1.35fr 1fr;
-  gap: 5%;
-  align-items: stretch;
-}
-.seasonBoard .spread {
-  margin-bottom: 15px;
-}
-.seasonBoard .leaderTable {
-  min-width: 0;
-}
-.leaderTable .name .portrait {
-  height: 42px;
-  width: 42px;
-}
-.leaderImage {
-  aspect-ratio: auto;
-  padding: 7%;
-  min-height: 395px;
-}
-.leaderImage img {
-  object-position: 50% 23%;
-}
-.leaderImage span {
-  color: #fff;
-}
-.leaderImage small {
-  color: #e3e9f0;
-  font-size: 1rem;
-}
-.driversRow a {
-  display: block;
-}
-.driversRow .portrait {
-  display: block;
-  aspect-ratio: 1;
-  width: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-  border-radius: 12px;
+.driversRow a:before {
+  background: linear-gradient(0deg, #08090d 1%, #08090dc9 20%, transparent 60%);
 }
 .driversRow small {
   display: flex;
+  gap: 9px;
   align-items: center;
-  gap: 10px;
-  margin: 20px 0 6px;
-  font-size: 0.95rem;
-}
-.driversRow small:before {
-  content: "";
-  width: 4px;
-  height: 14px;
-  background: var(--team);
-}
-.driversRow h3,
-.journal h3 {
-  font-size: clamp(1.28rem, 1.6vw, 2.1rem);
-  line-height: 1.24;
-  font-weight: 590;
-  letter-spacing: -0.035em;
-}
-.specials {
-  grid-template-columns: 1fr 1fr;
-}
-.specials .cover {
-  padding: 5%;
-  aspect-ratio: 2.45;
-}
-.journal a {
-  flex-direction: column;
-  align-items: start;
-  justify-content: start;
-  gap: 20px;
-}
-.journal a svg {
-  margin-top: auto;
-  color: var(--bright);
-}
-.journal h3 {
-  font-size: clamp(1.16rem, 1.4vw, 1.82rem);
-  line-height: 1.4;
-}
-.sectionLine h2,
-.cover h3,
-.leaderImage h3,
-.studioBanner h2 {
-  font:
-    610 clamp(2rem, 3.13vw, 3.85rem)/1.1 Manrope,
-    Arial,
-    sans-serif;
-  letter-spacing: -0.055em;
-  text-transform: none;
-}
-.sectionLine h2:before {
-  display: none;
-}
-.sectionLine a {
-  color: #c6c7ce;
-  font-size: clamp(0.91rem, 1.03vw, 1.19rem);
-}
-.sectionLine a:hover {
   color: white;
+  font-size: clamp(12px, 1.02vw, 19px);
+  margin-bottom: 0.45em;
 }
-.cover,
-.leaderImage,
-.driversRow .portrait {
-  border-radius: 5px;
+.driversRow small img {
+  height: 1.6em;
+  max-width: 2.9em;
 }
-.covers .cover {
-  aspect-ratio: 1.58;
-  padding: 7%;
+.front .teamIndex a {
+  border-radius: 15px;
 }
-.cover h3 {
-  font-size: clamp(1.32rem, 1.74vw, 2.2rem);
+.front .teamIndex h3 {
+  font-size: clamp(20px, 6.2cqw, 33px);
 }
-.cover img {
-  object-position: 60% center;
+.front .specials .cover {
+  aspect-ratio: 1.86;
 }
-.cover:after {
-  background: linear-gradient(20deg, #08090dfc, #09090d5e 43%, transparent 76%);
+.homeEnd {
+  margin: var(--rail) auto 0;
+  padding: 24px 0;
+  justify-content: space-between;
+  border-top: var(--edge);
 }
-.cover svg {
-  margin-bottom: 1px;
+main[data-section=""] + footer {
+  margin: 0;
+  background: linear-gradient(147deg, #1d1016, #101116 40%);
+  padding-top: clamp(36px, 4vw, 72px);
 }
-.leaderImage h3 {
-  font-size: clamp(2.6rem, 3vw, 4rem);
+main[data-section=""] + footer section b {
+  color: #fff;
+  font-weight: 720;
 }
-.leaderImage span {
-  color: #ffd63f;
+main[data-section=""] + footer section {
+  padding-bottom: 36px;
+  border-bottom: var(--edge, 1px solid #ffffff17);
+  margin-bottom: 26px;
 }
-.leaderTable {
-  align-self: center;
+main[data-section=""] + footer p {
+  color: #d0d0db;
 }
-.driversRow .portrait,
-.leaderImage img {
-  object-position: center 10%;
-}
-.driversRow a:hover img {
-  filter: brightness(1.1);
-}
-.journal small,
-.roundName {
-  font:
-    500 0.84rem Numbers,
-    Arial,
-    sans-serif;
-  color: #aaaab7;
-}
-.raceRoll .track {
-  width: 29%;
+main[data-section=""] + footer a:hover {
+  color: white;
 }
 .studioBanner {
   min-height: clamp(360px, 29vw, 510px);
@@ -828,7 +1015,7 @@
   padding: 4.5%;
 }
 .modelCopy .overline {
-  --sun: #ff3545;
+  --accent: #ff3545;
 }
 .modelCopy h2 {
   font-size: clamp(3rem, 5.6vw, 7.5rem);
@@ -904,133 +1091,118 @@
 .swatches span {
   margin-left: 6px;
 }
-@media (max-width: 1200px) {
-  .poster {
-    --h: 618px;
-  }
-  .spotCopy h1 {
-    font-size: 8.3vw;
-  }
-  .spotCopy h1.name-1 {
-    font-size: 7.1vw;
-  }
-  .posterNumber {
-    font-size: 37vw;
-    top: 14%;
-  }
-  .raceSummary {
-    gap: 2.2vw;
-  }
-  .raceDetails {
-    gap: 6px 10px;
-  }
-  .scheduleLink {
-    padding-inline: 16px;
-    gap: 16px;
-  }
-  .raceTime {
-    padding-left: 8%;
-  }
-  .spotPager {
-    gap: 9px;
-  }
-  .spotFooter {
-    gap: 21px;
-  }
-  .covers .cover {
-    aspect-ratio: 1.37;
-  }
-  .cover h3 {
-    font-size: 1.27rem;
-  }
+.front .studioBanner {
+  border-radius: 17px;
 }
-@media (max-width: 1050px) {
-  .poster {
-    --h: 576px;
+.front .studioBanner h2 {
+  font-weight: 760;
+  font-size: clamp(46px, 5.1vw, 90px);
+  margin: 0.25em 0 0.47em;
+}
+.studioActions button {
+  color: #101115;
+}
+.studioActions a:hover {
+  background: #ffffff1c;
+}
+@media (max-width: 1220px) {
+  .spotStage {
+    height: 492px;
   }
   .posterDriver {
-    height: 96%;
-    left: 51%;
+    left: 55%;
+    height: auto;
+    width: 46%;
+    top: 4%;
+    max-height: 115%;
+    object-fit: contain;
+    object-position: top;
   }
-  .posterNumber {
-    top: 18%;
+  .spotCar {
+    width: 60%;
+    right: 0;
+    bottom: 6%;
   }
-  .homeTrack {
-    width: 18vw;
-  }
-  .circuitMark strong {
-    font-size: 1.3rem;
-  }
-  .careerReadout b {
-    font-size: 6.35vw;
-  }
-  .spotPager span {
-    display: none;
-  }
-  .raceTitle h2 {
-    font-size: 1.47rem;
+  .spotRecords {
+    top: 16%;
   }
   .raceDetails {
     flex-direction: column;
     align-items: flex-start;
+    gap: 6px;
   }
-  .scheduleLink {
-    font-size: 0.88rem;
+  .raceTitle h2 {
+    margin: 0.48em 0;
+  }
+  .raceInfo {
+    gap: 7px;
+  }
+  .homeReport {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .leaderImage img {
+    width: 39%;
+    right: 4%;
+  }
+  .journal a svg {
+    display: none;
   }
   .studioActions > * {
-    font-size: 0.92rem;
+    font-size: 14px;
     padding-inline: 16px;
   }
-  .activeModel .turntable {
-    width: 55%;
-  }
 }
-@media (max-width: 925px) {
-  .front {
-    --rail: 46px;
+@media (max-width: 1000px) {
+  .spotStage {
+    height: 455px;
   }
-  .spotTeam {
-    gap: 9px;
-    font-size: 0.9rem;
+  .spotCopy {
+    top: 42%;
   }
-  .poster {
-    --h: 542px;
+  .spotTeam,
+  .spotTeam a {
+    font-size: 13px;
+    gap: 6px;
   }
-  .posterDriver {
-    height: 91%;
-    top: auto;
-    bottom: -2%;
-    left: 52%;
+  .spotActions {
+    margin-top: 24px;
   }
-  .posterNumber {
-    top: 22%;
+  .spotCopy h1 {
+    font-size: 6.35cqw;
+    margin: 22px 0;
   }
-  .spotChoices button,
-  .spotChoices a {
-    width: 40px;
+  .spotArrow {
+    width: 31px;
   }
-  .spotActions a {
-    font-size: 0.9rem;
-    padding: 0 16px;
-    gap: 15px;
+  .spotFooter {
+    gap: 13px;
+    bottom: 9%;
+  }
+  .spotChoices {
+    gap: 11px;
+  }
+  .spotFooter a {
+    display: none;
+  }
+  .spotCar {
+    width: 61%;
+    bottom: 9%;
+  }
+  .spotRecords {
+    top: 20%;
   }
   .circuitMark span,
   .careerReadout span {
-    font-size: 0.86rem;
+    font-size: 12px;
   }
-  .spotCopy {
-    padding-top: 3%;
-  }
-  .spotCopy h1 {
-    font-size: 8.55vw;
-    margin-block: 0.28em 0.38em;
-  }
-  .spotCopy h1.name-1 {
-    font-size: 7.2vw;
+  .circuitMark strong {
+    font-size: 17px;
   }
   .raceSummary {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 15px 38px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 12px 4vw;
+    padding: 22px 3vw;
   }
   .raceInfo {
     grid-row: span 2;
@@ -1038,339 +1210,605 @@
   .raceTime {
     border: 0;
     padding: 0;
-  }
-  .scheduleLink {
-    height: 40px;
-  }
-  .seasonBoard {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .leaderImage {
-    min-height: 320px;
-    grid-row: 1;
-  }
-  .cover h3,
-  .driversRow h3,
-  .raceRoll h3 {
-    font-size: 1.17rem;
-  }
-  .covers .cover {
-    aspect-ratio: 1.05;
-  }
-  .covers .cover svg {
-    display: none;
-  }
-}
-@media (max-width: 740px) {
-  .front {
-    --rail: 42px;
-    --gap: 14px;
-  }
-  .poster {
-    --h: clamp(642px, 150vw, 742px);
-  }
-  .posterStage {
-    align-items: flex-end;
-  }
-  .posterDriver {
-    bottom: auto;
-    top: 74px;
-    height: auto;
-    width: min(103%, 498px);
-    left: 53%;
-    mask-image: linear-gradient(0deg, transparent, #000 23%);
-    z-index: -2;
-  }
-  .posterStage:after {
-    background: linear-gradient(
-      0deg,
-      #0c131e 6%,
-      #0c131ef0 25%,
-      #0c131ea6 53%,
-      transparent
-    );
-    height: 58%;
-  }
-  .posterNumber {
-    font-size: 65vw;
-    top: 13%;
-    letter-spacing: -0.09em;
-  }
-  .spotCopy {
-    position: absolute;
-    bottom: 104px;
-    width: 100%;
-    padding: 0;
-  }
-  .spotCopy .overline {
-    font-size: 0.7rem;
-    letter-spacing: 0.145em;
-    gap: 9px;
-  }
-  .spotCopy h1,
-  .spotCopy h1.name-1 {
-    font-size: clamp(3.9rem, 14.8vw, 5.4rem);
-    margin: 0.22em 0 0.27em;
-    letter-spacing: -0.067em;
-  }
-  .spotCopy h1.name-1 {
-    font-size: clamp(3.2rem, 12.65vw, 4.6rem);
-  }
-  .spotTeam {
-    font-size: 0.92rem;
-    gap: 10px;
-  }
-  .spotActions {
-    margin-top: 22px;
-    gap: 9px;
-  }
-  .spotActions a,
-  .spotActions .save {
-    height: 44px;
-  }
-  .spotActions a {
-    padding-inline: 16px;
-    gap: 15px;
-    font-size: 0.87rem;
-  }
-  .spotActions .save {
-    width: 44px;
-  }
-  .spotFooter {
-    bottom: 28px;
-    justify-content: space-between;
-    width: 100%;
-    gap: 14px;
-  }
-  .spotChoices button,
-  .spotChoices a {
-    width: 44px;
-  }
-  .spotPager {
-    gap: 10px;
-  }
-  .spotPager span {
-    display: flex;
-    font-size: 0.8rem;
-  }
-  .careerReadout {
-    bottom: 103px;
-    z-index: 3;
-  }
-  .careerReadout b {
-    font-size: clamp(2rem, 8.8vw, 3.2rem);
-  }
-  .careerReadout span {
-    font-size: 0.81rem;
-    gap: 6px;
-  }
-  .careerReadout svg {
-    width: 13px;
-  }
-  .circuitMark {
-    display: none;
-  }
-  .raceSummary {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 25px 0 27px;
-    gap: 22px;
-  }
-  .raceLabel {
-    font-size: 0.73rem;
-    gap: 9px;
-  }
-  .raceTitle h2 {
-    font-size: clamp(1.45rem, 5.6vw, 2rem);
-    margin-block: 0.53em;
-  }
-  .raceDetails span {
-    font-size: 0.87rem;
-  }
-  .raceTime {
-    border-top: 1px solid var(--line);
-    padding-top: 20px;
+    justify-self: center;
   }
   .raceTime .countdown {
-    font-size: clamp(1.92rem, 8.1vw, 2.8rem);
-    justify-content: space-around;
+    font-size: 28px;
   }
   .scheduleLink {
-    height: 46px;
-  }
-  .sectionLine {
-    gap: 11px;
-    margin-bottom: 20px;
-  }
-  .sectionLine h2 {
-    font-size: clamp(1.52rem, 6.15vw, 2.3rem);
-  }
-  .sectionLine a {
-    font-size: 0.825rem;
-    gap: 5px;
+    min-height: 39px;
+    height: 40px;
   }
   .covers,
-  .driversRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .covers .cover {
-    aspect-ratio: 1.15;
-  }
-  .cover h3 {
-    font-size: clamp(1.15rem, 4.6vw, 1.56rem);
-  }
-  .raceRoll,
-  .journal,
   .specials {
-    grid-template-columns: 100%;
+    gap: 12px;
   }
-  .raceRoll,
-  .journal {
-    padding: 0;
+  .front .cover {
+    aspect-ratio: 1.07;
   }
-  .raceRoll a,
-  .journal a {
-    padding: 21px 0;
+  .front .specials .cover {
+    aspect-ratio: 1.17;
   }
-  .raceRoll a + a,
-  .journal a + a {
-    border-left: none;
-    border-top: 1px solid var(--line);
+  .front .cover h3,
+  .front .driversRow h3 {
+    font-size: 17px;
   }
-  .raceRoll h3 {
-    margin-top: 10px;
+  .front .driversRow a {
+    aspect-ratio: 0.76;
   }
-  .raceRoll .track {
-    width: 106px;
-    height: 78px;
+  .driversRow .racePose {
+    width: 114%;
+    right: -7%;
   }
-  .pager {
-    margin-bottom: 0;
-  }
-  .leaderImage {
-    min-height: 310px;
-    padding: 6%;
-  }
-  .leaderImage h3 {
-    font-size: 2.35rem;
-  }
-  .leaderTable .name .portrait {
+  .leaderTable :is(td, th):nth-child(3) {
     display: none;
   }
-  .leaderTable th,
-  .leaderTable td {
-    font-size: 0.85rem;
-    padding: 14px 6px;
+  .leaderImage .livery {
+    top: auto;
+    bottom: 6%;
+    width: 50%;
   }
-  .leaderTable .spread small {
-    white-space: nowrap;
+  .homeReport {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
-  .leaderTable .tabs button {
-    padding-inline: 9px;
-  }
-  .driversRow small {
-    font-size: 0.8rem;
-    margin: 12px 0 6px;
-  }
-  .driversRow h3 {
-    font-size: 1.08rem;
-  }
-  .journal a {
-    gap: 10px;
-    position: relative;
-    padding-right: 35px;
-  }
-  .journal a svg {
-    position: absolute;
-    top: 23px;
+  .leaderImage img {
+    width: 44%;
     right: 0;
   }
-  .studioBanner {
-    align-items: flex-end;
-    min-height: 0;
-    padding-top: 49vw;
+  .leaderTable .spread {
+    flex-wrap: wrap;
   }
-  .studioArt,
-  .activeModel .turntable {
-    width: 100%;
-    top: 0;
-    height: 56vw;
-    object-position: 85% 45%;
-    mask-image: linear-gradient(black 65%, transparent);
+  .front .leaderTable .tabs {
+    gap: 12px;
   }
-  .modelCopy {
-    padding: 0 5% 6%;
-    width: 100%;
+  .journal a {
+    gap: 12px;
   }
-  .modelCopy h2 {
-    font-size: 2.67rem;
+  .journal img {
+    aspect-ratio: 0.94;
+  }
+  .front .journal h3 {
+    font-size: 15px;
+  }
+  .front .teamIndex {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .front .teamIndex a > span {
+    font-size: 12px;
   }
   .studioActions {
-    gap: 10px;
+    gap: 9px;
   }
   .studioActions > * {
-    height: 44px;
-    font-size: 0.86rem;
-    gap: 7px;
-    padding-inline: 13px;
+    padding: 0 12px;
+    gap: 8px;
   }
-  .turntable small {
-    bottom: 22%;
+  .turntable {
+    width: 54%;
+  }
+}
+.front .leaderTable .tabs,
+.front .leaderTable .tabs button {
+  background: none;
+  padding-inline: 0;
+  border-radius: 0;
+}
+.front .leaderTable .tabs button {
+  border-bottom: 2px solid transparent;
+}
+.front .leaderTable .tabs button.selected {
+  background: none;
+  border-bottom-color: var(--red);
+}
+.homeTrack path {
+  stroke-width: 9px;
+}
+.homeTrack path:nth-last-child(2) {
+  stroke-width: 18px;
+}
+.homeTrack path:last-child {
+  stroke-width: 26px;
+}
+.spotRecords {
+  text-shadow: 0 2px 13px #070810;
+}
+.careerReadout {
+  text-shadow: inherit;
+}
+@media (min-width: 1001px) and (max-width: 1220px) {
+  .spotFooter a {
+    display: none;
+  }
+  .spotFooter {
+    gap: 15px;
+  }
+  .spotChoices {
+    gap: 12px;
+  }
+}
+@media (min-width: 701px) and (max-width: 830px) {
+  .spotFooter {
+    gap: 7px;
+  }
+  .spotChoices {
+    gap: 8px;
+  }
+  .spotChoices button {
+    width: 34px;
+  }
+  .spotCar {
+    width: 60%;
+    bottom: 10%;
+  }
+  .spotActions .profileLink {
+    padding-inline: 14px;
+  }
+  .spotTeam,
+  .spotTeam a {
+    font-size: 12px;
+  }
+  .front .raceRoll a {
+    padding: 13px;
+  }
+  .front .raceRoll h3 {
+    font-size: 17px;
+  }
+  .raceRoll small {
+    font-size: 11px;
+  }
+  .front .leaderImage h3 {
+    font-size: 23px;
+  }
+  .leaderTable td .name {
+    gap: 6px;
+  }
+  .leaderTable .spread small {
+    font-size: 11px;
+  }
+  .front .teamIndex a > span {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .front {
+    --gap: 12px;
+    --rail: 36px;
+  }
+  .spotStage {
+    height: calc(82cqw + 168px);
+  }
+  .front .poster:before {
+    background-size: auto 74%;
+    background-position: 52% 0;
+  }
+  .front .poster:after {
+    background:
+      linear-gradient(0deg, #090a0e 20%, #090a0ea0 31%, transparent 62%),
+      linear-gradient(90deg, #07080dd9 0%, #130b1159 40%, transparent 80%);
+  }
+  .spotCopy {
+    top: calc(8cqw + 7px);
+    transform: none;
+  }
+  .spotCopy .overline {
+    font-size: clamp(9px, 2.7cqw, 14px);
+    gap: 8px;
+    letter-spacing: 0.11em;
+  }
+  .overline i {
+    width: 16px;
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--accent, #ff3542) 0 4px,
+      transparent 4px 6px
+    );
+  }
+  .spotCopy h1 {
+    font-size: 9.15cqw;
+    line-height: 1.05;
+    margin: 5cqw 0 4cqw;
+  }
+  .spotCopy h1 span {
+    font-size: 10.6cqw;
+  }
+  .spotCopy h1.name-1 span {
+    font-size: 8.74cqw;
+  }
+  .spotTeam,
+  .spotTeam a {
+    font-size: clamp(10px, 3.05cqw, 16px);
+    gap: 1.32cqw;
+  }
+  .spotTeam i {
+    margin: 0 0.14em;
+  }
+  .spotTeam .constructorMark {
+    max-width: 2.6em;
+  }
+  .spotActions {
+    gap: 8px;
+    margin-top: 5cqw;
+  }
+  .profileLink,
+  .spotActions .save {
+    font-size: clamp(12px, 3.15cqw, 16px);
+    height: clamp(39px, 10cqw, 49px);
+    gap: 7px;
+    border-radius: 8px;
+  }
+  .profileLink {
+    padding: 0 3.45cqw;
+  }
+  .spotActions svg {
+    width: 17px;
+  }
+  .posterNumber {
+    font-size: 54cqw;
+    top: 1.6%;
+    left: 72%;
+    -webkit-text-stroke: 1px #ffffff55;
+  }
+  .posterDriver {
+    width: 66%;
+    left: 78%;
+    top: calc(6cqw + 4px);
+    mask-image: linear-gradient(black 62%, transparent 90%);
+  }
+  .spotCar {
+    bottom: auto;
+    top: calc(60cqw + 34px);
+    width: 100%;
+    right: 0;
+  }
+  .spotFooter {
+    bottom: 97px;
+    left: 0;
+    right: 0;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .spotChoices {
+    gap: clamp(8px, 3.5cqw, 22px);
+  }
+  .spotChoices button,
+  .spotArrow {
+    width: clamp(34px, 11.6cqw, 52px);
+  }
+  .spotChoices button[aria-pressed="true"] {
+    outline-offset: 2px;
+  }
+  .spotFooter a {
+    display: none;
+  }
+  .spotRecords {
+    top: auto;
+    bottom: 0;
+    display: flex;
+    border-top: var(--edge);
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+    height: 79px;
+  }
+  .careerReadout {
+    text-align: left;
+  }
+  .careerReadout span {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .careerReadout span,
+  .circuitMark span {
+    font-size: clamp(11px, 3.2cqw, 15px);
+    color: #ccd0db;
+  }
+  .careerReadout span svg {
+    width: 14px;
+  }
+  .careerReadout b {
+    font-size: clamp(24px, 7.5cqw, 33px);
+    margin-top: 3px;
+  }
+  .careerReadout > i {
+    display: none;
+  }
+  .circuitMark {
+    gap: 1.5cqw;
+  }
+  .circuitMark strong {
+    font-size: clamp(16px, 5cqw, 24px);
+    margin-top: 2px;
+    gap: 4px;
+  }
+  .homeTrack {
+    width: clamp(44px, 15cqw, 70px);
+  }
+  .homeTrack path {
+    stroke-width: 13px;
+  }
+  .raceSummary {
+    margin-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px 5px;
+    padding: 19px 4.5%;
+    border-radius: 14px;
+  }
+  .raceSummary.gulf:before {
+    inset: 0;
+    background:
+      linear-gradient(0deg, #11121b 5%, #11121b66),
+      linear-gradient(90deg, #110c16aa, #11121a33),
+      url(/img/story0.webp) center/cover;
+    mask-image: none;
+  }
+  .raceSummary:after {
+    display: none;
+  }
+  .raceInfo {
+    min-width: 100%;
+  }
+  .raceLabel {
+    gap: 8px;
+    font-size: clamp(9px, 2.65vw, 13px);
+  }
+  .checked {
+    width: 16px;
+    height: 11px;
+  }
+  .raceTitle h2 {
+    font-size: clamp(19px, 5.68vw, 31px);
+    margin: 0.55em 0;
+  }
+  .raceDetails {
+    gap: 4px;
+  }
+  .raceDetails span {
+    font-size: clamp(11px, 2.91vw, 15px);
+  }
+  .trackArt .track {
+    width: 18vw;
+    height: 16vw;
+  }
+  .raceTime .countdown {
+    font-size: clamp(19px, 5.45vw, 30px);
+    gap: 0.24em;
+  }
+  .raceTime .countdown small {
+    font-size: clamp(8px, 2.16vw, 11px);
+    margin-top: 6px;
+  }
+  .scheduleLink {
+    font-size: clamp(11px, 3vw, 16px);
+    gap: 5px;
+    padding-inline: 2.5vw;
+    height: 42px;
+    border-radius: 9px;
+  }
+  .scheduleLink svg {
+    width: 15px;
+  }
+  .sectionLine {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .front .sectionLine h2 {
+    font-size: clamp(20px, 5.9vw, 30px);
+  }
+  .sectionLine a {
+    font-size: clamp(11px, 3.04vw, 15px);
+    gap: 5px;
+  }
+  .sectionLine a svg {
+    width: 14px;
+  }
+  .front .featureShelf:has(.raceRoll) {
+    position: relative;
+    padding-bottom: 53px;
+  }
+  .front .pager {
+    margin-left: auto;
+    gap: 6px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  .front .round {
+    width: 38px;
+    height: 38px;
+  }
+  .front .raceRoll {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .front .raceRoll a {
+    padding: 14px 17px;
+    border-radius: 12px;
+  }
+  .front .raceRoll h3 {
+    font-size: clamp(17px, 4.8vw, 24px);
+    margin: 0.46em 0;
+  }
+  .raceRoll .track {
+    width: 26%;
+    height: 60px;
+  }
+  .roundName {
+    font-size: 10px;
+  }
+  .homeReport {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--rail);
+  }
+  .leaderImage img {
+    max-width: 199px;
+  }
+  .front .leaderImage h3 {
+    font-size: clamp(22px, 6.4vw, 32px);
+  }
+  .leaderTable .spread small {
+    font-size: 11px;
+  }
+  .leaderTable .spread {
+    gap: 5px;
+  }
+  .leaderTable td:first-child {
+    font-size: 13px;
+  }
+  .leaderTable td .name {
+    gap: 7px;
+  }
+  .journal a {
+    gap: 16px;
+  }
+  .journal img {
+    aspect-ratio: 1.25;
+    border-radius: 10px;
+  }
+  .front .journal h3 {
+    font-size: clamp(15px, 3.86vw, 20px);
+  }
+  .journal {
+    gap: 28px;
+  }
+  .journal a:not(:last-child):after {
+    bottom: -14px;
+  }
+  .covers,
+  .specials,
+  .driversRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .front .cover,
+  .front .specials .cover {
+    aspect-ratio: 1.12;
+    border-radius: 12px;
+  }
+  .front .cover h3,
+  .front .driversRow h3 {
+    font-size: clamp(15px, 4.25vw, 22px);
+  }
+  .front .cover svg {
+    width: 16px;
+    height: 16px;
+  }
+  .front .driversRow a {
+    aspect-ratio: 0.8;
+    border-radius: 12px;
+  }
+  .driversRow small {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .front .teamIndex {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .front .teamIndex a > span {
+    font-size: 14px;
+  }
+  .front .studioBanner {
+    display: block;
+    min-height: 0;
+    padding-top: 46%;
+  }
+  .studioArt,
+  .turntable {
+    width: 100%;
+    height: 58%;
+    top: 0;
+    mask-image: linear-gradient(black 63%, transparent);
+  }
+  .turntable .showroom {
+    min-height: 0;
+    height: 100%;
+  }
+  .studioArt {
+    object-position: 90% center;
+  }
+  .modelCopy {
+    padding: 3% 5% 6%;
+  }
+  .modelCopy .overline {
+    font-size: 10px;
+  }
+  .front .studioBanner h2 {
+    font-size: clamp(33px, 9vw, 51px);
+  }
+  .studioActions > * {
+    font-size: clamp(11px, 3.25vw, 15px);
+    gap: 6px;
+    padding: 0 3vw;
+    height: 42px;
+  }
+  .studioActions svg {
+    width: 16px;
+  }
+  .activeModel .turntable {
+    height: 45%;
+  }
+  .homeEnd > * {
     font-size: 12px;
   }
 }
-@media (max-width: 410px) {
-  .spotPager span {
+@media (max-width: 364px) {
+  .spotActions .profileLink {
+    padding: 0 9px;
+  }
+  .spotActions .profileLink svg,
+  .scheduleLink svg,
+  .front .cover svg {
     display: none;
   }
-  .spotActions a {
-    padding: 0 12px;
-    gap: 7px;
-  }
-  .spotActions .save {
-    width: 40px;
-  }
-  .spotActions {
-    gap: 7px;
-  }
-  .spotChoices button,
-  .spotChoices a {
-    width: 42px;
-  }
-}
-@media (max-width: 370px) {
-  .spotCopy h1 {
-    font-size: 3.44rem;
-  }
-  .spotActions a svg {
+  .spotTeam .constructorMark {
     display: none;
   }
-  .spotActions .save {
-    width: 36px;
+  .spotChoices {
+    gap: 10px;
   }
-  .careerReadout b {
-    font-size: 1.9rem;
+  .front .leaderTable .tabs button {
+    font-size: 12px;
   }
-  .spotFooter {
-    gap: 7px;
+  .front .leaderImage span {
+    font-size: 9px;
   }
-  .spotChoices button,
-  .spotChoices a {
-    width: 38px;
+  .front .leaderImage h3 {
+    font-size: 20px;
   }
-  .spotPager {
-    gap: 6px;
+  .front .leaderTable .spread small {
+    font-size: 10px;
   }
-  .studioActions > * {
-    padding-inline: 9px;
-    font-size: 0.8rem;
+  .front .driversRow h3 {
+    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .front * {
     transition: none !important;
-    animation: none !important;
+  }
+}
+.spotCar span {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: #0c0d11db;
+  transition: opacity 0.2s;
+}
+.spotCar:is(:focus-visible, :hover) span {
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .spotCar span {
+    display: none;
   }
 }

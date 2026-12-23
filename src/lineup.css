@@ -85,7 +85,7 @@
   font-weight: 700;
   font-size: 16px;
 }
-.poster,
+.teamShow .poster,
 .teamIndex a,
 .duel {
   container-type: inline-size;
@@ -94,7 +94,7 @@
   border-radius: 18px;
   position: relative;
 }
-.poster,
+.teamShow .poster,
 .teamIndex a {
   background:
     linear-gradient(

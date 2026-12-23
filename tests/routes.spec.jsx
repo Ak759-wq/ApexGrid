@@ -170,12 +170,17 @@ it("scrub race replay", async () => {
 });
 it("updates the portrait, circuit and profile for each driver", async () => {
   await open("/", "Bahrain Grand Prix");
-  for (const [id, circuit] of [
-    ["lewis-hamilton", "silverstone"],
-    ["max-verstappen", "zandvoort"],
-    ["charles-leclerc", "monaco"],
-    ["lando-norris", "silverstone"],
+  for (const [id, circuit, team, model] of [
+    ["lewis-hamilton", "silverstone", "ferrari", "SF-26"],
+    ["max-verstappen", "zandvoort", "red-bull", "RB22"],
+    ["charles-leclerc", "monaco", "ferrari", "SF-26"],
+    ["lando-norris", "silverstone", "mclaren", "MCL40"],
   ]) {
+    const car = screen.getByLabelText(
+      "See the 2026 " + model + " in 3D Garage",
+    );
+    expect(car.getAttribute("href")).toBe("/garage?team=" + team);
+    expect(car.querySelector("img").alt).toBe(model);
     expect(document.querySelector(".profileLink").getAttribute("href")).toBe(
       "/drivers/" + id,
     );
@@ -192,6 +197,20 @@ it("updates the portrait, circuit and profile for each driver", async () => {
   );
   fireEvent.click(screen.getByLabelText("Previous slide"));
   expect(document.querySelector(".poster h1").textContent).toBe("Lando Norris");
+});
+it("keeps the team garage available if the spotlight car image fails", async () => {
+  await open("/", "Bahrain Grand Prix");
+  fireEvent.error(document.querySelector(".spotCar img"));
+  expect(document.querySelector(".spotCar img").getAttribute("src")).toBe(
+    "/photos/team-ferrari.webp",
+  );
+  fireEvent.click(screen.getByLabelText("Feature Lando Norris"));
+  expect(document.querySelector(".spotCar img").src).toContain(
+    "2026mclarencarright",
+  );
+  fireEvent.click(screen.getByLabelText("See the 2026 MCL40 in 3D Garage"));
+  await screen.findByText("Car anatomy", {}, { timeout: 3500 });
+  expect(screen.getByLabelText("Livery").value).toBe("mclaren");
 });
 it("cycles statistics, saves the selected driver and opens their profile", async () => {
   await open("/", "Bahrain Grand Prix");
