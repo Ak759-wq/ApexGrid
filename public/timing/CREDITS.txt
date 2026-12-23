@@ -1,0 +1,8 @@
+ApexGrid historical replay and telemetry extracts
+Data from OpenF1 (https://openf1.org/docs/) and Jolpica F1 (https://github.com/jolpica/jolpica-f1/).
+Adapted data shared under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Independent non-commercial fan use.
+These extracts combine Jolpica race lap durations, crossing positions, and grid positions with OpenF1 driver metadata, sector timing, stints, pit lane entries, weather, race control messages and car telemetry.
+Replay frames show lap crossings, not an official classification. Times and gaps are in seconds and reflect recorded lap times before post-race penalties. Lapped drivers may finish with fewer laps. Position changes are relative to the starting grid. Race-control messages are grouped by recorded lap. Weather is the nearest reading at the leader's crossing, using °C and m/s.
+Telemetry is downsampled from recorded car-data channels. Traces are aligned by integrating speed, then scaling distance to lap fractions. Distance and elapsed time at the sampling boundaries are approximate. Brake is a binary state. DRS is an OpenF1 status code, omitted for 2026. Unsupported and incomplete readings, invalid pedal data, and start laps are excluded.
+Source retrieval dates are recorded as "updated" in index.json. All sessions are Grand Prix races. OpenF1 keys correspond to each session's id. See index.json for driver numbers, venues and dates.
+Known deleted lap times are excluded from the fastest-lap calculation and trace sets. Replay still counts distance and time on these laps.

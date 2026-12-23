@@ -1,0 +1,24 @@
+ApexGrid historical data and circuit asset attribution
+
+Source: F1DB by Marcel Overdijk and contributors
+Circuit SVGs: Jules Roy (F1DB)
+https://github.com/f1db/f1db
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+ApexGrid selected, joined and reformatted F1DB tables for the web, computed
+layout-level best laps and constructor/engine breakdowns, and adjusted SVG
+view boxes and line thickness. The source creators do not endorse this site.
+
+Historical results 1950–2026: F1DB v2026.23.0, published 6 December 2026
+https://github.com/f1db/f1db/releases/tag/v2026.23.0
+
+2027 provisional entrants, calendar, and circuit artwork: F1DB main, 14 December 2026
+https://github.com/f1db/f1db/tree/93ccdefe40fa5e77d3579d5a1f5535a5dbf080e2
+Schedules are subject to change. All session times in the archive are UTC.
+Unknown historical start times are null. Championship positions and points
+come from recorded standings, including era-specific scoring. Unranked
+entrants have null positions. No constructors' championship existed before
+1958. Constructor and engine combinations were ranked separately in some
+years. A season's driver-team pairing reflects their last race entry that
+season. Race results reflect the constructor at that particular event.

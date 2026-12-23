@@ -1,0 +1,297 @@
+// @vitest-environment jsdom
+import React from "react";
+import { it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  render,
+  cleanup,
+  screen,
+  waitFor,
+  fireEvent,
+} from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
+import { readFileSync } from "node:fs";
+import { App } from "../src/main";
+vi.mock("../src/scene", () => ({
+  scene: async () => {
+    throw Error("No WebGL");
+  },
+}));
+beforeEach(() => {
+  vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-22T10:00:00Z"));
+  document.head.innerHTML = '<link rel="canonical"/><meta name="description"/>';
+  window.scrollTo = () => {};
+  global.fetch = vi.fn(async (url) => {
+    if (url.startsWith("https")) throw Error("offline");
+    return { ok: true, json: () => JSON.parse(readFileSync("public" + url)) };
+  });
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
+const open = async (url, label) => {
+  history.replaceState({}, "", url);
+  render(
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>,
+  );
+  await waitFor(
+    () => expect(document.querySelector("main")?.textContent).toContain(label),
+    { timeout: 5000 },
+  );
+  expect(document.querySelector("main")?.textContent).not.toMatch(
+    /NaN|undefined/,
+  );
+};
+for (const [url, label] of Object.entries({
+  "/": "Bahrain Grand Prix",
+  "/calendar": "Saudi Arabian Grand Prix",
+  "/calendar/2027/1": "Sprint Qualifying",
+  "/calendar/2026/1": "George Russell",
+  "/drivers": "Max Verstappen",
+  "/drivers/ayrton-senna": "Title years",
+  "/constructors": "McLaren",
+  "/constructors/ferrari": "Wins by season",
+  "/compare": "Race starts",
+  "/standings": "Kimi Antonelli",
+  "/history/1988": "Ayrton Senna",
+  "/history/1950": "Farina",
+  "/champions": "Michael Schumacher",
+  "/records": "Lewis Hamilton",
+  "/garage": "WebGL unavailable",
+  "/circuits": "Sakhir",
+  "/telemetry": "Lap summary",
+  "/live": "Session schedule",
+  "/live?view=Race+replay": "Lap crossings",
+  "/profile": "Preferences",
+  "/simulators": "Lap time by strategy",
+  "/simulators?mode=Championship": "Projected standings",
+  "/simulators?mode=Tyres": "Tyre degradation",
+  "/simulators?mode=Pits": "Stationary",
+  "/credits": "Sources & credits",
+}))
+  it(url, async () => await open(url, label));
+it("search and navigate", async () => {
+  await open("/", "Bahrain");
+  fireEvent.click(screen.getByLabelText("Search"));
+  const input = screen.getByPlaceholderText(/Search drivers/);
+  fireEvent.change(input, { target: { value: "max verstappen" } });
+  fireEvent.keyDown(input, { key: "Enter" });
+  await screen.findByText("Win rate");
+});
+it("filter and save a driver", async () => {
+  await open("/drivers", "Max Verstappen");
+  fireEvent.change(screen.getByPlaceholderText("Find a driver"), {
+    target: { value: "Lando" },
+  });
+  fireEvent.click(screen.getByLabelText("Save Lando Norris"));
+  expect(screen.getByLabelText("Remove Lando Norris")).toBeTruthy();
+});
+it("swap and filter by era", async () => {
+  await open("/compare", "Race starts");
+  fireEvent.click(screen.getByLabelText("Swap drivers"));
+  await waitFor(() =>
+    expect(location.search).toContain("a=lewis-hamilton&b=max-verstappen"),
+  );
+  fireEvent.click(screen.getByText("Same season"));
+  await waitFor(
+    () =>
+      expect(document.querySelector("main")?.textContent).toContain(
+        "Points by round",
+      ),
+    { timeout: 3000 },
+  );
+});
+it("change weekend zone", async () => {
+  await open("/calendar/2027/1", "Race countdown");
+  fireEvent.change(screen.getByLabelText("Time zone"), {
+    target: { value: "Asia/Kolkata" },
+  });
+  expect(screen.getByText("20:30")).toBeTruthy();
+});
+it("project championship and prevent duplicates", async () => {
+  await open("/simulators?mode=Championship", "Projected standings");
+  fireEvent.change(screen.getByLabelText("Position 1"), {
+    target: { value: "max-verstappen" },
+  });
+  await waitFor(() =>
+    expect(screen.getByLabelText("Position 2").textContent).not.toContain(
+      "Max Verstappen",
+    ),
+  );
+});
+it("navigate mobile menu and history", async () => {
+  await open("/", "Bahrain");
+  fireEvent.click(screen.getByLabelText("Navigation menu"));
+  fireEvent.click(screen.getByRole("button", { name: "History" }));
+  fireEvent.click(screen.getByText("Explore a season"));
+  await screen.findByText("1988 Season", {}, { timeout: 3500 });
+  fireEvent.change(screen.getByLabelText("Season"), {
+    target: { value: "1950" },
+  });
+  await screen.findByText(/1950 · Nino Farina/, {}, { timeout: 3000 });
+});
+it("filter seasons and calendar", async () => {
+  await open("/calendar", "Bahrain");
+  fireEvent.click(screen.getByText("Completed"));
+  expect(screen.getByText(/No completed/)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText("Season"), {
+    target: { value: "2026" },
+  });
+  await waitFor(() =>
+    expect(document.querySelector("main").textContent).toContain(
+      "Australian Grand Prix",
+    ),
+  );
+});
+it("change historical telemetry inputs", async () => {
+  await open("/telemetry", "Lap summary");
+  fireEvent.change(screen.getByLabelText("Driver A"), {
+    target: { value: "16" },
+  });
+  await waitFor(
+    () => expect(document.querySelector("main").textContent).toContain("LEC"),
+    { timeout: 3500 },
+  );
+});
+it("show a different track", async () => {
+  await open("/circuits", "Fastest laps");
+  fireEvent.click(screen.getByRole("button", { name: /Suzuka/ }));
+  await waitFor(() =>
+    expect(document.querySelector("h1").textContent).toContain("Suzuka"),
+  );
+});
+it("scrub race replay", async () => {
+  await open("/live?view=Race+replay", "Lap crossings");
+  fireEvent.change(screen.getByLabelText("Lap"), { target: { value: 12 } });
+  expect(screen.getByText("Lap 13 / 57")).toBeTruthy();
+});
+it("updates the portrait, circuit and profile for each driver", async () => {
+  await open("/", "Bahrain Grand Prix");
+  for (const [id, circuit] of [
+    ["lewis-hamilton", "silverstone"],
+    ["max-verstappen", "zandvoort"],
+    ["charles-leclerc", "monaco"],
+    ["lando-norris", "silverstone"],
+  ]) {
+    expect(document.querySelector(".profileLink").getAttribute("href")).toBe(
+      "/drivers/" + id,
+    );
+    expect(document.querySelector(".circuitMark").getAttribute("href")).toBe(
+      "/circuits/" + circuit,
+    );
+    expect(document.querySelector(".posterDriver").getAttribute("src")).toBe(
+      "/studio/" + id + ".webp",
+    );
+    fireEvent.click(screen.getByLabelText("Next slide"));
+  }
+  expect(document.querySelector(".poster h1").textContent).toBe(
+    "Lewis Hamilton",
+  );
+  fireEvent.click(screen.getByLabelText("Previous slide"));
+  expect(document.querySelector(".poster h1").textContent).toBe("Lando Norris");
+});
+it("cycles statistics, saves the selected driver and opens their profile", async () => {
+  await open("/", "Bahrain Grand Prix");
+  fireEvent.click(screen.getByLabelText("Feature Max Verstappen"));
+  fireEvent.click(screen.getByText("Career points"));
+  expect(document.querySelector(".careerReadout b").textContent).toBe("76");
+  fireEvent.click(screen.getByLabelText("Save Max Verstappen"));
+  fireEvent.click(screen.getByText("View profile"));
+  await screen.findByLabelText("Remove Max Verstappen", {}, { timeout: 3500 });
+});
+it("opens the first podium entry for the standings year", async () => {
+  await open("/standings?year=2026", "Kimi Antonelli");
+  const podium = document.querySelectorAll(".podiumLine a");
+  expect(podium.length).toBe(3);
+  fireEvent.click(podium[0]);
+  await screen.findByText("Win rate", {}, { timeout: 3500 });
+  expect(screen.getByLabelText("Season").value).toBe("2026");
+});
+it("opens the desktop menu, navigates into telemetry and returns via the phone links", async () => {
+  await open("/", "Bahrain");
+  fireEvent.click(screen.getByText("More"));
+  fireEvent.click(document.querySelector(".browse a[href='/telemetry']"));
+  await screen.findByText("Lap summary", {}, { timeout: 3500 });
+  fireEvent.click(document.querySelector(".quickNav a[href='/']"));
+  await screen.findByText("View profile");
+});
+it("jumps to the next race schedule and shows all five sessions", async () => {
+  await open("/", "Bahrain Grand Prix");
+  fireEvent.click(screen.getByText("Race Weekend"));
+  await screen.findByText("Sprint Qualifying", {}, { timeout: 3000 });
+  expect(document.querySelectorAll(".session").length).toBe(5);
+});
+it("advances and rewinds upcoming rounds", async () => {
+  await open("/", "Bahrain Grand Prix");
+  const firstRace = () =>
+    document.querySelector(".raceRoll a").getAttribute("href");
+  expect(firstRace()).toBe("/calendar/2027/1");
+  fireEvent.click(screen.getByLabelText("Later races"));
+  expect(firstRace()).toBe("/calendar/2027/4");
+  fireEvent.click(screen.getByLabelText("Previous races"));
+  expect(firstRace()).toBe("/calendar/2027/1");
+});
+it("opens driver filters, narrows the grid and resets", async () => {
+  await open("/drivers", "Max Verstappen");
+  const filters = document.querySelector(".directoryFilters");
+  expect(filters.hidden).toBe(true);
+  fireEvent.click(screen.getByText("Filters"));
+  expect(filters.hidden).toBe(false);
+  fireEvent.change(screen.getByLabelText("Team"), {
+    target: { value: "ferrari" },
+  });
+  expect(document.querySelectorAll(".griditem").length).toBe(2);
+  fireEvent.click(screen.getByText("Reset filters"));
+  expect(document.querySelectorAll(".griditem").length).toBe(22);
+});
+it("shows the constructors table and its leader", async () => {
+  await open("/", "Bahrain Grand Prix");
+  fireEvent.click(
+    document.querySelector(".seasonBoard .tabs button:last-child"),
+  );
+  expect(document.querySelector(".leaderImage").getAttribute("href")).toBe(
+    "/constructors/mercedes",
+  );
+});
+it("connects studio colour choices to the garage and its photo fallback", async () => {
+  await open("/", "Bahrain Grand Prix");
+  fireEvent.click(screen.getByLabelText("Toggle 3D car model"));
+  await screen.findByText(/WebGL unavailable/, {}, { timeout: 3500 });
+  fireEvent.click(screen.getByLabelText("McLaren colours"));
+  expect(
+    screen.getByAltText("Archive race photograph").getAttribute("src"),
+  ).toBe("/photos/team-mclaren.webp");
+  fireEvent.click(document.querySelector(".modelCopy .hotLink"));
+  await screen.findByText("Car anatomy");
+  expect(screen.getByLabelText("Livery").value).toBe("mclaren");
+});
+it("shows title years and switches between the featured profile and archive photos", async () => {
+  await open("/drivers/max-verstappen?year=2027", "Win rate");
+  expect(document.querySelector(".profileArt .cutout")).toBeTruthy();
+  expect(document.querySelector(".titlePlaque").textContent).toContain(
+    "2021 · 2022 · 2023 · 2024",
+  );
+  expect(document.querySelectorAll(".careerBand dd")).toHaveLength(7);
+  fireEvent.change(screen.getByLabelText("Season"), {
+    target: { value: "2015" },
+  });
+  await waitFor(() =>
+    expect(document.querySelector(".profileArt img")?.getAttribute("src")).toBe(
+      "/photos/max-verstappen.webp",
+    ),
+  );
+  fireEvent.click(screen.getByText("Compare driver"));
+  await screen.findByText("Race starts");
+});
+it("uses a featured portrait in Leclerc’s profile and preserves favourites", async () => {
+  await open("/drivers/charles-leclerc", "Win rate");
+  expect(document.querySelector(".profileArt .portrait").alt).toBe(
+    "Charles Leclerc",
+  );
+  fireEvent.click(screen.getByLabelText("Save Charles Leclerc"));
+  fireEvent.click(screen.getByLabelText("Your profile"));
+  await screen.findByText("Charles Leclerc", { selector: "a" });
+});

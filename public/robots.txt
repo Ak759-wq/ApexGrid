@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apexgrid-topaz.vercel.app/sitemap.xml
