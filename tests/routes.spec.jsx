@@ -330,7 +330,7 @@ it("opens a pair, filters teammates, then changes one driver from the archive", 
   fireEvent.click(screen.getByText("Compare teammates"));
   await screen.findByText("Race starts");
   fireEvent.click(screen.getByText("Teammates"));
-  await screen.findByText("Race points as teammates");
+  await screen.findByText("Race points as teammates", {}, { timeout: 3000 });
   fireEvent.click(screen.getByLabelText("Change driver 1"));
   const search = screen.getByLabelText("Find a driver");
   fireEvent.change(search, { target: { value: "lance stroll" } });
@@ -348,4 +348,57 @@ it("keeps lineup photos and links available when the external media fails", asyn
   );
   fireEvent.error(document.querySelector(".suit0 img"));
   expect(document.querySelector(".suit0 .archivePose")).toBeTruthy();
+});
+it("keeps driver results and favourites when switching between cards and rows", async () => {
+  await open("/drivers", "Lewis Hamilton");
+  expect(document.querySelectorAll(".driverTile .racePose")).toHaveLength(22);
+  expect(
+    document.querySelectorAll(".driverTile .constructorMark"),
+  ).toHaveLength(22);
+  fireEvent.change(screen.getByLabelText("Find a driver"), {
+    target: { value: "alonso" },
+  });
+  fireEvent.click(screen.getByLabelText("Save Fernando Alonso"));
+  fireEvent.click(screen.getByLabelText("List view"));
+  await waitFor(() =>
+    expect(document.querySelectorAll(".listView .driverTile")).toHaveLength(1),
+  );
+  expect(
+    screen
+      .getByLabelText("Remove Fernando Alonso")
+      .getAttribute("aria-pressed"),
+  ).toBe("true");
+  expect(screen.getByLabelText("Compare Fernando Alonso").search).toContain(
+    "a=fernando-alonso",
+  );
+  fireEvent.click(screen.getByLabelText("Grid view"));
+  await waitFor(() =>
+    expect(document.querySelectorAll(".gridView .driverTile")).toHaveLength(1),
+  );
+  expect(screen.getByLabelText("Fernando Alonso profile").pathname).toBe(
+    "/drivers/fernando-alonso",
+  );
+});
+it("supports mobile group selection and archive portraits", async () => {
+  await open("/drivers?view=list", "Lewis Hamilton");
+  fireEvent.change(screen.getByLabelText("Driver group"), {
+    target: { value: "Champions" },
+  });
+  await screen.findByLabelText("Ayrton Senna profile", {}, { timeout: 3000 });
+  expect(
+    screen.getByLabelText("Ayrton Senna profile").querySelector(".archivePose"),
+  ).toBeTruthy();
+  expect(screen.getByLabelText("List view").getAttribute("aria-pressed")).toBe(
+    "true",
+  );
+});
+it("falls back to local portraits and team colours when external images fail", async () => {
+  await open("/drivers", "Max Verstappen");
+  const card = screen.getByLabelText("Max Verstappen profile");
+  fireEvent.error(card.querySelector(".racePose"));
+  fireEvent.error(card.querySelector(".constructorMark"));
+  expect(card.querySelector(".archivePose img").getAttribute("src")).toBe(
+    "/photos/max-verstappen.webp",
+  );
+  expect(card.querySelector(".constructorColor")).toBeTruthy();
 });

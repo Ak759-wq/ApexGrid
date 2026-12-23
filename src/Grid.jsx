@@ -11,7 +11,9 @@ import {
   Star,
   Box,
   ArrowRightLeft,
-  Plus,
+  Search,
+  LayoutGrid,
+  List,
   ArrowUpRight,
   SlidersHorizontal,
 } from "lucide-react";
@@ -32,9 +34,90 @@ import {
   Missing,
 } from "./ui";
 import Duel from "./Duel";
+import { pairs, RacingSuit, TeamMark } from "./Lineup";
 import { season, last, color, country, norm } from "./api";
 const rate = (n, s) => (s ? +((100 * n) / s).toFixed(1) : null);
 const byYear = (db) => Object.keys(db.seasons).reverse();
+function DriverCard({ driver, year }) {
+  const { db } = useApp();
+  const { id, name, surname, country, wins, titles, podiums } = driver;
+  const team = driver.slot?.team || driver.team;
+  const current = pairs[team]?.[id];
+  const first = name.endsWith(surname)
+    ? name.slice(0, -surname.length).trim()
+    : "";
+  const number = driver.slot?.number ?? driver.number;
+  const opponent =
+    id === "max-verstappen" ? "lewis-hamilton" : "max-verstappen";
+  return (
+    <article className="griditem driverTile" style={{ "--team": color(team) }}>
+      <Link
+        to={"/drivers/" + id + "?year=" + year}
+        className="driverFace"
+        aria-label={name + " profile"}
+      >
+        <div className="driverPhoto">
+          {current ? (
+            <RacingSuit driver={driver} side={1} loading="lazy" />
+          ) : (
+            <div className="archivePose">
+              <Portrait id={id} />
+            </div>
+          )}
+        </div>
+        <div className="driverIdentity">
+          <div className="driverTag">
+            {number != null ? (
+              <b>{number}</b>
+            ) : (
+              <span>
+                {driver.first}–{driver.last}
+              </span>
+            )}
+            <Flag code={country} />
+          </div>
+          <h3
+            style={{
+              "--letters": Math.max(10, (first ? surname : name).length),
+            }}
+          >
+            {first && <>{first} </>}
+            <strong>{first ? surname : name}</strong>
+          </h3>
+          <div className="driverConstructor">
+            <TeamMark key={team} team={team} />
+            {db.teams[team]?.name || "Independent"}
+          </div>
+        </div>
+      </Link>
+      <Save label={name} to={"/drivers/" + id} />
+      <div className="driverRecord">
+        <dl>
+          <div>
+            <dt>Wins</dt>
+            <dd>{wins}</dd>
+          </div>
+          <div>
+            <dt>Podiums</dt>
+            <dd>{podiums}</dd>
+          </div>
+          <div>
+            <dt>Titles</dt>
+            <dd>{titles}</dd>
+          </div>
+        </dl>
+        <Link
+          to={"/compare?a=" + id + "&b=" + opponent}
+          aria-label={"Compare " + name}
+        >
+          <ArrowRightLeft size={16} />
+          <span>Compare</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export function Grid({ team = false }) {
   const { db } = useApp(),
     [year, change] = useParam("year", season),
@@ -45,6 +128,23 @@ export function Grid({ team = false }) {
     [sort, sortBy] = useState("wins"),
     [limit, more] = useState(24);
   const [refine, expand] = useState(false);
+  const [layout, setLayout] = useParam("view", "grid");
+  const modes = [
+    "Current grid",
+    "Season",
+    "Champions",
+    ...(!team ? ["Rising stars"] : []),
+    "Past grid",
+    "All time",
+  ];
+  const switchMode = (m) => {
+    modeTo(m);
+    if (m === "Current grid") change(season);
+    more(24);
+    pick("");
+    choose("");
+    set("");
+  };
   const key = team ? "teams" : "drivers",
     entries = db[key],
     roster = db.seasons[year]?.[key] || [],
@@ -68,54 +168,54 @@ export function Grid({ team = false }) {
       sort === "name" ? a.name.localeCompare(b.name) : b[sort] - a[sort],
     );
   return (
-    <div className="page">
-      <Head
-        tag={"Formula 1 · " + year}
-        title={team ? "Constructors" : "Drivers"}
-        image={team ? "/studio/edition-1.webp" : "/studio/edition-0.webp"}
-      >
-        {team ? (
+    <div className={team ? "page" : "page driverDirectory"}>
+      {team ? (
+        <Head
+          tag={"Formula 1 · " + year}
+          title="Constructors"
+          image="/studio/edition-1.webp"
+        >
           <Link to="/teams" className="btn">
             Teams &amp; drivers <ArrowUpRight />
           </Link>
-        ) : (
-          <Link to="/compare" className="btn">
-            <ArrowRightLeft /> Compare drivers
+        </Head>
+      ) : (
+        <div className="gridHeading driverHeading">
+          <div>
+            <span>Formula 1 · {year}</span>
+            <h1>Drivers</h1>
+          </div>
+          <Link to="/compare" className="btn primary">
+            <ArrowRightLeft size={17} /> Compare drivers
           </Link>
-        )}
-      </Head>
-      <Tabs
-        items={[
-          "Current grid",
-          "Season",
-          "Champions",
-          ...(!team ? ["Rising stars"] : []),
-          "Past grid",
-          "All time",
-        ]}
-        value={mode}
-        onChange={(m) => {
-          modeTo(m);
-          if (m === "Current grid") change(season);
-          more(24);
-          pick("");
-          choose("");
-          set("");
-        }}
-      />
+        </div>
+      )}
+      <Tabs items={modes} value={mode} onChange={switchMode} />
       <div className="directoryBar">
+        {!team && <Search className="searchGlyph" size={19} />}
         <input
           type="search"
-          aria-label="Search"
+          aria-label={team ? "Find a team" : "Find a driver"}
           placeholder={team ? "Find a team" : "Find a driver"}
           value={q}
           onChange={(e) => set(e.target.value)}
         />
+        {!team && (
+          <div className="modeSelect">
+            <Select
+              hide
+              label="Driver group"
+              value={mode}
+              items={modes}
+              onChange={switchMode}
+            />
+          </div>
+        )}
         <Select
           hide
           label="Season"
           value={year}
-          items={byYear(db).map((y) => [y, y + " Season"])}
+          items={byYear(db).map((y) => [y, team ? y + " Season" : y])}
           onChange={(y) => {
             change(y);
             modeTo("Season");
@@ -128,12 +228,33 @@ export function Grid({ team = false }) {
           onClick={() => expand(!refine)}
         >
           <SlidersHorizontal size={17} />
-          {refine ? "Close filters" : "Filters"}
+          {team && refine ? "Close filters" : "Filters"}
           {nat || constructor || sort !== "wins" ? " •" : ""}
         </button>
-        <small>
-          {rows.length} {team ? "teams" : "drivers"}
-        </small>
+        {team ? (
+          <small>{rows.length} teams</small>
+        ) : (
+          <div
+            className="displaySwitch"
+            role="group"
+            aria-label="Driver layout"
+          >
+            {[
+              [LayoutGrid, "grid"],
+              [List, "list"],
+            ].map(([Icon, view]) => (
+              <button
+                key={view}
+                title={view === "grid" ? "Grid view" : "List view"}
+                aria-label={view === "grid" ? "Grid view" : "List view"}
+                aria-pressed={layout === view}
+                onClick={() => setLayout(view)}
+              >
+                <Icon size={19} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div hidden={!refine} className="directoryFilters">
         <Select
@@ -182,43 +303,55 @@ export function Grid({ team = false }) {
           Reset filters
         </button>
       </div>
-      {+year === season && (
-        <p className="source">
-          Provisional 2027 grid · Career totals through 2026
-        </p>
+      {team ? (
+        +year === season && (
+          <p className="source">
+            Provisional {season} grid · Career totals through {last}
+          </p>
+        )
+      ) : (
+        <div className="resultLine">
+          <b role="status">
+            {rows.length} {rows.length === 1 ? "driver" : "drivers"}
+          </b>
+          <small>
+            {+year === season &&
+              ["Season", "Current grid", "Rising stars"].includes(mode) &&
+              "Provisional " + season + " grid · "}
+            Career totals through {last}
+          </small>
+        </div>
       )}
-      <div className={team ? "trio" : "gallery"}>
+      <div
+        className={
+          team
+            ? "trio"
+            : "driverResults " + (layout === "list" ? "listView" : "gridView")
+        }
+      >
         {rows.slice(0, limit).map((d) => {
-          const id = d.id,
-            t = team ? id : d.slot?.team || d.team,
-            link = (team ? "/constructors/" : "/drivers/") + id;
+          const id = d.id;
+          if (!team) return <DriverCard key={id} driver={d} year={year} />;
+          const link = "/constructors/" + id;
           return (
             <article
               key={id}
               className="griditem"
-              style={{ "--team": color(t) }}
+              style={{ "--team": color(id) }}
             >
               <Link to={link + "?year=" + year} className="subject">
-                {team ? (
-                  db.photos["team-" + id] ? (
-                    <img
-                      className="portrait"
-                      src={"/photos/team-" + id + ".webp"}
-                      alt={d.name + " in 2026"}
-                    />
-                  ) : (
-                    <div className="silhouette">{d.slot?.car || d.first}</div>
-                  )
+                {db.photos["team-" + id] ? (
+                  <img
+                    className="portrait"
+                    src={"/photos/team-" + id + ".webp"}
+                    alt={d.name + " in 2026"}
+                  />
                 ) : (
-                  <DriverArt id={id} team={t} />
-                )}
-                {!team && (d.slot?.number ?? d.number) != null && (
-                  <b className="carNumber">{d.slot?.number ?? d.number}</b>
+                  <div className="silhouette">{d.slot?.car || d.first}</div>
                 )}
                 <div>
                   <small>
-                    <Flag code={d.country} />{" "}
-                    {team ? country(d.country) : db.teams[t]?.name}{" "}
+                    <Flag code={d.country} /> {country(d.country)}
                   </small>
                   <h3>{d.name}</h3>
                 </div>
@@ -228,24 +361,9 @@ export function Grid({ team = false }) {
                 <small>
                   {d.wins} wins · {d.titles} titles
                 </small>
-                {team ? (
-                  <Link to={link}>
-                    Profile <ArrowUpRight size={16} />
-                  </Link>
-                ) : (
-                  <Link
-                    to={
-                      "/compare?a=" +
-                      id +
-                      "&b=" +
-                      (id === "max-verstappen"
-                        ? "lewis-hamilton"
-                        : "max-verstappen")
-                    }
-                  >
-                    <Plus size={16} /> Compare
-                  </Link>
-                )}
+                <Link to={link}>
+                  Profile <ArrowUpRight size={16} />
+                </Link>
               </div>
             </article>
           );

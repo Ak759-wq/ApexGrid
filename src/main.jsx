@@ -32,6 +32,7 @@ import "./home.css";
 import "./edition.css";
 import "./paddock.css";
 import "./lineup.css";
+import "./drivers.css";
 const routes = {
   teams: lazy(() => import("./Teams")),
   calendar: lazy(() =>
@@ -520,8 +521,9 @@ function Credits() {
         flag-icons (MIT).
       </p>
       <p>
-        Team lineups and driver comparisons use 2026 car and driver images
-        hosted by <a href="https://www.formula1.com/en/teams">Formula 1</a>.
+        The driver directory, team lineups and comparisons use team marks and
+        2026 driver and car images hosted by{" "}
+        <a href="https://www.formula1.com/en/teams">Formula 1</a>.
       </p>
       <p>
         Photographs from Wikimedia Commons, resized and converted to WebP under

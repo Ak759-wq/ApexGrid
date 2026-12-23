@@ -23,13 +23,32 @@ export const pairs = {
 export const teamIds = Object.keys(pairs);
 const folder = (id) =>
   id === "red-bull" ? "redbullracing" : id.replaceAll("-", "");
-const media = (team, size) =>
+const media = (team, size, year = 2026) =>
   "https://media.formula1.com/image/upload/" +
   size +
-  "/q_auto/v1740000001/common/f1/2026/" +
+  "/q_auto/v1740000001/common/f1/" +
+  year +
+  "/" +
   team +
   "/";
-export function RacingSuit({ driver, side }) {
+export function TeamMark({ team }) {
+  const [failed, setFailed] = useState(false);
+  if (!Object.hasOwn(pairs, team) || failed)
+    return <i className="constructorColor" />;
+  const t = folder(team);
+  const year = ["audi", "cadillac"].includes(t) ? 2026 : 2025;
+  const variant = t === "ferrari" ? "light" : "white";
+  return (
+    <img
+      className="constructorMark"
+      src={media(t, "c_fit,h_64", year) + year + t + "logo" + variant + ".webp"}
+      onError={() => setFailed(true)}
+      loading="lazy"
+      alt=""
+    />
+  );
+}
+export function RacingSuit({ driver, side, loading }) {
   const [failed, error] = useState(false);
   const code = pairs[driver.team]?.[driver.id];
   if (!code || failed)
@@ -42,6 +61,7 @@ export function RacingSuit({ driver, side }) {
   return (
     <img
       className="racePose"
+      loading={loading}
       alt={driver.name}
       onError={() => error(true)}
       src={

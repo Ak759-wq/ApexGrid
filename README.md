@@ -29,6 +29,14 @@ Start with **Sector 2**. Verstappen gained 0.922 seconds there, nearly half the 
 
 Browse all **11 teams** or jump straight to [Aston Martin](https://apexgrid-topaz.vercel.app/teams?team=aston-martin). Select a driver to open their profile, the car to inspect it in 3D, or **Compare teammates** to see who finished ahead more often. The provisional 2027 pairings use 2026 imagery and career totals through 2026.
 
+### Find a driver
+
+| [Driver cards](https://apexgrid-topaz.vercel.app/drivers) | [Compact list](https://apexgrid-topaz.vercel.app/drivers?view=list) |
+| :--- | :--- |
+| ![Team-coloured driver cards with portraits, racing numbers and career records](docs/screenshots/drivers.png) | ![Compact driver rows with wins, podiums and titles in aligned columns](docs/screenshots/drivers-list.png) |
+
+Search by name or filter by team and nationality. Switch views to scan the same results, use the heart to save a favourite or select **Compare** to open Head-to-Head.
+
 ## Explore the archive
 
 | [Compare drivers](https://apexgrid-topaz.vercel.app/compare) | [Explore a circuit](https://apexgrid-topaz.vercel.app/circuits/bahrain) |
@@ -101,5 +109,5 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 - [Historical data and circuit credits](public/data/F1DB.txt) · F1DB contributors and Jules Roy, CC BY 4.0.
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
 - [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
-- The [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
+- The [driver directory](src/Grid.jsx), [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
 - [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

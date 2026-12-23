@@ -1,0 +1,688 @@
+.page.driverDirectory {
+  padding-top: 0;
+}
+.driverDirectory .driverHeading {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(136px, 11vw, 193px);
+  margin: 0 0 16px;
+}
+.driverHeading:before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--inset));
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #100d14 2%,
+      #300f1cd4 25%,
+      #090a0e08 64%,
+      #090a0edb 94%
+    ),
+    url("/studio/edition-0.webp") 62% 42% / cover;
+  border-bottom: 1px solid #ffffff1c;
+}
+.driverHeading h1 {
+  font-size: clamp(42px, 4vw, 74px);
+}
+.driverHeading .btn.primary {
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 10px;
+  padding-inline: 20px;
+}
+.modeSelect {
+  display: none;
+}
+.driverDirectory > .tabs {
+  margin: 0;
+  gap: clamp(18px, 2.3vw, 42px);
+  max-width: 100%;
+}
+.driverDirectory .directoryBar {
+  position: relative;
+  display: flex;
+  margin: 20px 0 0;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.searchGlyph {
+  position: absolute;
+  left: 15px;
+  top: calc(50% - 9.5px);
+  color: #aaadbb;
+  pointer-events: none;
+}
+.page.driverDirectory .directoryBar :is(input[type="search"], select, .refine),
+.displaySwitch {
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  height: 44px;
+  min-height: 44px;
+  background: #14151b;
+  font-size: 14px;
+  font-weight: 580;
+}
+.page.driverDirectory .directoryBar input[type="search"] {
+  padding: 0 12px 0 43px;
+  max-width: 380px;
+  min-width: 0;
+  width: 30%;
+}
+.page.driverDirectory .directoryBar .refine {
+  padding: 0 17px;
+  gap: 9px;
+}
+.page.driverDirectory .directoryBar .refine:is(:hover, [aria-expanded="true"]) {
+  color: white;
+  border-color: #ffffff56;
+  background: #242630;
+}
+.displaySwitch {
+  margin-left: auto;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+}
+.displaySwitch button {
+  display: grid;
+  place-items: center;
+  color: #a8aaba;
+  width: 39px;
+  border-radius: 6px;
+}
+.displaySwitch button[aria-pressed="true"] {
+  background: #343640;
+  color: white;
+  box-shadow: 0 1px 4px #05050a28;
+}
+.displaySwitch button:hover {
+  color: white;
+}
+.resultLine {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  margin: 20px 0 16px;
+}
+.resultLine:before {
+  content: "";
+  height: 1px;
+  background: #ffffff18;
+  flex: 1;
+}
+.resultLine b {
+  font-size: 15px;
+  order: -1;
+  font-weight: 700;
+}
+.resultLine small {
+  font-size: 13px;
+  color: #acafbe;
+}
+.driverResults {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 1.55vw, 30px);
+  margin-bottom: 30px;
+}
+.page .griditem.driverTile {
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #16171e;
+  border: 1px solid #ffffff20;
+  transition:
+    border-color 0.24s,
+    box-shadow 0.24s;
+}
+.driverTile:focus-within,
+.page .griditem.driverTile:hover {
+  border-color: color-mix(in srgb, var(--team) 65%, transparent);
+  box-shadow: 0 6px 28px #0005;
+}
+.driverFace {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 84% 6%,
+      color-mix(in srgb, var(--team) 85%, white),
+      transparent 71%
+    ),
+    linear-gradient(
+      131deg,
+      color-mix(in srgb, var(--team) 15%, #090a10),
+      color-mix(in srgb, var(--team) 32%, #090a10) 62%,
+      #101119
+    );
+}
+.driverFace:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    124deg,
+    transparent 41%,
+    #ffffff17 41.2%,
+    #fff0 52%,
+    transparent 54%,
+    #ffffff18 54.2%,
+    transparent 65%,
+    transparent 85%,
+    #ffffff12 85.2%,
+    transparent
+  );
+  mask-image: linear-gradient(180deg, #000, transparent 94%);
+}
+.driverFace:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #090a1040 0%, transparent 60%),
+    linear-gradient(0deg, #090a106e, transparent 25%);
+  pointer-events: none;
+}
+.driverPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.driverPhoto .racePose {
+  position: absolute;
+  top: 3cqw;
+  left: 43%;
+  width: 58%;
+  height: auto;
+  transition: transform 0.35s;
+  transform-origin: center 12%;
+  filter: drop-shadow(-1.2cqw 1.4cqw 1.7cqw #06060d42);
+}
+.driverFace:hover .racePose {
+  transform: scale(1.045);
+}
+.driverPhoto .archivePose {
+  margin-left: auto;
+  width: 57%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 45%);
+}
+.driverPhoto .archivePose :is(.portrait, .silhouette) {
+  object-position: 50% 12%;
+  border-radius: 0;
+}
+.driverPhoto .silhouette {
+  display: grid;
+  place-items: center;
+  background: none;
+}
+.driverPhoto .silhouette svg {
+  width: 55%;
+  height: auto;
+  color: #ffffff60;
+}
+.driverIdentity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 54cqw;
+  padding: 5.3cqw 0 5.5cqw 5.6cqw;
+  width: 59%;
+  text-shadow: 0 2px 9px #04040740;
+}
+.driverTag,
+.driverConstructor,
+.driverRecord,
+.driverRecord dl,
+.driverRecord a {
+  display: flex;
+  align-items: center;
+}
+.driverTag {
+  gap: 3.5cqw;
+  line-height: 1;
+}
+.driverTag b {
+  font:
+    900 italic 9.6cqw/0.95 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.07em;
+  font-variation-settings: "wdth" 119;
+  transform: skewX(-6deg);
+}
+.driverTag .flag {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  object-fit: cover;
+  border-radius: 100%;
+  box-shadow: 0 0 0 1px #fff3;
+}
+.driverTag span {
+  font: 580 3.5cqw var(--mono);
+  color: #e6e6ef;
+}
+.driverIdentity h3 {
+  margin: 4.8cqw 0 3.9cqw;
+  font:
+    540 5cqw/1.13 Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.driverIdentity strong {
+  display: block;
+  font:
+    770 min(8.25cqw, calc(82cqw / var(--letters)))/1.08 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.052em;
+}
+.driverConstructor {
+  gap: 2.1cqw;
+  font-size: 3.45cqw;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.constructorMark {
+  width: auto;
+  height: 5.3cqw;
+  max-width: 10cqw;
+  object-fit: contain;
+}
+.constructorColor {
+  border-left: 3px solid var(--team);
+  height: 1em;
+}
+.driverDirectory .griditem.driverTile > .save {
+  top: 3.5cqw;
+  right: 3.5cqw;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: clamp(34px, 9cqw, 46px);
+  height: auto;
+  aspect-ratio: 1;
+  background: #0b0c1347;
+  border: 1px solid #fff5;
+  color: white;
+  z-index: 1;
+}
+.driverDirectory
+  .griditem.driverTile
+  > .save:is(:hover, [aria-pressed="true"]) {
+  color: #ff4357;
+  background: #fafafa;
+}
+.driverDirectory .griditem.driverTile > .save svg {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+.driverRecord {
+  padding: 3.6cqw 5.4cqw;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff1f;
+  gap: 3cqw;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--team) 6%, #15161d),
+    #16171c
+  );
+}
+.driverRecord dl {
+  margin: 0;
+  width: 58%;
+  justify-content: space-between;
+}
+.driverRecord dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+.driverRecord dt {
+  font-size: clamp(11px, 2.9cqw, 15px);
+  color: #c1c2cb;
+  line-height: 1.3;
+}
+.driverRecord dd {
+  font:
+    690 clamp(16px, 4.8cqw, 25px)/1.1 Numbers,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.driverRecord a {
+  font-size: clamp(12px, 3.15cqw, 16px);
+  font-weight: 650;
+  gap: 1.5cqw;
+  justify-content: center;
+  background: #ffffff08;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  padding: 0 2.8cqw;
+  min-height: clamp(36px, 9.3cqw, 48px);
+}
+.driverRecord a:hover {
+  background: #fff;
+  color: #0a0a0e;
+}
+@media (max-width: 1100px) {
+  .driverResults {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .driverDirectory .driverHeading {
+    min-height: 125px;
+    margin-bottom: 9px;
+    gap: 6px;
+  }
+  .driverHeading h1 {
+    font-size: 36px;
+  }
+  .driverDirectory .driverHeading .btn.primary {
+    padding: 0 11px;
+    min-height: 39px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .driverDirectory > .tabs {
+    display: none;
+  }
+  .driverDirectory .modeSelect {
+    display: block;
+    min-width: 0;
+  }
+  .modeSelect .select,
+  .modeSelect .select span {
+    display: block;
+  }
+  .driverDirectory .directoryBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .driverDirectory .directoryBar .searchGlyph {
+    top: 12px;
+  }
+  .page.driverDirectory .directoryBar input[type="search"] {
+    grid-column: 1/3;
+    width: 100%;
+    max-width: none;
+  }
+  .driverDirectory .directoryBar .select select {
+    width: 100%;
+    padding-left: 10px;
+  }
+  .page.driverDirectory .directoryBar .refine {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .displaySwitch button {
+    flex: 1;
+  }
+  .directoryBar .displaySwitch {
+    grid-row: 1;
+    grid-column: 3;
+    width: 100%;
+  }
+  .driverDirectory .directoryBar .select select {
+    padding-right: 31px;
+  }
+  .driverDirectory .directoryBar .select svg {
+    right: 9px;
+  }
+  .driverDirectory .directoryBar .refine {
+    width: 100%;
+  }
+  .driverDirectory .directoryBar .select {
+    min-width: 0;
+  }
+  .resultLine {
+    margin: 15px 0 13px;
+    gap: 6px;
+  }
+  .resultLine b {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .resultLine small {
+    font-size: 11px;
+    text-align: right;
+    text-wrap: balance;
+  }
+  .resultLine:before {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .driverResults {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .page.driverDirectory .directoryBar :is(select, .refine) {
+    font-size: 12px;
+  }
+  .driverDirectory .directoryBar {
+    gap: 5px;
+  }
+  .driverDirectory .directoryBar .select select {
+    padding-right: 24px;
+  }
+  .directoryBar .displaySwitch button {
+    min-width: 31px;
+  }
+  .driverDirectory .driverHeading .btn.primary {
+    font-size: 11px;
+  }
+}
+/* Compact standings-style rows use the same data, controls and links. */
+.driverResults.listView {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.listView .driverTile.griditem {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: stretch;
+  border-radius: 12px;
+  min-height: 88px;
+  padding-right: 70px;
+}
+.listView .driverFace {
+  background: none;
+  align-items: center;
+}
+.listView .driverFace:before,
+.listView .driverFace:after {
+  display: none;
+}
+.listView .driverPhoto {
+  position: relative;
+  align-self: stretch;
+  flex: none;
+  width: clamp(80px, 8vw, 118px);
+  background: radial-gradient(ellipse at 50% 8%, var(--team), #17181e 114%);
+}
+.listView .driverPhoto .racePose {
+  width: 100%;
+  left: 0;
+  top: 4px;
+}
+.listView .driverPhoto .archivePose {
+  width: 100%;
+  mask-image: none;
+  position: absolute;
+  inset: 0;
+}
+.listView .driverIdentity {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(65px, 7vw, 108px) 1fr;
+  align-items: center;
+  min-height: 0;
+  width: auto;
+  gap: 5px 12px;
+  padding: 12px 10px;
+}
+.listView .driverTag {
+  grid-row: 1/3;
+  flex-direction: column;
+  gap: 6px;
+}
+.listView .driverTag b {
+  font-size: 24px;
+}
+.listView .driverTag span {
+  font-size: 11px;
+}
+.listView .driverTag .flag {
+  width: 18px;
+  height: 18px;
+}
+.listView .driverIdentity h3,
+.listView .driverIdentity strong {
+  display: inline;
+  font:
+    720 clamp(18px, 1.44vw, 26px)/1.18 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.listView .driverConstructor {
+  font-size: 14px;
+  color: #c9cbd6;
+  gap: 8px;
+  font-weight: 550;
+}
+.listView .constructorMark {
+  height: 16px;
+  max-width: 32px;
+}
+.listView .driverRecord {
+  gap: 16px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.listView .driverRecord dl {
+  width: auto;
+  flex: 1;
+}
+.listView .driverRecord dl div {
+  flex: 1;
+}
+.listView .driverRecord dd {
+  font-size: 20px;
+}
+.listView .driverRecord dt {
+  font-size: 12px;
+}
+.listView .driverRecord a {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 0 15px;
+  gap: 8px;
+}
+.driverDirectory .listView .griditem.driverTile > .save {
+  width: 40px;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: #fff3;
+}
+@media (max-width: 900px) {
+  .listView .driverTile.griditem {
+    padding-right: 60px;
+  }
+  .listView .driverRecord a {
+    padding: 0;
+    width: 40px;
+  }
+  .listView .driverRecord a span {
+    display: none;
+  }
+  .driverDirectory .listView .griditem.driverTile > .save {
+    right: 10px;
+  }
+  .listView .driverRecord dl {
+    gap: 10px;
+  }
+  .listView .driverIdentity {
+    grid-template-columns: 54px 1fr;
+    gap: 5px;
+  }
+}
+@media (max-width: 740px) {
+  .listView .driverTile.griditem {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .listView .driverFace {
+    min-height: 72px;
+    padding-right: 48px;
+  }
+  .listView .driverPhoto {
+    width: 68px;
+  }
+  .listView .driverIdentity {
+    gap: 6px;
+    padding: 8px 5px;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .listView .driverIdentity h3,
+  .listView .driverIdentity strong {
+    font-size: 16px;
+  }
+  .listView .driverConstructor {
+    font-size: 12px;
+  }
+  .listView .driverRecord {
+    padding: 7px 12px 7px 16px;
+    border-top: 1px solid #fff1;
+  }
+  .listView .driverRecord a span {
+    display: inline;
+  }
+  .listView .driverRecord a {
+    width: auto;
+    padding-inline: 10px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .listView .driverRecord dl div {
+    gap: 2px;
+  }
+  .listView .driverRecord dd {
+    font-size: 15px;
+  }
+  .listView .driverRecord dt {
+    font-size: 11px;
+  }
+  .listView .driverTag b {
+    font-size: 19px;
+  }
+  .listView .driverTag span {
+    font-size: 10px;
+    text-align: center;
+    max-width: 43px;
+  }
+  .driverDirectory .listView .griditem.driverTile > .save {
+    width: 35px;
+    top: 36px;
+  }
+}
