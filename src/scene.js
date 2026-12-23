@@ -1,341 +1,373 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-export async function scene(host, color, parts, ctrl, cancel) {
-  const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(33, 1, 0.02, 100),
-    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
-  host.appendChild(renderer.domElement);
-  const pm = new T.PMREMGenerator(renderer),
-    room = new RoomEnvironment(),
-    env = pm.fromScene(room);
-  scene.environment = env.texture;
-  room.dispose();
-  pm.dispose();
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.minDistance = 1;
-  controls.maxDistance = 15;
-  controls.maxPolarAngle = Math.PI * 0.53;
-  controls.enableDamping = true;
-  const vec = (...x) => new T.Vector3(...x),
-    body = new T.Group();
-  scene.add(body);
-  const mat = (c, m = 0.2, r = 0.36) =>
-    new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r });
-  const targetPaint = new T.Color(color);
-  const paint = mat(color, 0.55, 0.19),
-    black = mat(0x101216, 0.4),
-    tyre = mat(0x101012, 0.1, 0.76),
-    chrome = mat(0x84888b, 0.8),
-    glass = mat(0x03060c, 0.3, 0.1),
-    stripe = mat(0xffba21);
-  const groups = parts.map(() => new T.Group());
-  body.add(...groups);
-  function mesh(g, m, x, y, z, index) {
-    const obj = new T.Mesh(g, m);
-    obj.position.set(x, y, z);
-    (groups[index] || body).add(obj);
-    return obj;
-  }
-  const box = (x, y, z, w, h, d, m, n) =>
-    mesh(new T.BoxGeometry(w, h, d), m, x, y, z, n);
-  const oval = (x, y, z, w, h, d, m, n) => {
-    const o = mesh(new T.SphereGeometry(1, 42, 26), m, x, y, z, n);
-    o.scale.set(w, h, d);
-    return o;
-  };
-  function rod(a, b, width, m, n) {
-    const v = vec(...a),
-      u = vec(...b),
-      mid = v.clone().lerp(u, 0.5),
-      o = mesh(
-        new T.CylinderGeometry(width, width, v.distanceTo(u), 12),
-        m,
-        ...mid.toArray(),
-        n,
-      );
-    o.quaternion.setFromUnitVectors(vec(0, 1, 0), u.sub(v).normalize());
-    return o;
-  }
-  function shell(stations, m, n) {
-    let pos = [],
-      ix = [];
-    const N = 40;
-    stations.forEach(([x, y, w, h], i) => {
-      for (let j = 0; j < N; j++) {
-        const a = (j * 2 * Math.PI) / N;
-        pos.push(x, y + h * Math.sin(a), w * Math.cos(a));
-        let k = i * N + j,
-          l = i * N + ((j + 1) % N);
-        if (i) ix.push(k - N, k, l, l, l - N, k - N);
-      }
-    });
-    const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    g.setIndex(ix);
-    g.computeVertexNormals();
-    m.side = T.DoubleSide;
-    mesh(g, m, 0, 0, 0, n);
-  }
-  if (import.meta.env.VITE_MODEL_URL) {
-    const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
-    const model = await new GLTFLoader().loadAsync(
-      import.meta.env.VITE_MODEL_URL,
-    );
-    body.add(model.scene);
-  } else {
-    shell(
-      [
-        [-2.76, 0.22, 0.018, 0.018],
-        [-2.65, 0.24, 0.11, 0.07],
-        [-2.05, 0.39, 0.14, 0.114],
-        [-1.45, 0.47, 0.185, 0.149],
-        [-1.03, 0.48, 0.27, 0.217],
-        [-0.78, 0.45, 0.33, 0.3],
-        [-0.3, 0.43, 0.364, 0.293],
-        [0.44, 0.405, 0.335, 0.31],
-        [1.84, 0.36, 0.13, 0.16],
-        [2.1, 0.38, 0.03, 0.04],
-      ],
-      paint,
-      3,
-    );
-    box(0.49, 0.105, 0, 3.18, 0.07, 1.59, black, 5);
-    box(1.91, 0.16, 0, 0.79, 0.05, 1.25, black, 6).rotation.z = 0.21;
-    shell(
-      [
-        [-0.47, 0.37, 0.4, 0.22],
-        [-0.3, 0.44, 0.77, 0.224],
-        [0.4, 0.465, 0.788, 0.231],
-        [1.2, 0.35, 0.56, 0.16],
-        [1.68, 0.31, 0.27, 0.144],
-      ],
-      paint,
-      4,
-    );
-    shell(
-      [
-        [0.04, 0.63, 0.29, 0.305],
-        [0.19, 0.78, 0.225, 0.438],
-        [0.55, 0.725, 0.23, 0.42],
-        [1.32, 0.604, 0.17, 0.256],
-        [2, 0.5, 0.053, 0.1],
-      ],
-      paint,
-      10,
-    );
-    oval(-0.29, 0.724, 0, 0.455, 0.084, 0.274, glass, 3);
-    oval(0.172, 1.09, 0, 0.19, 0.149, 0.169, black, 11);
-    oval(0.059, 1.094, 0, 0.12, 0.11, 0.121, glass, 11);
-    rod([-0.71, 0.718, 0], [-0.625, 0.97, 0], 0.024, black, 2);
-    rod([-0.57, 0.749, -0.14], [-0.57, 0.749, 0.14], 0.05, black, 12);
-    const path = new T.CatmullRomCurve3(
-      [
-        [0.07, 0.758, -0.292],
-        [-0.235, 0.913, -0.287],
-        [-0.62, 0.97, 0],
-        [-0.235, 0.913, 0.287],
-        [0.07, 0.758, 0.292],
-      ].map((x) => vec(...x)),
-    );
-    mesh(new T.TubeGeometry(path, 42, 0.03, 10, false), black, 0, 0, 0, 2);
-    for (let j = 0; j < 4; j++) {
-      box(
-        -2.59 + 0.11 * j,
-        0.126 + 0.04 * j,
-        0,
-        0.17,
-        0.035,
-        1.87,
-        j === 3 ? paint : black,
-        0,
-      ).rotation.z = 0.2;
-      box(
-        2.16 + 0.073 * j,
-        0.87 + 0.063 * j,
-        0,
-        0.18,
-        0.038,
-        1.054,
-        j === 3 ? paint : black,
-        1,
-      ).rotation.z = 0.35;
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const vec = (...x) => new T.Vector3(...x);
+const center = vec(0, 0.49, 0);
+const angles = {
+  Reset: [-0.89, 0.48, 1],
+  Front: [-1, 0.12, 0],
+  Rear: [1, 0.12, 0],
+  Side: [0, 0.095, 1],
+  Top: [0, 1, 0.0001],
+};
+function dispose(root) {
+  const resources = new Set();
+  root.traverse((o) => {
+    if (o.geometry) resources.add(o.geometry);
+    if (!o.material) return;
+    for (const m of [].concat(o.material)) {
+      resources.add(m);
+      for (const prop of Object.values(m))
+        if (prop?.isTexture) resources.add(prop);
     }
-    for (const s of [-1, 1]) {
-      box(-2.44, 0.193, s * 0.939, 0.54, 0.23, 0.027, paint, 0);
-      box(2.2, 0.84, s * 0.53, 0.47, 0.5, 0.024, black, 1);
-      rod([1.91, 0.42, s * 0.1], [2.18, 0.91, s * 0.1], 0.045, black, 1);
-      rod([-0.7, 0.63, s * 0.26], [-0.59, 0.733, s * 0.515], 0.017, black, 3);
-      box(-0.58, 0.74, s * 0.52, 0.09, 0.07, 0.162, black, 3);
-      oval(-0.36, 0.482, s * 0.492, 0.073, 0.133, 0.247, glass, 4);
-      for (const x of [-1.65, 1.62]) {
-        const z = 0.826 * s,
-          w = x < 0 ? 0.31 : 0.375;
-        for (const v of [-1, 1])
-          for (const h of [0.255, 0.498])
-            rod([x + 0.44 * v, h, s * 0.14], [x, h, z], 0.021, black, 7);
-        box(x, 0.39, 0.647 * s, 0.19, 0.203, 0.076, black, 8);
-        const wheel = (r, d, m, offset) => {
-          const o = mesh(
-            new T.CylinderGeometry(r, r, d, 72),
-            m,
-            x,
-            0.37,
-            z + offset * s,
-            9,
-          );
-          o.rotation.x = Math.PI / 2;
-          return o;
-        };
-        wheel(0.37, w, tyre, 0);
-        wheel(0.245, w + 0.012, black, 0);
-        wheel(0.059, w + 0.025, chrome, 0);
-        for (let j = 0; j < 14; j++) {
-          const a = (j * Math.PI) / 7;
-          box(
-            x + 0.133 * Math.sin(a),
-            0.37 + 0.133 * Math.cos(a),
-            z + s * (w / 2 + 0.01),
-            0.022,
-            0.164,
-            0.012,
-            chrome,
-            9,
-          ).rotation.z = -a;
-        }
-        for (const r of [0.276, 0.324])
-          mesh(
-            new T.TorusGeometry(r, 0.006, 6, 64),
-            stripe,
-            x,
-            0.37,
-            z + (w / 2 + 0.003) * s,
-            9,
-          );
+  });
+  for (const r of resources) {
+    r.dispose();
+    r.image?.close?.();
+  }
+}
+
+// The body, wings and wheel hubs use different origins across the eleven models.
+// Centre each car in metres and travel in world coordinates, above any quantized meshes.
+function assemble(car, custom, url) {
+  // Several exports keep the wing skin in Body and only its decals in
+  // the named wing node. Only move independently modelled assemblies.
+  const gp4 = /\/(alpine-a526|racing-bulls-vcarb03)\.glb$/.test(url);
+  const freeFront =
+    gp4 ||
+    /\/(mclaren-mcl40|ferrari-sf26|aston-martin-amr26|haas-vf26|williams-fw48|redbull-rb22)\.glb$/.test(
+      url,
+    );
+  const bounds = new T.Box3().setFromObject(car, true);
+  const shift = bounds.getCenter(vec()).negate();
+  shift.y = -bounds.min.y;
+  car.position.add(shift);
+  const pieces = [];
+  const wheels = [];
+  car.updateMatrixWorld(true);
+  car.traverse((obj) => {
+    if (!custom) {
+      const wheel = /^([FR])([LR])_Wheel/.exec(obj.name);
+      if (wheel) {
+        const p = new T.Box3().setFromObject(obj, true).getCenter(vec());
+        wheels.push(p);
+        pieces.push({
+          obj,
+          origin: obj.position.clone(),
+          offset: vec(0, 0.04, Math.sign(p.z) * 0.63),
+        });
+      } else if (/front_wing/i.test(obj.name) || /rear_wing/i.test(obj.name)) {
+        const front = /front_wing/i.test(obj.name);
+        if (front ? !freeFront : !gp4) return;
+        pieces.push({
+          obj,
+          origin: obj.position.clone(),
+          part: front ? 0 : 1,
+          offset: front ? vec(-0.58, 0.08, 0) : vec(0.48, 0.34, 0),
+        });
       }
     }
+    if (!obj.isMesh || custom) return;
+    const m = obj.material,
+      name = m.name.toLowerCase();
+    if (m.map) m.map.anisotropy = 4;
+    if (m.alphaTest > 0) m.alphaToCoverage = true;
+    if (/tyre|tread|sidewall/.test(name)) {
+      m.roughness = 0.77;
+      m.metalness = 0.02;
+    } else if (/decal|sticker|logo|number/.test(name)) {
+      m.polygonOffset = true;
+      m.polygonOffsetFactor = -1;
+      m.polygonOffsetUnits = -1;
+      m.roughness = 0.43;
+    } else if (/paint|body|chassis|livery|\.tga/.test(name)) {
+      m.roughness = 0.29;
+      m.metalness = 0.18;
+    } else if (/carbon/.test(name)) {
+      m.roughness = 0.47;
+      m.metalness = 0.18;
+    }
+  });
+  return { pieces, wheels, half: bounds.getSize(vec()).multiplyScalar(0.5) };
+}
+
+// Layer soft contact shadows under the floor, wing and actual wheel contact patches.
+function footprint(wheels) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  ctx.translate(512, 256);
+  ctx.scale(128, 128);
+  function shade(x, z, rx, rz, a) {
+    ctx.save();
+    ctx.translate(x, z);
+    ctx.scale(rx, rz);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (const [t, f] of [
+      [0, 1],
+      [0.42, 0.88],
+      [0.68, 0.47],
+      [1, 0],
+    ])
+      g.addColorStop(t, "rgba(0,0,0," + a * f + ")");
+    ctx.fillStyle = g;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
   }
-  const light = new T.DirectionalLight(0xffffff, 2.1);
-  light.position.set(-3, 4, 3);
-  const rim = new T.DirectionalLight(0xb6d9ff, 2.6);
-  rim.position.set(2, 3.5, -4);
-  scene.add(light, rim);
-  const warm = new T.Color(0xff943e),
-    cool = new T.Color(0x67bdff),
-    neutral = new T.Color(0xffffff);
-  const marker = mesh(
-    new T.SphereGeometry(0.068, 24, 20),
-    new T.MeshBasicMaterial({ color: 0xff8e00 }),
-    0,
-    0,
-    0,
-  );
-  const shadow = mesh(
-    new T.PlaneGeometry(6.7, 3.5),
-    new T.ShaderMaterial({
+  shade(0, 0, 3.65, 1.65, 0.61);
+  shade(0.42, 0, 2.15, 1.06, 0.91);
+  shade(-1.35, 0, 1.33, 0.51, 0.72);
+  shade(-2.37, 0, 0.5, 1.23, 0.7);
+  for (const w of wheels) {
+    shade(w.x, w.z, 0.55, 0.42, 0.5);
+    shade(w.x, w.z, 0.22, 0.26, 0.86);
+  }
+  const mesh = new T.Mesh(
+    new T.PlaneGeometry(8, 4),
+    new T.MeshBasicMaterial({
+      map: new T.CanvasTexture(canvas),
       transparent: true,
       depthWrite: false,
-      vertexShader:
-        "varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-      fragmentShader:
-        "varying vec2 v;void main(){gl_FragColor=vec4(0.,0.,0.,.84*(1.-smoothstep(.14,.5,length(v-.5))));}",
     }),
-    0,
-    0.004,
-    0,
   );
-  shadow.rotation.x = -Math.PI / 2;
-  let pos,
-    focus,
-    prev = -1,
-    active = true,
-    frame;
-  const center = vec(0, 0.47, 0),
-    base = vec(-5, 2.65, 6.6);
-  camera.position.copy(base);
-  controls.target.copy(center);
-  function command(type) {
-    focus = center.clone();
-    pos = {
-      Reset: base,
-      Front: vec(-6, 1, 0),
-      Rear: vec(6, 1, 0),
-      Side: vec(0, 1.15, 8.8),
-      Top: vec(0, 9, 0.001),
-    }[type];
-    if (!pos) {
-      focus = controls.target.clone();
-      pos = camera.position.clone().lerp(focus, type === "in" ? 0.2 : -0.2);
-    }
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = -0.006;
+  return mesh;
+}
+export async function scene(host, url, parts, ctrl, signal, custom, compact) {
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  let car;
+  try {
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw Error("Car unavailable");
+    const data = await response.arrayBuffer();
+    signal.throwIfAborted();
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    car = (await loader.parseAsync(data, new URL(".", response.url).href))
+      .scene;
+    signal.throwIfAborted();
+  } catch (e) {
+    if (car) dispose(car);
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw e;
   }
-  ctrl.current = { ...ctrl.current, command };
-  controls.addEventListener("start", () => {
-    pos = null;
-  });
-  const resize = new ResizeObserver(() => {
-    let w = host.clientWidth,
+  const stage = new T.Scene(),
+    camera = new T.PerspectiveCamera(30, 1, 0.025, 90);
+  const samples = Math.max(1.35, Math.min(1.85, devicePixelRatio));
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.94;
+  const room = new RoomEnvironment(),
+    pm = new T.PMREMGenerator(renderer),
+    env = pm.fromScene(room, 0.025, 0.1, 100, { size: 64 });
+  stage.environment = env.texture;
+  stage.environmentIntensity = 0.92;
+  room.dispose();
+  pm.dispose();
+  const key = new T.DirectionalLight(0xffffff, 2.0);
+  key.position.set(-3, 5, 2);
+  const edge = new T.DirectionalLight(0xdbe9ff, 3.0);
+  edge.position.set(2, 3, -4);
+  const { pieces, wheels, half } = assemble(car, custom, url);
+  const shadow = footprint(wheels);
+  const pin = new T.Mesh(
+    new T.SphereGeometry(0.035, 20, 12),
+    new T.MeshBasicMaterial({
+      color: 0xffca26,
+      depthTest: false,
+      toneMapped: false,
+    }),
+  );
+  pin.renderOrder = 99;
+  stage.add(car, shadow, key, edge, pin);
+  host.appendChild(renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.minDistance = 0.72;
+  controls.maxDistance = 25;
+  controls.maxPolarAngle = Math.PI * 0.51;
+  controls.target.copy(center);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tones = { Studio: 0xffffff, Sunset: 0xffa05b, Cool: 0x78bcff };
+  let lastFrame = 0,
+    updating = false,
+    view = "Reset",
+    goal,
+    amount = 0,
+    frame,
+    first = true;
+  const focus = vec();
+  const hw = wheels.find((p) => p.x < 0 && p.z > 0);
+  const explosion = (i) =>
+    i === 9
+      ? vec(0, 0.04, 0.63)
+      : pieces.find((p) => p.part === i)?.offset || vec();
+  function partPoint(i) {
+    const [, , x, y, z] = parts[i];
+    if (i === 9 && hw) return hw.clone().setZ(hw.z + 0.18);
+    return vec(x, y, z);
+  }
+  function fit(name) {
+    const expanded = ctrl.current.explode;
+    const axis = vec(...angles[name]).normalize();
+    const right = vec().crossVectors(camera.up, axis).normalize();
+    const up = vec().crossVectors(axis, right);
+    const tan = Math.tan((camera.fov * Math.PI) / 360);
+    const wide =
+      tan *
+      camera.aspect *
+      (compact
+        ? 0.83
+        : expanded || name === "Rear" || name === "Front"
+          ? 0.86
+          : 0.96);
+    const high = tan * (compact ? 0.86 : height < 480 ? 0.62 : 0.7);
+    focus.copy(center);
+    if (expanded) focus.y += 0.13;
+    if (name === "Reset") focus.x = expanded ? -0.08 : -0.22;
+    let distance = 0;
+    for (const sign of [-1, 1]) {
+      for (const side of [-1, 1]) {
+        const corners = [
+          [
+            sign * (half.x + (expanded ? 0.58 : 0)),
+            sign < 0 ? 0.14 : 1.02,
+            side * (sign < 0 ? 0.95 : 0.57),
+          ],
+          [sign * 2.16, 0, side * (expanded ? 1.7 : 1.06)],
+          [sign * 2.16, 0.78, side * (expanded ? 1.7 : 1.06)],
+          [0.18, 1.26, side * 0.15],
+          [half.x + (expanded ? 0.48 : 0), expanded ? 1.48 : 1.1, side * 0.6],
+          [-half.x - (expanded ? 0.58 : 0), 0.1, side * 0.95],
+        ];
+        for (const p of corners) {
+          const v = vec(...p).sub(focus);
+          distance = Math.max(
+            distance,
+            v.dot(axis) +
+              Math.max(
+                Math.abs(v.dot(right)) / wide,
+                Math.abs(v.dot(up)) / high,
+              ),
+          );
+        }
+      }
+    }
+    goal = focus.clone().addScaledVector(axis, distance);
+  }
+  function command(type) {
+    lastFrame = performance.now();
+    view = type;
+    if (angles[type]) fit(type);
+    else if (type === "part" && ctrl.current.part >= 0) {
+      const i = ctrl.current.part;
+      focus
+        .copy(partPoint(i))
+        .addScaledVector(explosion(i), Number(ctrl.current.explode));
+      const dir =
+        i === 1 || i === 6
+          ? [1.4, 0.95, 2]
+          : i === 12 || i === 3
+            ? [1, 1.55, 0.58]
+            : i === 11
+              ? [-1.5, 0.75, 0.6]
+              : [-1.3, 0.94, 2];
+      goal = focus
+        .clone()
+        .add(vec(...dir).multiplyScalar(Math.max(1, 1 / camera.aspect)));
+    } else {
+      focus.copy(controls.target);
+      goal = camera.position.clone().lerp(focus, type === "in" ? 0.22 : -0.25);
+    }
+    request();
+  }
+  function update(reset = false) {
+    const state = ctrl.current;
+    pin.visible = state.part >= 0;
+    key.color.set(tones[state.light] || tones.Studio);
+    if (reset) command(pin.visible ? "part" : "Reset");
+    request();
+  }
+  function request() {
+    if (!updating && !frame && !signal.aborted)
+      frame = requestAnimationFrame(draw);
+  }
+  function draw() {
+    frame = null;
+    const { part, explode } = ctrl.current;
+    const now = performance.now();
+    const blend =
+      first || reduced
+        ? 1
+        : 1 - Math.exp(-Math.min(230, Math.max(16, now - lastFrame)) / 75);
+    lastFrame = now;
+    first = false;
+    if (goal) {
+      camera.position.lerp(goal, blend);
+      controls.target.lerp(focus, blend);
+      if (camera.position.distanceTo(goal) < 0.003) {
+        camera.position.copy(goal);
+        controls.target.copy(focus);
+        goal = null;
+      } else request();
+    }
+    const next = Number(explode);
+    amount += (next - amount) * blend;
+    if (Math.abs(next - amount) > 0.002) request();
+    else amount = next;
+    for (const { obj, origin, offset } of pieces)
+      obj.position.copy(origin).addScaledVector(offset, amount);
+    shadow.material.opacity = 1 - 0.58 * amount;
+    if (part >= 0)
+      pin.position
+        .copy(partPoint(part))
+        .addScaledVector(explosion(part), amount);
+    updating = true;
+    controls.update();
+    updating = false;
+    renderer.render(stage, camera);
+  }
+  let width, height;
+  function size() {
+    const w = host.clientWidth,
       h = host.clientHeight;
+    if (!w || !h || (width === w && height === h)) return;
+    width = w;
+    height = h;
+    renderer.setPixelRatio(Math.min(samples, Math.sqrt(2200000 / (w * h))));
     camera.aspect = w / h;
-    camera.fov = w / h < 1.3 ? 46 : 33;
+    camera.fov = T.MathUtils.radToDeg(
+      2 * Math.atan(0.31 / Math.min(1.7, camera.aspect)),
+    );
+    if (!compact) camera.setViewOffset(w, h, 0, Math.min(h * 0.075, 32), w, h);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-  });
-  resize.observe(host);
-  const io = new IntersectionObserver(([e]) => (active = e.isIntersecting));
-  io.observe(host);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function render() {
-    frame = requestAnimationFrame(render);
-    if (!active || cancel()) return;
-    const { part, light: mode, explode } = ctrl.current;
-    light.color.lerp(
-      mode === "Sunset" ? warm : mode === "Cool" ? cool : neutral,
-      reduced ? 1 : 0.09,
-    );
-    if (ctrl.current.teamColor)
-      paint.color.lerp(
-        targetPaint.set(ctrl.current.teamColor),
-        reduced ? 1 : 0.13,
-      );
-    marker.visible = part >= 0;
-    groups.forEach((g, i) => {
-      const [, x, y, z] = parts[i];
-      g.position.lerp(
-        explode ? vec(x * 0.37, y * 0.9, z * 0.57) : vec(0, 0, 0),
-        reduced ? 1 : 0.09,
-      );
-      if (i === part) marker.position.set(x, y, z).add(g.position);
-    });
-    if (part !== prev) {
-      prev = part;
-      if (part >= 0) {
-        focus = marker.position.clone();
-        pos = focus.clone().add(vec(part === 1 ? 1.5 : -1.5, 1.25, 2.65));
-      } else command("Reset");
-    }
-    if (pos) {
-      camera.position.lerp(pos, reduced ? 1 : 0.11);
-      controls.target.lerp(focus, reduced ? 1 : 0.11);
-      if (camera.position.distanceTo(pos) < 0.005) pos = null;
-    }
-    controls.update();
-    renderer.render(scene, camera);
+    if (angles[view]) fit(view);
+    request();
   }
-  render();
+  controls.addEventListener("start", () => {
+    goal = null;
+    view = "orbit";
+  });
+  controls.addEventListener("change", request);
+  const resize = new ResizeObserver(size);
+  ctrl.current = { ...ctrl.current, command, update };
+  size();
+  update(true);
+  cancelAnimationFrame(frame);
+  draw();
+  resize.observe(host);
   return () => {
     cancelAnimationFrame(frame);
-    io.disconnect();
     resize.disconnect();
     controls.dispose();
-    body.traverse((o) => {
-      o.geometry?.dispose();
-      o.material?.dispose?.();
-    });
+    dispose(stage);
     env.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();
     renderer.domElement.remove();
   };
 }

@@ -29,8 +29,8 @@ Start with **Sector 2**. Verstappen gained 0.922 seconds there, nearly half the 
 | ![Max Verstappen and Lewis Hamilton in the head-to-head view](docs/screenshots/compare.png) | ![Bahrain circuit outline and lap records](docs/screenshots/circuits.png) |
 | Compare careers, pick a shared season or look at teammates. | Inspect the track layout, fastest laps and past winners. |
 | **[Revisit the 1988 season](https://apexgrid-topaz.vercel.app/history/1988)** | **[Enter the 3D garage](https://apexgrid-topaz.vercel.app/garage)** |
-| ![Ayrton Senna's 1988 championship in the season archive](docs/screenshots/history-1988.png) | ![Orange concept car in the interactive garage with its component selector](docs/screenshots/garage.png) |
-| Follow Senna's first title through the results and standings. | Rotate the concept car, change the lighting and inspect individual parts. |
+| ![Ayrton Senna's 1988 championship in the season archive](docs/screenshots/history-1988.png) | ![McLaren MCL40 in the interactive garage with its component selector](docs/screenshots/garage.png) |
+| Follow Senna's first title through the results and standings. | Choose from 11 cars on the 2026 grid. Rotate a car, detach wheels and wings or zoom in on the cockpit. |
 
 For a what-if scenario, open the [race strategy simulator](https://apexgrid-topaz.vercel.app/simulators?mode=Race). Change the pit lap, tyre wear or rain onset and compare the projected race times. The [model](src/model.js) exposes the assumptions behind each estimate.
 
@@ -42,7 +42,7 @@ For a what-if scenario, open the [race strategy simulator](https://apexgrid-topa
 
 Choose a Grand Prix to see sessions in your time zone. **Add to calendar** downloads an `.ics` file with a 15-minute reminder. Save drivers and races to **My Grid** without creating an account. Preferences stay in the current browser unless you configure account sync.
 
-All screenshots above come from the [Vercel deployment](https://apexgrid-topaz.vercel.app/). Dates, standings and countdowns reflect the time of capture.
+Screenshots show the [web app](https://apexgrid-topaz.vercel.app/) at desktop and mobile sizes. Dates, standings and countdowns reflect the time of capture.
 
 ## Run locally
 
@@ -93,4 +93,5 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 
 - [Historical data and circuit credits](public/data/F1DB.txt) · F1DB contributors and Jules Roy, CC BY 4.0.
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
+- [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
 - [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

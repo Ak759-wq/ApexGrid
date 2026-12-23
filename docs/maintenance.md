@@ -31,9 +31,11 @@ The default build uses browser storage for favourites and preferences. Make a co
 
 ### Custom car model
 
-The default [Three.js scene](../src/scene.js) builds an illustrative car from geometry. Browsers without WebGL fall back to a photograph.
+The [Three.js scene](../src/scene.js) loads one team-specific GLB at a time. [cars.js](../src/cars.js) maps all 11 teams to 2026 models. Nine CC BY files are packaged locally with Meshopt compression and WebP textures. The Alpine and Racing Bulls files stream directly from a pinned upstream release via jsDelivr. See [model attribution](../public/models/credits.txt) for the terms. A failed download or missing WebGL falls back to a team photograph.
 
-For a model you have rights to distribute, place an uncompressed GLB at `public/models/car.glb` and set `VITE_MODEL_URL=/models/car.glb`. Use metres, Y up, the nose pointing along negative X and wheels on the ground. Centre the model and adjust the component coordinates in [Garage.jsx](../src/Garage.jsx). Exploded view is available only for the built-in model.
+Keep the wheel and wing node names if updating these assets. Component markers are approximate. Exploded view detaches the four wheels and any independently modelled wings. Wing decals that share their bodywork with the chassis stay attached.
+
+For a model you have rights to distribute, place an uncompressed GLB at `public/models/car.glb` and set `VITE_MODEL_URL=/models/car.glb`. Use metres, Y up, the nose pointing along negative X and wheels on the ground. Centre the model and adjust the component coordinates in [Garage.jsx](../src/Garage.jsx). Exploded view is available only for the included team models.
 
 ## Verification
 

@@ -76,3 +76,46 @@ test("race archive integrity and media", () => {
         assert.ok(existsSync("public/photos/" + d.id + ".webp"));
   }
 });
+
+test("every 2026 team has a distinct, credited 3D car", async () => {
+  const { grid, carURL } = await import("../src/cars.js");
+  const credits = readFileSync("public/models/credits.txt", "utf8");
+  const urls = new Set();
+  for (const { id } of db.seasons[2026].teams) {
+    const url = carURL(id);
+    assert.ok(!urls.has(url), id);
+    urls.add(url);
+    if (grid[id][2]) {
+      assert.match(
+        url,
+        /^https:\/\/cdn\.jsdelivr\.net\/gh\/[^@]+@[a-f0-9]{40}\//,
+      );
+      assert.ok(credits.includes(grid[id][2]));
+      continue;
+    }
+    assert.ok(credits.includes(grid[id][1]));
+    const data = readFileSync("public" + url);
+    assert.equal(data.toString("utf8", 0, 4), "glTF");
+    assert.equal(data.readUInt32LE(8), data.length);
+    const gltf = JSON.parse(
+      data.toString("utf8", 20, 20 + data.readUInt32LE(12)),
+    );
+    const parts = gltf.nodes.map((n) => n.name);
+    for (const name of [
+      "Body",
+      "Front_Wing",
+      "Rear_Wing",
+      "FL_Wheel",
+      "FR_Wheel",
+      "RL_Wheel",
+      "RR_Wheel",
+    ]) {
+      assert.ok(parts.includes(name), id + " / " + name);
+    }
+    assert.ok(
+      gltf.images.length && gltf.images.every((i) => i.bufferView != null),
+    );
+    assert.ok(gltf.extensionsUsed.includes("EXT_meshopt_compression"));
+  }
+  assert.equal(urls.size, 11);
+});

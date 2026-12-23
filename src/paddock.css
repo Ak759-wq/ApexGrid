@@ -1238,3 +1238,131 @@ main[data-section="profile"] .page .panel .spread {
     font-size: 0.7rem;
   }
 }
+
+/* Motorsport studio */
+.garage .showroom,
+.turntable .showroom {
+  --light: #686d78;
+  background: radial-gradient(
+    ellipse 72% 66% at 51% 38%,
+    var(--light),
+    #30333d 60%,
+    #12141a 100%
+  );
+  isolation: isolate;
+}
+.showroom[data-light="Sunset"] {
+  --light: #a96951;
+}
+.showroom[data-light="Cool"] {
+  --light: #36578d;
+}
+.showroom canvas {
+  cursor: grab;
+}
+.showroom canvas:active {
+  cursor: grabbing;
+}
+.showroom .carLoading,
+.showroom .carError,
+.modelNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.showroom .carLoading,
+.showroom .carError {
+  position: absolute;
+  inset: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: white;
+}
+.showroom .carLoading span {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: pitspin 0.9s linear infinite;
+}
+@keyframes pitspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.showroom .carError {
+  top: auto;
+  background: #08090de6;
+  padding: 12px;
+}
+.showroom .carError small {
+  position: static;
+}
+.showroom .carError button {
+  padding: 7px 14px;
+  background: white;
+  color: black;
+  border-radius: 5px;
+}
+.modelNote {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.81rem;
+  color: #acb0ba;
+}
+.modelNote small {
+  font-size: inherit;
+}
+.modelNote a:hover {
+  color: white;
+}
+.page.garage .showroom .tools {
+  background: #101115c9;
+  border: 1px solid #ffffff20;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 96%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  justify-content: center;
+  padding: 7px 10px;
+  gap: 5px;
+}
+.page.garage .showroom .tools button {
+  font-size: 13px;
+  padding: 8px 9px;
+}
+.page.garage .showroom .tools button:hover {
+  background: #ffffff18;
+}
+@media (max-width: 650px) {
+  .page.garage .showroom .tools {
+    width: 94%;
+    bottom: 10px;
+  }
+  .page.garage .showroom .tools button {
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 650px) {
+  .page.garage .showroom .tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .page.garage .showroom .tools button {
+    width: 100%;
+    justify-content: center;
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .page.garage .showroom .tools button:nth-child(8) {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}

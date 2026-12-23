@@ -2,25 +2,26 @@ import React, { useState, useRef, useEffect } from "react";
 import { Box, Maximize, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { useApp, useParam, Head, Select, Tabs, Stats, Table } from "./ui";
 import { color, last } from "./api";
+import { grid, carURL } from "./cars";
 const parts = [
   [
     "Front wing",
     "The flaps shape the air reaching the front wheels and create load on the front axle.",
-    -2.52,
+    -2.44,
     0.2,
     0,
   ],
   [
     "Rear wing",
     "The rear aerofoil adds stability at speed, with a drag cost on straights.",
-    2.16,
+    2.37,
     1,
     0,
   ],
   [
     "Halo",
     "A titanium structure diverts large objects away from the driver’s head.",
-    -0.35,
+    -0.45,
     0.97,
     0,
   ],
@@ -83,7 +84,7 @@ const parts = [
   [
     "Air intake",
     "The opening above the driver feeds the engine and auxiliary cooling systems.",
-    0.18,
+    0.19,
     1.09,
     0,
   ],
@@ -97,54 +98,79 @@ const parts = [
 ];
 export function Model({ team, part, light, compact }) {
   const ref = useRef(),
-    ctrl = useRef(),
-    [fallback, fail] = useState(false),
+    ctrl = useRef({ part, light, explode: false }),
+    [status, setStatus] = useState("loading"),
+    [attempt, retry] = useState(0),
     [explode, set] = useState(false);
+  const custom = import.meta.env.VITE_MODEL_URL;
+  const fallback = status === "error";
   useEffect(() => {
-    let destroy,
-      cancel = false;
+    const controller = new AbortController();
+    let dispose;
+    // Keep the matching team photo visible while retrying after a WebGL failure.
+    setStatus((previous) => (previous === "error" ? "error" : "loading"));
     import("./scene")
       .then(async (m) => {
-        if (!cancel)
-          destroy = await m.scene(
-            ref.current,
-            color(team),
-            parts,
-            ctrl,
-            () => cancel,
-          );
+        if (controller.signal.aborted) return;
+        dispose = await m.scene(
+          ref.current,
+          custom || carURL(team),
+          parts,
+          ctrl,
+          controller.signal,
+          Boolean(custom),
+          compact,
+        );
+        if (controller.signal.aborted) dispose();
+        else setStatus("ready");
       })
-      .catch(() => fail(true));
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus("error");
+      });
     return () => {
-      cancel = true;
-      destroy?.();
+      controller.abort();
+      dispose?.();
+      ctrl.current = { ...ctrl.current, update: null, command: null };
     };
-  }, []);
+  }, [team, attempt, compact, custom]);
   useEffect(() => {
-    ctrl.current = {
-      ...ctrl.current,
-      part,
-      light,
-      explode,
-      teamColor: color(team),
-    };
-  }, [part, light, explode, team]);
+    const reset =
+      ctrl.current.part !== part || ctrl.current.explode !== explode;
+    Object.assign(ctrl.current, { part, light, explode });
+    ctrl.current.update?.(reset);
+  }, [part, light, explode]);
   function command(type) {
     ctrl.current?.command?.(type);
   }
   return (
     <>
-      <div className="showroom" ref={ref}>
+      <div className="showroom" data-light={light} ref={ref}>
+        {status === "loading" && (
+          <div className="carLoading" role="status">
+            <span />
+            Loading {custom ? "model" : grid[team][0]}…
+          </div>
+        )}
         {fallback && (
           <>
             <img
               alt="Archive race photograph"
               src={"/photos/team-" + team + ".webp"}
             />
-            <small>WebGL unavailable · 2026 photography</small>
+            <div className="carError">
+              <small>Model or WebGL unavailable · 2026 photo</small>
+              <button
+                onClick={() => {
+                  setStatus("loading");
+                  retry((n) => n + 1);
+                }}
+              >
+                Retry 3D
+              </button>
+            </div>
           </>
         )}
-        {!fallback && !compact && (
+        {status === "ready" && !compact && (
           <>
             <button
               className="icon full"
@@ -197,7 +223,14 @@ export function Model({ team, part, light, compact }) {
         )}
       </div>
       {!compact && (
-        <small>Drag to orbit · Scroll to zoom · Right-drag to pan</small>
+        <div className="modelNote">
+          {!fallback && <small>Drag to orbit · Pinch or scroll to zoom</small>}
+          {!custom && (
+            <a href="/models/credits.txt">
+              3D model · {grid[team][2] || "Tyler_Dave"} ↗
+            </a>
+          )}
+        </div>
       )}
     </>
   );
@@ -221,7 +254,11 @@ export default function Garage() {
       <Head
         tag="3D Garage"
         title="The F1 Garage"
-        desc="Rotate the concept car and explore its components."
+        desc={
+          import.meta.env.VITE_MODEL_URL
+            ? "Explore the car in 3D."
+            : db.teams[team.id].name + " " + grid[team.id][0] + " · 2026 season"
+        }
       >
         <div className="paintSelector">
           <span style={{ background: color(team.id) }} />
@@ -230,7 +267,10 @@ export default function Garage() {
             label="Livery"
             value={team.id}
             items={s.teams.map((t) => [t.id, db.teams[t.id].name])}
-            onChange={choose}
+            onChange={(v) => {
+              P(-1);
+              choose(v);
+            }}
           />
         </div>
       </Head>
@@ -239,7 +279,9 @@ export default function Garage() {
           <Model key={team.id} team={team.id} light={light} part={part} />
         </div>
         <section className="panel">
-          <div className="finish">{db.teams[team.id].name}</div>
+          <div className="finish">
+            {db.teams[team.id].name} · {grid[team.id][0]}
+          </div>
           <h2>Car anatomy</h2>
           <Tabs
             items={["Studio", "Sunset", "Cool"]}

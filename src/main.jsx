@@ -518,8 +518,10 @@ function Credits() {
         Photographs from Wikimedia Commons, resized and converted to WebP under
         the original licenses. The hero images, category covers and selected
         page banners, including the driver spotlight cutouts, are AI
-        illustrations. The Hamilton portrait adapts supplied reference art. The
-        interactive model is an original engineering illustration.
+        illustrations. The Hamilton portrait adapts supplied reference art. See
+        the <a href="/models/credits.txt">3D car credits</a> for models by Dave
+        Love (Tyler_Dave), Fongu and Isaint, adapted for the web by Rayman0106
+        and contributors.
       </p>
       <div className="credits">
         {Object.entries(db.photos).map(([id, p]) => (
