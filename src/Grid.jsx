@@ -25,13 +25,13 @@ import {
   Portrait,
   Save,
   Name,
-  Share,
   Select,
   Tabs,
   Table,
   Chart,
   Missing,
 } from "./ui";
+import Duel from "./Duel";
 import { season, last, color, country, norm } from "./api";
 const rate = (n, s) => (s ? +((100 * n) / s).toFixed(1) : null);
 const byYear = (db) => Object.keys(db.seasons).reverse();
@@ -74,7 +74,11 @@ export function Grid({ team = false }) {
         title={team ? "Constructors" : "Drivers"}
         image={team ? "/studio/edition-1.webp" : "/studio/edition-0.webp"}
       >
-        {!team && (
+        {team ? (
+          <Link to="/teams" className="btn">
+            Teams &amp; drivers <ArrowUpRight />
+          </Link>
+        ) : (
           <Link to="/compare" className="btn">
             <ArrowRightLeft /> Compare drivers
           </Link>
@@ -577,53 +581,6 @@ function Person({ team, id }) {
     </div>
   );
 }
-function Choice({ id, onChange, label }) {
-  const { db } = useApp();
-  const [q, set] = useState("");
-  const rows = Object.values(db.drivers)
-    .filter((x) => norm(x.name).includes(norm(q)))
-    .sort((a, b) => b.wins - a.wins);
-  return (
-    <div className="choice">
-      <input
-        aria-label={label}
-        value={q}
-        placeholder={"Search " + label}
-        onChange={(e) => set(e.target.value)}
-      />
-      <Select
-        hide
-        label={label}
-        value={id}
-        onChange={(v) => {
-          onChange(v);
-          set("");
-        }}
-        items={[
-          [id, db.drivers[id].name],
-          ...rows.filter((x) => x.id !== id).map((x) => [x.id, x.name]),
-        ]}
-      />
-      {q && (
-        <div className="matches">
-          {!rows.length
-            ? "No driver found"
-            : rows.slice(0, 5).map((x) => (
-                <button
-                  key={x.id}
-                  onClick={() => {
-                    onChange(x.id);
-                    set("");
-                  }}
-                >
-                  {x.name}
-                </button>
-              ))}
-        </div>
-      )}
-    </div>
-  );
-}
 export function Compare() {
   const { db } = useApp(),
     [a, A] = useParam("a", "max-verstappen"),
@@ -666,6 +623,7 @@ export function Compare() {
                 wins: all.filter((x) => x[2] === 1).length,
                 podiums: all.filter((x) => x[2] && x[2] <= 3).length,
                 points: all.reduce((v, x) => v + x[3], 0),
+                progress: all.map((x) => x[3]),
               };
       return {
         ...stats,
@@ -684,46 +642,11 @@ export function Compare() {
     });
   const palette = [
     color(p.team),
-    color(p.team) === color(q.team) ? "#f4c769" : color(q.team),
+    color(p.team) === color(q.team) ? "#e4e9ff" : color(q.team),
   ];
   return (
-    <div className="page">
-      <Head
-        tag="Driver comparison"
-
-        title="Head-to-Head"
-      >
-        <Share label={p.name + " vs " + q.name} />
-      </Head>
-      <div className="comparison">
-        {drivers.map((d, i) => (
-          <section className="versus" key={i} style={{ "--team": palette[i] }}>
-            <DriverArt id={d.id} />
-            <div>
-              <Flag code={d.country} />
-              <h2>{d.name}</h2>
-              <p>
-                {d.first}–{d.last}
-              </p>
-              <Choice
-                label={"driver " + (i + 1)}
-                id={d.id}
-                onChange={i ? B : A}
-              />
-            </div>
-          </section>
-        ))}
-        <button
-          className="round swap"
-          aria-label="Swap drivers"
-          onClick={() => {
-            A(b);
-            B(a);
-          }}
-        >
-          <ArrowRightLeft />
-        </button>
-      </div>
+    <div className="page matchPage">
+      <Duel drivers={drivers} change={[A, B]} palette={palette} />
       <div className="tools">
         <Tabs
           items={["Career", "Same season", "Teammates"]}
@@ -742,6 +665,13 @@ export function Compare() {
         <div className="two">
           <section className="panel">
             <h2>{tab} statistics</h2>
+            <div className="rivalLabels">
+              {drivers.map((d, i) => (
+                <b key={d.id} style={{ "--t": palette[i] }}>
+                  {d.surname}
+                </b>
+              ))}
+            </div>
             {Object.entries({
               titles: "Titles",
               starts: "Race starts",
@@ -755,21 +685,18 @@ export function Compare() {
               avg: "Average finish",
               qual: "Average qualifying",
               dnf: "DNFs",
-              h2h: "Head-to-head races",
-              q2: "Head-to-head qualifying",
             })
-              .filter(
-                ([k]) =>
-                  data.some((d) => d[k] != null) &&
-                  (!["h2h", "q2"].includes(k) || pair.length),
-              )
+              .filter(([k]) => data.some((d) => d[k] != null))
               .map(([k, name]) => (
                 <div className="metric" key={k}>
                   {data.map((d, i) => (
                     <React.Fragment key={i}>
                       {i === 1 && <span>{name}</span>}
                       <b>
-                        {d[k] ?? "—"}
+                        {d[k] == null
+                          ? "—"
+                          : d[k].toLocaleString("en-US") +
+                            (k.endsWith("Rate") ? "%" : "")}
                         <i
                           style={{
                             background: palette[i],
@@ -785,11 +712,41 @@ export function Compare() {
                 </div>
               ))}
           </section>
-          <section className="panel">
+          <section className="panel formPanel">
+            {pair.length > 0 && (
+              <div className="raceDuels">
+                <h2>Head-to-head</h2>
+                <small>
+                  {pair.length} shared Grands Prix · Higher position when both
+                  have a result
+                </small>
+                {["h2h", "q2"].map((key) => (
+                  <div key={key}>
+                    <div>
+                      <b>{data[0][key]}</b>
+                      <span>
+                        {key === "h2h" ? "Race finishes" : "Qualifying"}
+                      </span>
+                      <b>{data[1][key]}</b>
+                    </div>
+                    <div>
+                      {data.map((d, i) => (
+                        <i
+                          key={i}
+                          style={{ background: palette[i], flex: d[key] }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
             <h2>
               {tab === "Same season"
                 ? "Points by round"
-                : "Career wins by season"}
+                : tab === "Teammates"
+                  ? "Race points as teammates"
+                  : "Career wins by season"}
             </h2>
             <Chart
               markers
@@ -797,7 +754,7 @@ export function Compare() {
                 name: d.surname,
                 color: palette[i],
                 data:
-                  tab === "Same season"
+                  tab !== "Career"
                     ? data[i].progress
                     : getSeasons(db, d.id, false)
                         .filter((s) => +s.year <= last)
@@ -807,7 +764,9 @@ export function Compare() {
             <small>
               {tab === "Same season"
                 ? "Championship points after each round"
-                : "Season number since debut"}{" "}
+                : tab === "Teammates"
+                  ? "Points scored in each shared Grand Prix"
+                  : "Season number since debut"}{" "}
               · Scoring systems and race counts vary by era.
             </small>
             <h2 className="block">Shared race finishes</h2>

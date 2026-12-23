@@ -3,6 +3,7 @@ const base = "https://apexgrid-topaz.vercel.app";
 const db = JSON.parse(fs.readFileSync("public/data/archive.json"));
 const paths = {
   drivers: "Drivers",
+  teams: "Teams & drivers",
   calendar: "Race Calendar",
   constructors: "Constructors",
   standings: "Championship Standings",

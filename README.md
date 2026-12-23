@@ -6,6 +6,7 @@
 <p align="center">
   <strong><a href="https://apexgrid-topaz.vercel.app/">Open ApexGrid</a></strong> ·
   <a href="https://apexgrid-topaz.vercel.app/calendar">Race calendar</a> ·
+  <a href="https://apexgrid-topaz.vercel.app/teams">Teams &amp; drivers</a> ·
   <a href="#a-lap-around-bahrain">Try the telemetry</a> ·
   <a href="#run-locally">Run locally</a>
 </p>
@@ -22,12 +23,18 @@ Start with **Sector 2**. Verstappen gained 0.922 seconds there, nearly half the 
 
 [Replay the race](https://apexgrid-topaz.vercel.app/live?view=Race%20replay&session=9472) to see the running order at each lap crossing, pit stops and race control messages.
 
+## Meet the teams
+
+[![Oscar Piastri and Lando Norris with the McLaren MCL40, individual career totals and team records](docs/screenshots/teams.png)](https://apexgrid-topaz.vercel.app/teams?team=mclaren)
+
+Browse all **11 teams** or jump straight to [Aston Martin](https://apexgrid-topaz.vercel.app/teams?team=aston-martin). Select a driver to open their profile, the car to inspect it in 3D, or **Compare teammates** to see who finished ahead more often. The provisional 2027 pairings use 2026 imagery and career totals through 2026.
+
 ## Explore the archive
 
 | [Compare drivers](https://apexgrid-topaz.vercel.app/compare) | [Explore a circuit](https://apexgrid-topaz.vercel.app/circuits/bahrain) |
 | :--- | :--- |
 | ![Max Verstappen and Lewis Hamilton in the head-to-head view](docs/screenshots/compare.png) | ![Bahrain circuit outline and lap records](docs/screenshots/circuits.png) |
-| Compare careers, pick a shared season or look at teammates. | Inspect the track layout, fastest laps and past winners. |
+| Swap drivers or search the archive. Compare careers, a shared season or races as teammates. | Inspect the track layout, fastest laps and past winners. |
 | **[Revisit the 1988 season](https://apexgrid-topaz.vercel.app/history/1988)** | **[Explore the Ferrari SF-26 in 3D](https://apexgrid-topaz.vercel.app/garage?team=ferrari)** |
 | ![Ayrton Senna's 1988 championship in the season archive](docs/screenshots/history-1988.png) | [![Ferrari SF-26 in the 3D garage with zoom, camera and exploded-view controls](docs/screenshots/garage-sf26.png)](https://apexgrid-topaz.vercel.app/garage?team=ferrari) |
 | Follow Senna's first title through the results and standings. | Rotate the SF-26, zoom in on the cockpit or switch to another team on the 2026 grid. |
@@ -94,4 +101,5 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 - [Historical data and circuit credits](public/data/F1DB.txt) · F1DB contributors and Jules Roy, CC BY 4.0.
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
 - [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
+- The [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
 - [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

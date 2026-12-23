@@ -295,3 +295,57 @@ it("uses a featured portrait in Leclerc’s profile and preserves favourites", a
   fireEvent.click(screen.getByLabelText("Your profile"));
   await screen.findByText("Charles Leclerc", { selector: "a" });
 });
+it("links every team poster to the provisional drivers and their garage", async () => {
+  await open("/teams", "Team summary");
+  const archive = JSON.parse(readFileSync("public/data/archive.json"));
+  const roster = archive.seasons[2027].drivers;
+  expect(document.querySelectorAll(".teamIndex a")).toHaveLength(11);
+  for (const team of new Set(roster.map((d) => d.team))) {
+    fireEvent.change(screen.getByLabelText("Team"), {
+      target: { value: team },
+    });
+    await waitFor(() =>
+      expect(document.querySelector(".carLink").getAttribute("href")).toBe(
+        "/garage?team=" + team,
+      ),
+    );
+    const ids = [...document.querySelectorAll(".teamMates a")].map((a) =>
+      a.pathname.split("/").pop(),
+    );
+    expect(screen.getByText("Compare teammates").search).toBe(
+      "?a=" + ids[0] + "&b=" + ids[1],
+    );
+    expect(ids.sort()).toEqual(
+      roster
+        .filter((d) => d.team === team)
+        .map((d) => d.id)
+        .sort(),
+    );
+  }
+});
+it("opens a pair, filters teammates, then changes one driver from the archive", async () => {
+  await open("/teams", "Team summary");
+  fireEvent.click(screen.getByLabelText("Next team"));
+  await screen.findByLabelText("Aston Martin lineup");
+  fireEvent.click(screen.getByText("Compare teammates"));
+  await screen.findByText("Race starts");
+  fireEvent.click(screen.getByText("Teammates"));
+  await screen.findByText("Race points as teammates");
+  fireEvent.click(screen.getByLabelText("Change driver 1"));
+  const search = screen.getByLabelText("Find a driver");
+  fireEvent.change(search, { target: { value: "lance stroll" } });
+  expect(screen.getByText(/No matches/)).toBeTruthy();
+  fireEvent.change(search, { target: { value: "ayrton senna" } });
+  fireEvent.keyDown(search, { key: "Enter" });
+  await screen.findByText("No shared races in this selection.");
+  expect(location.search).toContain("a=ayrton-senna&b=lance-stroll");
+});
+it("keeps lineup photos and links available when the external media fails", async () => {
+  await open("/teams", "Team summary");
+  fireEvent.error(document.querySelector(".carLink img"));
+  expect(document.querySelector(".carLink img").getAttribute("src")).toBe(
+    "/photos/team-mclaren.webp",
+  );
+  fireEvent.error(document.querySelector(".suit0 img"));
+  expect(document.querySelector(".suit0 .archivePose")).toBeTruthy();
+});

@@ -10,6 +10,7 @@ import {
 } from "react-router-dom";
 import {
   House,
+  CarFront,
   Users,
   Trophy,
   Radio,
@@ -30,7 +31,9 @@ import "./sections.css";
 import "./home.css";
 import "./edition.css";
 import "./paddock.css";
+import "./lineup.css";
 const routes = {
+  teams: lazy(() => import("./Teams")),
   calendar: lazy(() =>
     import("./Racing").then((m) => ({ default: m.Calendar })),
   ),
@@ -62,6 +65,7 @@ const routes = {
 const nav = {
   Explore: [
     ["Drivers", "drivers", "Meet the grid"],
+    ["Teams & drivers", "teams", "Lineups and cars"],
     ["Constructors", "constructors", "Teams and cars"],
     ["3D Garage", "garage", "Inspect the engineering"],
     ["Circuit Explorer", "circuits", "Maps and lap records"],
@@ -244,6 +248,7 @@ const links = [
   ["Calendar", "/calendar", CalendarDays],
   ["Standings", "/standings", Trophy],
   ["Drivers", "/drivers", Users],
+  ["Teams", "/teams", CarFront],
   ["Live", "/live", Radio],
 ];
 function Nav() {
@@ -513,6 +518,10 @@ function Credits() {
         </a>
         . Forecasts by Open-Meteo. Headlines from ESPN and Autosport. Flags by
         flag-icons (MIT).
+      </p>
+      <p>
+        Team lineups and driver comparisons use 2026 car and driver images
+        hosted by <a href="https://www.formula1.com/en/teams">Formula 1</a>.
       </p>
       <p>
         Photographs from Wikimedia Commons, resized and converted to WebP under

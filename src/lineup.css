@@ -1,0 +1,1035 @@
+/* Lineup pages */
+@media (max-width: 925px) {
+  .actions .avatar {
+    justify-content: center;
+  }
+  .quickNav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-inline: 1vw;
+  }
+  .quickNav a {
+    font-size: clamp(9px, 2.55vw, 12px);
+  }
+}
+.gridHeading,
+.teamPick,
+.teamPick button,
+.posterActions,
+.posterActions a,
+.teamIndex a > div,
+.kitNumber,
+.teamMates h2,
+.teamStrip strong,
+.speedLines {
+  display: flex;
+  align-items: center;
+}
+.gridHeading {
+  justify-content: space-between;
+  margin: 0 0 clamp(18px, 1.75vw, 34px);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gridHeading h1 {
+  font:
+    760 clamp(30px, 3.15vw, 60px)/1.05 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.048em;
+  text-transform: none;
+  margin: 6px 0 0;
+}
+.gridHeading > div:first-child > span,
+.teamStrip span,
+.pilotTotals span,
+.duelKicker {
+  display: block;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font: 600 12px var(--mono);
+  color: #d2d3da;
+}
+.gridHeading > div:first-child > span:before {
+  content: "";
+  display: inline-block;
+  width: 21px;
+  height: 9px;
+  margin-right: 10px;
+  transform: skewX(-28deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #ff3741 0 5px,
+    transparent 5px 8px
+  );
+}
+.teamPick {
+  gap: 8px;
+}
+.teamPick button,
+.teamPick .select select {
+  height: 45px;
+  background: #1b1c21;
+  color: #fff;
+  border: 1px solid #ffffff29;
+  border-radius: 8px;
+}
+.teamPick button {
+  width: 45px;
+  justify-content: center;
+}
+.teamPick button:hover,
+.teamPick .select select:hover {
+  background: #2b2d36;
+}
+.teamPick .select select {
+  width: 200px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.poster,
+.teamIndex a,
+.duel {
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  position: relative;
+}
+.poster,
+.teamIndex a {
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      #0001 16%,
+      #0505077a 52%,
+      #07080be8 91%,
+      #07080b
+    ),
+    radial-gradient(
+      ellipse at 50% -10%,
+      color-mix(in srgb, var(--t) 83%, white),
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--t) 82%, black);
+  box-shadow: inset 0 0 0 1px #ffffff22;
+}
+.posterStage {
+  height: 45cqw;
+  position: relative;
+  overflow: hidden;
+}
+.posterStage:before,
+.duelHalf:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(34deg, transparent 36%, #fff2 36.3%, transparent 54%),
+    linear-gradient(-34deg, transparent 36%, #fff2 36.3%, transparent 54%);
+  mask-image: linear-gradient(#000, transparent 74%);
+  pointer-events: none;
+}
+.speedLines {
+  position: absolute;
+  top: 2cqw;
+  left: 3%;
+  right: 3%;
+  gap: 2.1cqw;
+  opacity: 0.94;
+}
+.speedLines img {
+  width: 5.2cqw;
+  filter: brightness(0) invert(1);
+}
+.speedLines:before,
+.speedLines:after {
+  content: "";
+  flex: 1;
+  height: 1.05cqw;
+  background: linear-gradient(white 40%, transparent 40% 61%, white 61%);
+  opacity: 0.68;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.15cqw) 100%, 0 100%);
+}
+.speedLines:after {
+  transform: scaleX(-1);
+}
+.posterType {
+  position: absolute;
+  left: 2.75%;
+  width: 94.5%;
+  top: 22.2cqw;
+  fill: var(--t);
+  font:
+    950 145px ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.05em;
+  opacity: 0.78;
+  mask-image: linear-gradient(#000 10%, transparent 88%);
+}
+.suit {
+  position: absolute;
+  inset: 5.3cqw auto auto;
+  width: 17%;
+  height: 40cqw;
+  overflow: hidden;
+  mask-image: linear-gradient(black 72%, transparent 92%);
+}
+.suit0 {
+  right: 49.6%;
+}
+.suit1 {
+  left: 49.6%;
+}
+.racePose {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.5cqw 0.65cqw #0004);
+}
+.archivePose {
+  width: 100%;
+  height: 75%;
+  mask-image: linear-gradient(black 64%, transparent);
+  overflow: hidden;
+}
+.archivePose :is(.portrait, .silhouette) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 0;
+  border-radius: 12px;
+}
+.carLink {
+  position: absolute;
+  width: 83%;
+  left: 8.5%;
+  bottom: -0.45cqw;
+  filter: drop-shadow(0 1.1cqw 0.5cqw #000c);
+}
+.livery {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s;
+}
+.carLink:hover .livery,
+.teamIndex a:hover .livery {
+  transform: translateX(1.3%);
+}
+.livery.photoCar {
+  aspect-ratio: 4.55;
+  object-fit: cover;
+  border-radius: 12px;
+  mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+}
+.teamMates {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 8.75cqw;
+  display: flex;
+  justify-content: space-between;
+}
+.teamMates a,
+.teamStrip {
+  background: linear-gradient(120deg, #171a2444, #11131c2e), #0809104a;
+  border: 1px solid #ffffff4a;
+  backdrop-filter: blur(16px);
+  border-radius: 1.1cqw;
+  box-shadow:
+    inset 0 1px #fff2,
+    0 1cqw 2cqw #0001;
+}
+.teamMates a {
+  width: 28%;
+  padding: 1.22cqw 1.55cqw;
+  transition: background 0.2s;
+}
+.teamMates a:hover {
+  background: #090a0f70;
+}
+.kitNumber {
+  font:
+    900 3.1cqw/0.96 ArchivoWide,
+    sans-serif;
+  font-variation-settings: "wdth" 121;
+  letter-spacing: -0.055em;
+  justify-content: space-between;
+}
+.kitNumber .flag,
+.duelKicker .flag {
+  width: 2.25cqw;
+  height: 2.25cqw;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #fff3;
+}
+.teamMates h2,
+.teamStrip strong {
+  gap: 0.5cqw;
+  line-height: 1.2;
+}
+.page .teamMates a h2 {
+  font:
+    790 1.5cqw/1.1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0.62cqw 0 1.35cqw;
+}
+.teamMates h2 svg,
+.teamStrip strong svg {
+  width: 1.3cqw;
+  height: 1.3cqw;
+  opacity: 0.75;
+}
+.pilotTotals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2cqw;
+}
+.pilotTotals b,
+.teamStrip b {
+  display: block;
+  font:
+    740 1.48cqw/1.1 Numbers,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.pilotTotals span,
+.teamStrip span {
+  font:
+    600 max(10px, 0.81cqw)/1.25 Manrope,
+    sans-serif;
+  letter-spacing: 0.045em;
+  color: #fff;
+  margin-top: 0.27cqw;
+}
+.teamStrip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.32fr repeat(4, 1fr);
+  align-items: center;
+  padding: 1.45cqw 0;
+  margin: -0.55cqw 3% 2.1cqw;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--t) 14%, #101115f2),
+    #14161be0
+  );
+  border-color: #ffffff38;
+}
+.teamStrip > * {
+  padding-left: 2.3cqw;
+}
+.teamStrip > div {
+  border-left: 1px solid #fff3;
+}
+.teamStrip span {
+  color: #dcdee8;
+}
+.teamStrip b {
+  font-size: 2cqw;
+}
+.teamStrip strong {
+  font:
+    750 1.7cqw/1.3 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.teamStrip a span {
+  margin: 0 0 0.2cqw;
+  color: color-mix(in srgb, var(--t) 72%, white);
+  font-weight: 800;
+}
+.teamStrip a:hover strong {
+  color: var(--t);
+}
+.posterActions {
+  margin: 16px 0 clamp(34px, 4vw, 66px);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.posterActions small {
+  margin-right: auto;
+  color: #b3b6c0;
+  font-size: 14px;
+}
+.posterActions a {
+  padding: 11px 19px;
+  border-radius: 8px;
+  background: #1d1f27;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.posterActions a:last-child {
+  background: white;
+  color: #111;
+}
+.posterActions a:hover {
+  background: var(--bright);
+  color: black;
+}
+.teamIndex {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 30px);
+}
+.teamIndex a {
+  border-radius: 13px;
+  background:
+    radial-gradient(
+      ellipse at 58% 125%,
+      color-mix(in srgb, var(--t) 80%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(165deg, #191a1f, color-mix(in srgb, var(--t) 16%, #101115));
+  padding: 5% 5% 4%;
+}
+.teamIndex a:is([aria-current], :hover) {
+  box-shadow: inset 0 0 0 2px var(--t);
+}
+.teamIndex a > div {
+  justify-content: space-between;
+}
+.teamIndex h3 {
+  font:
+    770 clamp(18px, 6.2cqw, 32px) ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.teamIndex a > span {
+  color: #ddd;
+  font-size: clamp(13px, 3.8cqw, 18px);
+  white-space: pre;
+  display: block;
+  margin-top: 4px;
+}
+.teamIndex .livery {
+  aspect-ratio: 4.55;
+  margin-top: 6%;
+  filter: drop-shadow(0 7px 4px #0009);
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .teamMates {
+    top: 7.8cqw;
+  }
+  .teamMates a {
+    width: 30.8%;
+  }
+  .page .teamMates a h2 {
+    font-size: 1.73cqw;
+  }
+  .pilotTotals b {
+    font-size: 1.89cqw;
+  }
+  .pilotTotals span,
+  .teamStrip span {
+    font-size: clamp(8px, 1.26cqw, 11px);
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 925px) {
+  .teamIndex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .posterActions small {
+    width: 100%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .gridHeading > div:first-child > span {
+    font-size: 10px;
+  }
+  .teamPick,
+  .teamPick .select select {
+    width: 100%;
+  }
+  .teamPick .select {
+    flex: 1;
+  }
+  .posterStage {
+    height: 77cqw;
+  }
+  .speedLines {
+    top: 3cqw;
+    gap: 3cqw;
+  }
+  .speedLines img {
+    width: 9cqw;
+  }
+  .suit {
+    top: 10cqw;
+    width: 31%;
+    height: 72cqw;
+  }
+  .posterType {
+    top: 35cqw;
+    font-size: 180px;
+    overflow: visible;
+  }
+  .carLink {
+    width: 98%;
+    left: 1%;
+    bottom: 0;
+  }
+  .teamMates {
+    position: relative;
+    inset: auto;
+    gap: 2cqw;
+    margin: 0 2.5%;
+  }
+  .teamMates a {
+    width: 50%;
+    padding: 3cqw;
+  }
+  .teamMates a,
+  .teamStrip {
+    border-radius: 2.6cqw;
+  }
+  .kitNumber {
+    font-size: 7.8cqw;
+  }
+  .kitNumber .flag {
+    width: 5.6cqw;
+    height: 5.6cqw;
+  }
+  .page .teamMates a h2 {
+    font-size: 3.45cqw;
+    min-height: 2.2em;
+    margin: 1.6cqw 0;
+    align-items: flex-start;
+  }
+  .teamMates h2 svg {
+    display: none;
+  }
+  .pilotTotals {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+  .pilotTotals b,
+  .teamStrip b {
+    font-size: 4.7cqw;
+  }
+  .pilotTotals span,
+  .teamStrip span {
+    font-size: max(8px, 2.2cqw);
+    letter-spacing: 0;
+    max-width: 16cqw;
+  }
+  .teamStrip {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 2cqw 2.5% 2.5cqw;
+    padding: 3cqw 0;
+    gap: 2cqw 0;
+  }
+  .teamStrip a {
+    grid-column: 1/-1;
+    display: flex;
+    padding: 0 3cqw;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+  .teamStrip a span {
+    max-width: none;
+    letter-spacing: 0.06em;
+    font-size: 2.7cqw;
+  }
+  .teamStrip strong {
+    font-size: 4.5cqw;
+  }
+  .teamStrip strong svg {
+    width: 3.6cqw;
+    height: 3.6cqw;
+  }
+  .teamStrip > div {
+    padding: 0;
+    text-align: center;
+  }
+  .teamStrip > div span {
+    margin: 0.6cqw auto 0;
+    max-width: none;
+  }
+  .teamStrip > div:first-of-type {
+    border: none;
+  }
+  .posterActions {
+    gap: 8px;
+  }
+  .posterActions a {
+    flex: auto;
+    justify-content: center;
+    font-size: 12px;
+    padding: 11px 4px;
+    gap: 5px;
+  }
+}
+@media (max-width: 560px) {
+  .teamIndex {
+    grid-template-columns: 1fr;
+  }
+}
+/* Driver comparison */
+.duel {
+  display: flex;
+  background: #131418;
+  box-shadow: 0 0 0 1px #ffffff1c;
+}
+.duelHalf {
+  position: relative;
+  width: 50%;
+  height: 32.5cqw;
+  isolation: isolate;
+}
+.duelBackdrop {
+  position: absolute;
+  inset: 0 -6% 0 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0a0d1700 38%, #07090f88 80%, #090b10 100%),
+    radial-gradient(ellipse at 68% 21%, var(--t) 0%, transparent 71%),
+    color-mix(in srgb, var(--t) 31%, #090911);
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+}
+.side1 .duelBackdrop {
+  inset: 0 0 0 -6%;
+  background:
+    linear-gradient(180deg, #0a0d1700 38%, #07090f88 80%, #090b10 100%),
+    radial-gradient(ellipse at 31% 21%, var(--t) 0%, transparent 71%),
+    color-mix(in srgb, var(--t) 31%, #090911);
+  clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+}
+.ghostNumber {
+  position: absolute;
+  font:
+    940 21cqw/1 ArchivoWide,
+    sans-serif;
+  font-variation-settings: "wdth" 122;
+  letter-spacing: -0.095em;
+  color: #fff2;
+  transform: skewX(-11deg);
+  top: -0.55cqw;
+  left: 28%;
+  mask-image: linear-gradient(black, transparent 99%);
+  max-width: 70%;
+  overflow: hidden;
+}
+.side1 .ghostNumber {
+  left: auto;
+  right: 29%;
+}
+.duelBackdrop:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07091066, transparent 67%);
+}
+.side1 .duelBackdrop:after {
+  transform: scaleX(-1);
+}
+.duelPhoto {
+  position: absolute;
+  top: 1.75cqw;
+  width: 22cqw;
+  right: 3.5cqw;
+  bottom: 0;
+  mask-image: linear-gradient(#000 58%, transparent 96%);
+}
+.side1 .duelPhoto {
+  right: auto;
+  left: 3.5cqw;
+}
+.duelPhoto .archivePose {
+  mask-image: radial-gradient(
+    ellipse 56% 64% at 50% 44%,
+    black 45%,
+    transparent 90%
+  );
+  height: 100%;
+}
+.duelHalf > .livery {
+  width: 84%;
+  position: absolute;
+  bottom: 1.25cqw;
+  left: 7%;
+  filter: drop-shadow(0 1cqw 0.5cqw #000a);
+}
+.side1 > .livery {
+  left: auto;
+  right: 7%;
+}
+.duelInfo {
+  position: absolute;
+  top: 5.1cqw;
+  left: 3.55cqw;
+  max-width: 25cqw;
+}
+.side1 .duelInfo {
+  left: auto;
+  right: 3.55cqw;
+  text-align: right;
+}
+.duelKicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  color: white;
+  font-size: max(11px, 1.02cqw);
+}
+.duelKicker .flag {
+  width: 1.9cqw;
+  height: 1.9cqw;
+}
+.side1 .duelKicker {
+  flex-direction: row-reverse;
+}
+.duelName {
+  display: block;
+  margin: 1.2cqw 0 1.75cqw;
+  font:
+    590 min(2.65cqw, calc(41cqw / var(--first)))/1.06 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.04em;
+  text-shadow: 0 3px 14px #05050b40;
+  overflow-wrap: anywhere;
+}
+.duelName strong {
+  display: block;
+  font-size: calc(40cqw / var(--length));
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.duelName:hover,
+.teamStrip a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+.duelInfo button,
+.duelMiddle button {
+  display: inline-flex;
+  gap: 0.8cqw;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff70;
+  background: #090b1152;
+  backdrop-filter: blur(12px);
+  border-radius: 0.65cqw;
+  font-size: max(12px, 1.07cqw);
+  font-weight: 670;
+  padding: 0.78cqw 1.2cqw;
+}
+.duelMiddle {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  top: 49%;
+  text-align: center;
+}
+.duelMiddle em {
+  display: block;
+  font:
+    italic 940 4.6cqw/1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.085em;
+  text-shadow: 0 0.3cqw 1.1cqw #0007;
+  margin-bottom: 1cqw;
+}
+.duelMiddle button {
+  border-radius: 50%;
+  background: #11131b;
+  width: clamp(40px, 3.6cqw, 60px);
+  aspect-ratio: 1;
+  padding: 0;
+  box-shadow: 0 3px 15px #090a0f70;
+}
+.duelMiddle button:hover,
+.duelInfo button:hover {
+  background: white;
+  color: #09090a;
+}
+.duelNote {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: #adaebb;
+  margin-top: 10px;
+}
+.matchPage .tools {
+  margin-top: 5px;
+}
+.matchPage .two {
+  align-items: start;
+}
+.rivalLabels,
+.raceDuels > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rivalLabels {
+  border-bottom: 1px solid #fff2;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+}
+.rivalLabels b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  border-left: 4px solid var(--t);
+  padding-left: 10px;
+}
+.rivalLabels b:last-child {
+  padding: 0 10px 0 0;
+  border: none;
+  border-right: 4px solid var(--t);
+}
+.matchPage .metric b {
+  text-align: left;
+  font-size: 1.17rem;
+  letter-spacing: -0.02em;
+}
+.matchPage .metric b:last-child {
+  text-align: right;
+}
+.matchPage .metric i {
+  margin: 5px 0 0;
+  height: 4px;
+}
+.matchPage .metric b:last-child i {
+  margin-left: auto;
+}
+.matchPage .metric span,
+.raceDuels span {
+  color: #d4d5dc;
+}
+.formPanel .tablewrap {
+  max-height: 300px;
+  overflow: auto;
+}
+.raceDuels {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.65rem;
+  margin-bottom: 1.65rem;
+}
+.matchPage .raceDuels h2 {
+  margin-bottom: 2px;
+}
+.raceDuels > div {
+  margin-top: 16px;
+}
+.raceDuels b {
+  font:
+    700 1.4rem Numbers,
+    sans-serif;
+}
+.raceDuels i {
+  height: 7px;
+  border-radius: 2px;
+  transform: skew(-20deg);
+}
+.raceDuels > div > div:last-child {
+  margin-top: 6px;
+  background: #ffffff08;
+}
+.driverPicker {
+  width: min(94%, 480px);
+  max-width: none;
+  background: #171820;
+  color: #fff;
+  border: 1px solid #fff3;
+  padding: 0;
+  box-shadow: 0 20px 80px #0009;
+  border-radius: 18px;
+}
+.driverPicker::backdrop {
+  background: #040409bf;
+  backdrop-filter: blur(7px);
+}
+body:has(.driverPicker[open]) {
+  overflow: hidden;
+}
+.driverPicker > div {
+  padding: 20px;
+}
+.driverPicker h2 {
+  margin: 0;
+}
+.driverPicker button {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+.driverPicker label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #0f1017;
+  border-radius: 8px;
+  margin: 16px 0 12px;
+  border: 1px solid #ffffff30;
+}
+.driverPicker label:focus-within {
+  border-color: #fff;
+}
+.page .driverPicker label input {
+  border: none;
+  outline: 0;
+  padding: 12px 0;
+  background: none;
+  width: 100%;
+  font-size: 16px;
+}
+.pickerRows {
+  max-height: min(55dvh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pickerRows button {
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  font-weight: 690;
+  border-radius: 8px;
+}
+.pickerRows button:hover,
+.pickerRows button[aria-pressed="true"] {
+  background: #ffffff0f;
+}
+.pickerRows button span {
+  flex: 1;
+}
+.pickerRows small {
+  display: block;
+  font-weight: 480;
+}
+.pickerRows .silhouette svg {
+  width: 34px;
+  height: 34px;
+}
+.pickerRows :is(.portrait, .silhouette) {
+  width: 42px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .duelInfo {
+    top: 3.6cqw;
+  }
+  .duelInfo button {
+    min-height: 36px;
+  }
+  .matchPage .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .duelHalf {
+    height: max(94cqw, calc(76cqw + 48px));
+  }
+  .duelPhoto,
+  .side1 .duelPhoto {
+    width: 40cqw;
+    top: 4cqw;
+    left: 5cqw;
+    height: 49cqw;
+  }
+  .ghostNumber,
+  .side1 .ghostNumber {
+    font-size: 35cqw;
+    left: 1cqw;
+    right: auto;
+    max-width: 94%;
+  }
+  .duelMiddle {
+    top: 26%;
+  }
+  .duelMiddle em {
+    font-size: 8cqw;
+    margin-bottom: 3cqw;
+  }
+  .duelHalf > .livery,
+  .side1 > .livery {
+    bottom: auto;
+    top: 41cqw;
+    width: 94%;
+    left: 3%;
+  }
+  .duelInfo,
+  .side1 .duelInfo {
+    top: 55cqw;
+    left: 3cqw;
+    text-align: left;
+    max-width: 44cqw;
+    right: 3cqw;
+  }
+  .side1 .duelKicker,
+  .duelKicker {
+    flex-direction: row;
+    gap: 1.5cqw;
+    font-size: 2.6cqw;
+  }
+  .duelKicker .flag {
+    width: 4cqw;
+    height: 4cqw;
+  }
+  .duelName {
+    font-size: min(5cqw, calc(75cqw / var(--first)));
+    margin: 2.5cqw 0;
+    line-height: 1.12;
+    min-height: 13cqw;
+  }
+  .duelName strong {
+    font-size: calc(68cqw / var(--length));
+  }
+  .duelInfo button {
+    width: 100%;
+    border-radius: 7px;
+    font-size: clamp(11px, 3.5cqw, 16px);
+    min-height: 38px;
+    gap: 1cqw;
+  }
+  .matchPage .gridHeading h1 {
+    font-size: clamp(21px, 6.3vw, 34px);
+  }
+  .matchPage .gridHeading {
+    gap: 5px;
+  }
+  .matchPage .gridHeading > .flex {
+    gap: 4px;
+  }
+  .matchPage .gridHeading .btn {
+    padding: 7px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .matchPage .gridHeading .btn svg {
+    width: 15px;
+  }
+  .matchPage .tools {
+    margin-top: 18px;
+  }
+  .matchPage .metric {
+    gap: 6px;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    font-size: 13px;
+  }
+  .matchPage .metric b {
+    font-size: 1rem;
+  }
+  .matchPage .tools .tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .matchPage .tools .tabs button {
+    font-size: clamp(12px, 3.6vw, 16px);
+    padding-inline: 1vw;
+  }
+}

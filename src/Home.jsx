@@ -1,3 +1,4 @@
+import { TeamIndex } from "./Lineup";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -645,6 +646,14 @@ export default function Home() {
       <Standings />
       <Studio />
       <DriverGallery />
+      <section className="featureShelf wrap">
+        <SectionTitle
+          title="Teams &amp; drivers"
+          link="/teams"
+          action="All teams"
+        />
+        <TeamIndex ids={["mclaren", "aston-martin", "ferrari"]} />
+      </section>
       <Technical />
       <News />
     </div>
