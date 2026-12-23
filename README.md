@@ -28,9 +28,9 @@ Start with **Sector 2**. Verstappen gained 0.922 seconds there, nearly half the 
 | :--- | :--- |
 | ![Max Verstappen and Lewis Hamilton in the head-to-head view](docs/screenshots/compare.png) | ![Bahrain circuit outline and lap records](docs/screenshots/circuits.png) |
 | Compare careers, pick a shared season or look at teammates. | Inspect the track layout, fastest laps and past winners. |
-| **[Revisit the 1988 season](https://apexgrid-topaz.vercel.app/history/1988)** | **[Enter the 3D garage](https://apexgrid-topaz.vercel.app/garage)** |
-| ![Ayrton Senna's 1988 championship in the season archive](docs/screenshots/history-1988.png) | ![McLaren MCL40 in the interactive garage with its component selector](docs/screenshots/garage.png) |
-| Follow Senna's first title through the results and standings. | Choose from 11 cars on the 2026 grid. Rotate a car, detach wheels and wings or zoom in on the cockpit. |
+| **[Revisit the 1988 season](https://apexgrid-topaz.vercel.app/history/1988)** | **[Explore the Ferrari SF-26 in 3D](https://apexgrid-topaz.vercel.app/garage?team=ferrari)** |
+| ![Ayrton Senna's 1988 championship in the season archive](docs/screenshots/history-1988.png) | [![Ferrari SF-26 in the 3D garage with zoom, camera and exploded-view controls](docs/screenshots/garage-sf26.png)](https://apexgrid-topaz.vercel.app/garage?team=ferrari) |
+| Follow Senna's first title through the results and standings. | Rotate the SF-26, zoom in on the cockpit or switch to another team on the 2026 grid. |
 
 For a what-if scenario, open the [race strategy simulator](https://apexgrid-topaz.vercel.app/simulators?mode=Race). Change the pit lap, tyre wear or rain onset and compare the projected race times. The [model](src/model.js) exposes the assumptions behind each estimate.
 
