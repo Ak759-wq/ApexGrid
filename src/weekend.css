@@ -1,0 +1,1638 @@
+.weekSite {
+  --edge: 1px solid #ffffff1c;
+  --g: clamp(16px, 1.5vw, 28px);
+  --pad: clamp(20px, 1.8vw, 34px);
+  --muted: #b6bac8;
+  --bright: #ff4451;
+  --gold: #ffd667;
+  --display: ArchivoWide, sans-serif;
+  color: #fafafe;
+  background: #090a0e;
+  padding-bottom: 26px;
+}
+.weekSite :is(h1, h2, h3) {
+  font-family: var(--display);
+  font-weight: 735;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+.weekSite h2 {
+  font-size: clamp(20px, 1.55vw, 32px);
+}
+.weekSite small,
+.weekSite p {
+  color: var(--muted);
+  line-height: 1.46;
+}
+.weekSite :is(a, button):hover {
+  color: white;
+}
+.weekSite
+  :is(
+    .weekRow,
+    .weekTools,
+    .weekActions,
+    .raceFilters,
+    .raceLabel,
+    .viewSwitch,
+    .viewSwitch button,
+    .weekButton,
+    .raceTotals,
+    .raceTotals span,
+    .roundTags,
+    .roundTags span,
+    .roundInfo,
+    .roundInfo strong,
+    .roundInfo span,
+    .roundHeading h2,
+    .testDates summary,
+    .feedNote,
+    .feedNote a,
+    .weekPanel h2,
+    .hubSummary p,
+    .slotIcon,
+    .slot button,
+    .replayStrip,
+    .lapControls
+  ) {
+  display: flex;
+  align-items: center;
+}
+.weekRow,
+.weekTools,
+.feedNote,
+.replayStrip {
+  justify-content: space-between;
+  gap: 12px;
+}
+.raceBanner {
+  position: relative;
+  isolation: isolate;
+  background: #0b0c12;
+  border-bottom: var(--edge);
+}
+.raceBanner:before {
+  position: absolute;
+  content: "";
+  inset: 0 0 0 auto;
+  width: min(97%, 2130px);
+  background: url(/studio/raceway.webp) right 67% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 51%);
+  z-index: -2;
+}
+.raceBanner:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #100b12, transparent 59%),
+    radial-gradient(ellipse at left bottom, #630d29a6, transparent 56%);
+}
+.raceBanner.onAir:before {
+  background-image: url(/studio/visor.webp);
+  background-position: right 46%;
+  width: min(86%, 1730px);
+}
+.raceBanner .wrap {
+  padding-block: clamp(36px, 3.45vw, 68px);
+}
+.raceLabel {
+  font: 600 clamp(11px, 0.86vw, 16px)/1.4 var(--mono);
+  letter-spacing: 0.13em;
+  gap: 13px;
+  text-transform: uppercase;
+}
+.raceLabel:before {
+  content: "";
+  width: 23px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff3946 0 5px,
+    transparent 5px 9px
+  );
+  transform: skew(-27deg);
+  margin-left: 3px;
+}
+.raceLabel i {
+  height: 3px;
+  width: 3px;
+  background: var(--bright);
+  border-radius: 50%;
+}
+.weekSite h1 {
+  font-size: clamp(45px, 4.52vw, 90px);
+  margin: 0.26em 0 0.36em;
+  letter-spacing: -0.045em;
+}
+.weekSite h1 span {
+  font-weight: 500;
+}
+.raceTotals span {
+  gap: 9px;
+  color: #efedf7;
+  font-size: clamp(13px, 1.05vw, 20px);
+  font-weight: 580;
+  line-height: 1.15;
+}
+.raceTotals span + span {
+  padding-left: 1.25em;
+  margin-left: 1.25em;
+  border-left: 1px solid #fff4;
+}
+.raceTotals svg {
+  width: 1.18em;
+  height: 1.18em;
+}
+.weekTools {
+  padding-block: var(--g);
+}
+.weekActions {
+  gap: 10px;
+  min-width: 0;
+}
+.weekSite .select,
+.weekSite .select > span {
+  min-width: 0;
+  display: flex;
+  max-width: 100%;
+}
+.weekSite .select select,
+.weekButton {
+  font:
+    650 clamp(13px, 1vw, 18px) Manrope,
+    sans-serif;
+  color: #f6f6fb;
+  border: 1px solid #ffffff28;
+  background: #17181f;
+  min-height: 0;
+  height: clamp(43px, 3.26vw, 57px);
+  border-radius: 10px;
+  padding: 0 1.1em;
+  gap: 10px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.weekSite .select select {
+  width: 100%;
+  min-width: 0;
+  padding-right: 2.65em;
+}
+.weekSite .select svg {
+  right: 12px;
+}
+.weekSite .select select:hover,
+.weekButton:hover {
+  border-color: #fff6;
+  background: #20212a;
+}
+.weekButton.primary {
+  background: #f6f6fa;
+  color: #13141b;
+}
+.weekSite .weekButton.primary:hover {
+  background: #ffdee2;
+  color: #11121b;
+}
+.raceFilters,
+.viewSwitch {
+  background: #13141a;
+  border: var(--edge);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 3px;
+  width: fit-content;
+}
+.raceFilters button,
+.viewSwitch button {
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  min-height: clamp(35px, 2.8vw, 48px);
+  color: var(--muted);
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 660;
+  padding: 0 1.08em;
+  white-space: nowrap;
+}
+.viewSwitch button {
+  padding: 0 0.72em;
+}
+.weekSite :is(.raceFilters, .viewSwitch) button[aria-pressed="true"] {
+  background: #f6f6fa;
+  color: #111218;
+}
+.onAir .viewSwitch {
+  background: #0e0f15a6;
+  border-color: #fff3;
+  backdrop-filter: blur(12px);
+}
+.onAir .viewSwitch button {
+  padding: 0 1.4em;
+  color: #e1e1ec;
+}
+.onAir .viewSwitch svg {
+  width: 17px;
+}
+.onAir button[aria-pressed="true"] svg {
+  color: #da142f;
+}
+.weekPanel,
+.roundEntry,
+.testDates,
+.weekSite .panel.block {
+  border: var(--edge);
+  border-radius: 16px;
+  background: linear-gradient(130deg, #191a21, #121319);
+  overflow: hidden;
+  min-width: 0;
+}
+.weekPanel,
+.weekSite .panel.block {
+  padding: var(--pad);
+}
+.weekPanel h2 {
+  gap: 10px;
+}
+.weekPanel h2 svg,
+.testDates summary svg:first-child {
+  color: var(--bright);
+  width: 1em;
+  height: 1em;
+}
+.testDates {
+  margin-bottom: var(--g);
+  border-radius: 11px;
+  background: #13141a;
+}
+.testDates summary {
+  cursor: pointer;
+  gap: 12px;
+  padding: 14px 18px;
+  list-style: none;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.testDates summary::-webkit-details-marker {
+  display: none;
+}
+.testDates summary span {
+  border-left: var(--edge);
+  padding-left: 12px;
+  color: var(--muted);
+  font-weight: 530;
+}
+.testDates summary svg:last-child {
+  margin-left: auto;
+}
+.testDates[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.testDates .weekPanel {
+  border: 0;
+  border-radius: 0;
+}
+.rounds {
+  display: grid;
+  gap: var(--g);
+}
+.gridRounds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.roundEntry {
+  position: relative;
+  background: #14151b;
+  transition: border-color 0.25s;
+}
+.featuredRound {
+  border-color: #ffcf628c;
+}
+.roundEntry:hover {
+  border-color: #fff7;
+}
+.roundEntry > a {
+  display: grid;
+  align-items: center;
+}
+.gridRounds .roundEntry {
+  container-type: inline-size;
+}
+.gridRounds .roundEntry > a {
+  grid-template-columns: 1fr 23%;
+  grid-template-rows: 35cqw minmax(20cqw, auto) auto;
+  height: 100%;
+  padding: 0 5cqw;
+}
+.roundArt {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.gridRounds .roundArt {
+  grid-area: 1/1/2/3;
+  margin: 0 -5cqw;
+  height: 100%;
+}
+.roundArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.roundEntry > a:hover .roundArt img {
+  transform: scale(1.055);
+}
+.gridRounds .roundArt:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #14151b, transparent 55%),
+    linear-gradient(65deg, #090a0ebd, transparent 70%);
+}
+.roundTags {
+  gap: 6px;
+}
+.gridRounds .roundTags,
+.gridRounds .roundDates {
+  grid-area: 1/1;
+  position: relative;
+}
+.gridRounds .roundTags {
+  align-self: start;
+  margin-top: 4cqw;
+}
+.roundTags span,
+.gridRounds .roundEntry .save {
+  display: flex;
+  align-items: center;
+  background: #080910cd;
+  backdrop-filter: blur(10px);
+  border: var(--edge);
+  border-radius: 6px;
+  color: white;
+  font: 600 clamp(10px, 0.76vw, 16px)/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  padding: 0.44em 0.7em;
+  gap: 4px;
+}
+.roundTags span + span {
+  color: #e9d5ff;
+  background: #351759e0;
+  border-color: #d2a4ff63;
+}
+.roundEntry .save {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.gridRounds .roundEntry .save {
+  right: 4cqw;
+  top: 3.5cqw;
+  width: clamp(32px, 8.4cqw, 47px);
+  height: clamp(32px, 8.4cqw, 47px);
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+.gridRounds .roundEntry .save svg {
+  width: 52%;
+}
+.weekSite .roundEntry .save:is(:hover, [aria-pressed="true"]) {
+  color: #ff5060;
+}
+.roundDates {
+  font:
+    700 17px/1.18 Numbers,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.gridRounds .roundDates {
+  align-self: end;
+  font: 720 7.2cqw/1.08 var(--display);
+  letter-spacing: -0.038em;
+  text-shadow: 0 2px 8px #0809107a;
+}
+.roundHeading {
+  min-width: 0;
+  padding-block: 12px;
+}
+.roundHeading h2 {
+  font-size: clamp(17px, 1.25vw, 25px);
+  gap: 0.48em;
+  letter-spacing: -0.026em;
+}
+.roundHeading .flag,
+.hubSummary .flag {
+  width: 1.38em;
+  height: 0.94em;
+  border-radius: 4px;
+  object-fit: cover;
+  flex: none;
+}
+.gridRounds .roundHeading h2 {
+  font-size: clamp(16px, 4.72cqw, 28px);
+}
+.roundHeading small {
+  display: block;
+  font-size: clamp(12px, 0.97vw, 17px);
+  margin-top: 0.38em;
+}
+.roundEntry .track {
+  width: 100%;
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px #ebeaff33);
+}
+.gridRounds .track {
+  height: 18cqw;
+  transform: translateX(5%);
+}
+.roundInfo {
+  color: #c5c7d3;
+  gap: 10px;
+  font-size: clamp(12px, 0.94vw, 17px);
+  font-weight: 640;
+}
+.gridRounds .roundInfo {
+  grid-area: 3/1/4/3;
+  margin-top: 2cqw;
+  padding: 3.8cqw 0 4cqw;
+  border-top: var(--edge);
+  align-self: end;
+}
+.roundInfo span,
+.roundInfo strong {
+  gap: 7px;
+}
+.roundInfo i {
+  width: 6px;
+  height: 6px;
+  background: #7c8091;
+  border-radius: 50%;
+}
+.featuredRound .roundInfo span {
+  color: var(--gold);
+}
+.featuredRound .roundInfo i {
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffbe2166;
+}
+.roundInfo strong {
+  font-weight: 600;
+  margin-left: auto;
+  color: #e2e3ee;
+}
+.roundInfo strong svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.roundInfo > svg {
+  flex: none;
+}
+.listRounds {
+  gap: 10px;
+}
+.listRounds .roundEntry > a {
+  grid-template-columns: 11% 12% 13% 29% 10% 25%;
+  padding: 10px 65px 10px 10px;
+}
+.listRounds .roundArt {
+  height: 70px;
+  border-radius: 8px;
+}
+.listRounds .roundTags {
+  flex-direction: column;
+  align-items: start;
+  margin-left: 14px;
+}
+.listRounds .roundDates {
+  font-size: clamp(14px, 1.15vw, 23px);
+  margin-left: 8px;
+}
+.listRounds .track {
+  grid-column: 5;
+}
+.listRounds .roundInfo {
+  padding-left: 15px;
+  grid-column: 6;
+}
+.listRounds .save {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 12px;
+}
+.feedNote {
+  margin: 24px 0 0;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: clamp(12px, 0.93vw, 16px);
+}
+.feedNote button {
+  color: #ff7681;
+  margin-left: 5px;
+}
+.feedNote a {
+  gap: 7px;
+  color: white;
+}
+.emptyRounds {
+  text-align: center;
+  padding: 45px 14px;
+}
+.emptyRounds h2 {
+  justify-content: center;
+  margin: 20px 0;
+}
+.emptyRounds .weekButton {
+  margin: 20px auto 0;
+}
+
+/* Weekend dashboard */
+.hubGrid,
+.timingGrid,
+.driverFeed {
+  display: grid;
+  gap: var(--g);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.hubGrid .runSheet {
+  grid-area: 1/1;
+}
+.hubSummary {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 88% 50%, #531322, transparent 65%),
+    linear-gradient(145deg, #271820, #14151b 65%);
+}
+.hubSummary:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: radial-gradient(#ffffff33 1px, transparent 1.2px) 0 0/13px 13px;
+  mask-image: radial-gradient(ellipse at 82% 47%, black, transparent 52%);
+  z-index: -1;
+}
+.hubSummary .save {
+  width: 34px;
+  height: 34px;
+  border: var(--edge);
+  background: #fff1;
+  border-radius: 50%;
+}
+.hubSummary .save[aria-pressed="true"] {
+  color: var(--bright);
+}
+.hubSummary .raceLabel {
+  color: #d9c4cb;
+  font-size: clamp(11px, 0.9vw, 16px);
+}
+.hubSummary h2 {
+  font-size: clamp(24px, 2.28vw, 46px);
+  margin-top: 12px;
+  gap: 0.45em;
+}
+.hubSummary p {
+  font-size: clamp(13px, 1vw, 18px);
+  margin: 14px 0;
+  gap: 8px;
+  font-weight: 550;
+  color: #dad2da;
+}
+.hubSummary p svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+.hubSummary p svg + svg {
+  margin-left: 1em;
+}
+.nextSession {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 12px;
+  padding-block: 10px;
+}
+.nextSession > div {
+  flex: 1 0 56%;
+}
+.nextSession strong {
+  color: var(--gold);
+  display: block;
+  font-size: clamp(13px, 1vw, 18px);
+  letter-spacing: 0.025em;
+}
+.nextSession .countdown,
+.nextSession h3 {
+  font:
+    690 clamp(26px, 2.72vw, 53px)/1 Numbers,
+    sans-serif;
+  margin: 18px 0 0;
+  letter-spacing: -0.04em;
+  justify-content: space-between;
+  max-width: 10em;
+}
+.nextSession h3 {
+  font-size: clamp(20px, 1.8vw, 32px);
+}
+.nextSession small {
+  display: block;
+  margin-top: 9px;
+  font:
+    600 clamp(10px, 0.79vw, 15px) Manrope,
+    sans-serif;
+  color: #c1bcc8;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.nextSession .countdown em {
+  color: #ffffff6b;
+}
+.nextSession > a {
+  width: 41%;
+  display: block;
+}
+.nextSession .track {
+  width: 100%;
+  height: clamp(140px, 12.7vw, 238px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 9px #ff66668c);
+  transition: transform 0.25s;
+}
+.nextSession a:hover .track {
+  transform: scale(1.05);
+}
+.venueLink {
+  border-bottom: var(--edge);
+  padding-block: 14px;
+  font-weight: 680;
+  font-size: clamp(14px, 1.15vw, 21px);
+}
+.raceFigures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 0;
+}
+.raceFigures div + div {
+  border-left: var(--edge);
+  padding-left: 1.3vw;
+}
+.raceFigures dt {
+  font-size: clamp(12px, 0.95vw, 16px);
+  color: var(--muted);
+}
+.raceFigures dd {
+  font:
+    670 clamp(16px, 1.31vw, 25px) Numbers,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 5px 0 0;
+}
+.runSheet {
+  display: flex;
+  flex-direction: column;
+}
+.weekSite .runSheet .select select {
+  font-size: clamp(12px, 0.93vw, 16px);
+  height: 38px;
+}
+.runTimes {
+  padding: 15px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 2.6em 1fr auto auto 36px;
+  gap: 1em;
+  align-items: center;
+  flex: 1;
+  min-height: clamp(65px, 5.1vw, 90px);
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  font-size: clamp(14px, 1.07vw, 20px);
+}
+.slot:not(.firstSlot) + .slot:not(.firstSlot) {
+  border-top: var(--edge);
+}
+.slot b {
+  font-size: 0.76em;
+  font-weight: 750;
+  color: var(--gold);
+  border: 1px solid #ffd66730;
+  background: #ffd66710;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.slot small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.85em;
+}
+.slotIcon,
+.slot button {
+  border-radius: 10px;
+  background: #ffffff09;
+  justify-content: center;
+  width: 2.55em;
+  height: 2.55em;
+  color: #d8d9e4;
+}
+.slotIcon svg {
+  width: 1.25em;
+}
+.slot button {
+  background: transparent;
+  width: 36px;
+  height: 36px;
+}
+.slot button:hover {
+  background: #ffffff12;
+}
+.slot time {
+  grid-column: 4;
+  font:
+    650 1.22em Numbers,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.firstSlot {
+  background: linear-gradient(110deg, #331b22, #21191f);
+  border-color: #ff435052;
+  border-radius: 11px;
+}
+.firstSlot .slotIcon {
+  color: #ff6e78;
+  background: #ff43501a;
+}
+.replayStrip {
+  position: relative;
+  isolation: isolate;
+  border: var(--edge);
+  border-radius: 16px;
+  margin-top: var(--g);
+  padding: var(--pad);
+  background: #14151a;
+  overflow: hidden;
+}
+.replayStrip:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  background:
+    linear-gradient(90deg, #14151a, transparent 55%, #0b0c15aa),
+    url(/img/wide-0.webp) 50% 54% / cover;
+  z-index: -1;
+}
+.replayStrip h2 {
+  margin: 10px 0;
+  font-size: clamp(22px, 1.8vw, 34px);
+}
+.replayStrip p {
+  font-weight: 550;
+  max-width: 39em;
+  margin: 0;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.weekSite .panel.block {
+  margin: var(--g) 0;
+}
+.weekSite .panel.block .tablewrap {
+  overflow: auto;
+  margin-top: 15px;
+}
+.weekSite .panel.block table {
+  min-width: 700px;
+}
+/* Replay controls and timing */
+.lapPlayer {
+  margin-bottom: var(--g);
+}
+.lapControls {
+  gap: 20px;
+}
+.lapControls button svg {
+  width: 17px;
+  height: 17px;
+}
+.lapControls b {
+  font:
+    650 clamp(15px, 1.25vw, 22px) Numbers,
+    sans-serif;
+  white-space: nowrap;
+}
+.lapPlayer small {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(12px, 0.93vw, 16px);
+}
+.lapRail {
+  flex: 1;
+  padding-right: 8px;
+}
+.lapRail input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  height: 26px;
+  cursor: pointer;
+  accent-color: #ff3444;
+  background: transparent;
+  border: 0;
+}
+.lapRail > div {
+  height: 12px;
+  position: relative;
+  margin: 0 9px;
+}
+.lapRail button {
+  position: absolute;
+  top: 0;
+  padding: 2px;
+  transform: translateX(-50%);
+}
+.lapRail button:after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 10px;
+  background: #ff9935;
+  border-radius: 2px;
+}
+.lapRail button:hover:after {
+  background: #fff;
+}
+.timingGrid {
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  align-items: start;
+}
+.driverFeed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.crossing {
+  padding-bottom: 0;
+}
+.crossing .weekRow span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.crossing .tablewrap {
+  overflow: auto;
+  max-height: 850px;
+  margin: 20px calc(-1 * var(--pad)) 0;
+  border: 0;
+  border-radius: 0;
+}
+.crossing table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  min-width: 605px;
+}
+.crossing :is(th, td) {
+  color: #e6e7ef;
+  font:
+    550 clamp(13px, 1vw, 18px) Numbers,
+    sans-serif;
+  padding: 10px 5px;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid #fff1;
+}
+.crossing th {
+  color: var(--muted);
+  font:
+    720 clamp(10px, 0.78vw, 14px) Manrope,
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  background: #24252e;
+  z-index: 1;
+  padding-block: 14px;
+}
+.crossing tr:has([aria-pressed="true"]) td {
+  background: #fff1;
+}
+.crossing td button {
+  border-left: 3px solid var(--team);
+  padding: 3px 9px;
+  font-weight: 750;
+}
+.crossing td button:hover {
+  background: #ffffff14;
+}
+.tyreDot {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: #0a0b11;
+  border-radius: 50%;
+  font:
+    700 12px Numbers,
+    sans-serif;
+  border: 2px solid currentColor;
+}
+.tyreDot.MEDIUM {
+  color: #ffdc54;
+}
+.tyreDot.SOFT {
+  color: #ff4756;
+}
+.tyreDot.INTERMEDIATE {
+  color: #46e582;
+}
+.tyreDot.WET {
+  color: #5a9fff;
+}
+.lapDriver {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--team) 30%, #14151a),
+    #14151a 80%
+  );
+  border-top: 3px solid var(--team);
+}
+.lapDriver .weekRow b {
+  font:
+    700 1.5em Numbers,
+    sans-serif;
+}
+.lapDriver small {
+  display: block;
+  margin-top: 6px;
+}
+.lapDriver .raceFigures {
+  grid-template-columns: 1.35fr repeat(3, 1fr);
+  margin-bottom: 20px;
+}
+.lapDriver .raceFigures dd {
+  font-size: clamp(14px, 1.08vw, 22px);
+}
+.lapDriver .raceFigures div + div {
+  padding-left: 0.68vw;
+}
+.trackWeather {
+  border-top: var(--edge);
+  padding-top: 12px;
+  font-size: clamp(14px, 1.03vw, 19px);
+  font-weight: 640;
+}
+.trackWeather .track {
+  width: 37%;
+  height: 112px;
+  object-fit: contain;
+}
+.lapNews {
+  max-height: 500px;
+  overflow: auto;
+}
+.lapNews h2 {
+  margin-bottom: 15px;
+}
+.lapNews strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.lapNews > div {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: var(--edge);
+  font-size: clamp(12px, 0.94vw, 16px);
+  line-height: 1.45;
+  color: #d2d5de;
+}
+.lapNews b {
+  color: #fff;
+}
+.crossing .tablewrap {
+  max-width: none;
+}
+@media (max-width: 1170px) {
+  .weekSite {
+    --g: 14px;
+    --pad: 18px;
+  }
+  .raceFilters button {
+    padding: 0 0.78em;
+  }
+  .slot {
+    gap: 8px;
+    padding: 8px;
+  }
+  .hubGrid .weekPanel h2 {
+    font-size: 19px;
+  }
+  .hubGrid .hubSummary h2 {
+    font-size: 24px;
+  }
+  .runSheet .weekRow {
+    flex-wrap: wrap;
+  }
+  .weekSite .runSheet .select {
+    max-width: 52%;
+  }
+  .timingGrid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .listRounds .roundInfo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .listRounds .roundInfo > svg {
+    grid-area: 1/2/3/3;
+  }
+  .listRounds .roundInfo strong {
+    margin-left: 0;
+  }
+  .listRounds .roundEntry > a {
+    grid-template-columns: 10% 14% 15% 30% 9% 22%;
+  }
+}
+@media (max-width: 1000px) {
+  .gridRounds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .weekSite .weekTools:not(.hubTools) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .weekTools:not(.hubTools) .viewSwitch {
+    margin-left: auto;
+  }
+  .raceFilters {
+    width: 100%;
+  }
+  .raceFilters button {
+    flex: auto;
+  }
+  .listRounds .roundArt {
+    display: none;
+  }
+  .listRounds .roundEntry > a {
+    grid-template-columns: 13% 17% 35% 11% 24%;
+  }
+  .listRounds .roundTags {
+    margin: 0;
+    grid-column: 1;
+  }
+  .listRounds .track {
+    grid-column: 4;
+  }
+  .listRounds .roundInfo {
+    grid-column: 5;
+  }
+  .weekSite .runSheet .weekRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .weekSite .runSheet .select {
+    max-width: 19vw;
+  }
+  .weekSite .runSheet .select select {
+    font-size: 12px;
+  }
+  .hubGrid .hubSummary h2 {
+    font-size: 22px;
+  }
+  .slot {
+    grid-template-columns: 30px 1fr auto auto 34px;
+    gap: 5px;
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .slot b {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .slotIcon {
+    width: 28px;
+    height: 30px;
+    border-radius: 6px;
+  }
+  .raceFigures dd {
+    font-size: 14px;
+  }
+  .timingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .driverFeed {
+    display: contents;
+  }
+  .lapDriver {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  .lapDriver .trackWeather {
+    grid-area: 1/2/4/3;
+    border: 0;
+  }
+  .crossing .tablewrap {
+    max-height: 520px;
+  }
+  .lapControls {
+    gap: 14px;
+  }
+  .replayStrip p {
+    max-width: 65%;
+  }
+}
+@media (max-width: 820px) {
+  .hubGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hubGrid .runSheet {
+    grid-area: auto;
+  }
+  .weekSite .runSheet .select {
+    max-width: 39vw;
+  }
+  .nextSession .track {
+    height: 128px;
+  }
+  .nextSession .countdown {
+    font-size: clamp(25px, 5.3vw, 38px);
+  }
+  .hubGrid .hubSummary h2 {
+    font-size: 26px;
+  }
+  .gridRounds .roundHeading h2 {
+    font-size: 4.95cqw;
+  }
+  .listRounds .roundEntry > a {
+    grid-template-columns: 16% 18% 39% 27%;
+    padding-right: 53px;
+  }
+  .listRounds .track {
+    display: none;
+  }
+  .listRounds .roundInfo {
+    grid-column: 4;
+  }
+  .listRounds .roundHeading h2 {
+    font-size: 15px;
+  }
+  .slot {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .raceBanner:before {
+    width: 93%;
+  }
+  .weekSite h1 {
+    font-size: 5.6vw;
+  }
+  .raceBanner .wrap {
+    padding-block: 28px;
+  }
+}
+@media (max-width: 680px) {
+  .weekSite {
+    --g: 12px;
+    --pad: 15px;
+  }
+  .raceBanner .wrap {
+    padding-block: 27px 22px;
+  }
+  .raceBanner:before {
+    width: 100%;
+    background-position: 70% 58%;
+  }
+  .raceBanner.onAir:before {
+    width: 100%;
+    background-position: 72% 50%;
+  }
+  .raceBanner:after {
+    background:
+      linear-gradient(90deg, #0d0910ed, transparent 71%),
+      linear-gradient(0deg, #0e0c14dc, transparent 47%);
+  }
+  .raceBanner.onAir:after {
+    background: linear-gradient(
+      90deg,
+      #0d0910ed 5%,
+      #0d091055 55%,
+      transparent 85%
+    );
+  }
+  .weekSite h1 {
+    font-size: clamp(31px, 7.8vw, 42px);
+    max-width: 60%;
+    line-height: 1.01;
+    margin: 16px 0 21px;
+  }
+  .raceBanner h1 span {
+    display: block;
+  }
+  .raceLabel {
+    font-size: 10px;
+    gap: 8px;
+    letter-spacing: 0.085em;
+  }
+  .raceLabel:before {
+    height: 10px;
+    width: 17px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ff3946 0 3px,
+      transparent 3px 7px
+    );
+  }
+  .raceTotals span {
+    font-size: clamp(11px, 2.9vw, 14px);
+    gap: 5px;
+  }
+  .raceTotals span + span {
+    padding-left: 0.8em;
+    margin-left: 0.8em;
+  }
+  .onAir .viewSwitch button {
+    font-size: 12px;
+    padding-inline: 11px;
+  }
+  .weekActions {
+    gap: 6px;
+  }
+  .weekSite .select select {
+    height: 40px;
+    padding-inline: 9px 26px;
+    font-size: 12px;
+  }
+  .weekSite .select svg {
+    right: 7px;
+    width: 14px;
+  }
+  .weekActions .select:first-child {
+    flex: none;
+  }
+  .weekActions .select:nth-child(2) {
+    flex: 1;
+  }
+  .weekActions .select:nth-child(2) > span {
+    width: 100%;
+  }
+  .weekActions .viewSwitch {
+    padding: 3px;
+    gap: 1px;
+    border-radius: 10px;
+  }
+  .weekActions .viewSwitch button {
+    padding: 0 8px;
+    min-height: 32px;
+  }
+  .raceFilters {
+    background: none;
+    border: none;
+    border-bottom: var(--edge);
+    padding: 0;
+    gap: 15px;
+    border-radius: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .raceFilters button {
+    min-height: 32px;
+    font-size: 12px;
+    padding: 0 0 8px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .weekSite .raceFilters button[aria-pressed="true"] {
+    background: transparent;
+    color: white;
+    border-color: var(--bright);
+  }
+  .weekSite .testDates summary {
+    display: grid;
+    grid-template-columns: 20px 1fr 18px;
+    gap: 3px 10px;
+    padding: 11px 14px;
+  }
+  .testDates summary svg {
+    grid-row: span 2;
+  }
+  .testDates summary span {
+    grid-area: 2/2;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+  }
+  .gridRounds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gridRounds .roundEntry > a {
+    grid-template-rows: 32cqw minmax(17cqw, auto) auto;
+  }
+  .gridRounds .roundHeading h2 {
+    font-size: clamp(16px, 5cqw, 23px);
+  }
+  .gridRounds .track {
+    height: 17cqw;
+  }
+  .gridRounds .roundInfo {
+    margin: 0;
+    padding-block: 3.6cqw;
+  }
+  .gridRounds .roundDates {
+    font-size: 6.65cqw;
+  }
+  .listRounds .roundEntry > a {
+    grid-template-columns: 1fr auto;
+    gap: 8px 10px;
+    padding: 13px 14px;
+  }
+  .listRounds .roundTags {
+    flex-direction: row;
+    grid-area: 1/1;
+    gap: 5px;
+    padding-right: 29px;
+  }
+  .listRounds .roundHeading {
+    grid-area: 2/1/3/3;
+    padding: 0 58px 0 0;
+  }
+  .listRounds .track {
+    display: block;
+    grid-area: 2/2;
+    justify-self: end;
+    width: 55px;
+    height: 50px;
+  }
+  .listRounds .roundInfo {
+    grid-area: 3/2;
+    display: flex;
+    gap: 8px;
+    justify-content: end;
+    font-size: 11px;
+    padding: 0;
+  }
+  .listRounds .roundDates {
+    grid-area: 3/1;
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .listRounds .roundInfo > svg,
+  .listRounds .roundInfo i {
+    display: none;
+  }
+  .listRounds .save {
+    top: 6px;
+    right: 8px;
+    transform: none;
+  }
+  .listRounds .save svg {
+    width: 17px;
+  }
+  .weekTools.hubTools:has(.weekActions) {
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hubTools .weekActions {
+    flex: 1;
+  }
+  .hubTools .weekActions + .weekButton {
+    font-size: 0;
+    padding: 0;
+    height: 40px;
+    width: 40px;
+    gap: 0;
+  }
+  .hubTools .weekButton {
+    height: 40px;
+    font-size: 12px;
+    padding: 0 0.7em;
+    gap: 5px;
+  }
+  .weekSite .hubSummary h2 {
+    font-size: clamp(21px, 5.9vw, 29px);
+    margin-top: 10px;
+  }
+  .hubSummary p {
+    font-size: 12px;
+    margin-block: 10px;
+  }
+  .nextSession {
+    padding: 0;
+    gap: 6px;
+  }
+  .nextSession .track {
+    height: 106px;
+  }
+  .nextSession .countdown {
+    font-size: clamp(20px, 5.5vw, 30px);
+    margin: 10px 0 0;
+  }
+  .nextSession small {
+    font-size: 9px;
+  }
+  .nextSession strong {
+    font-size: 12px;
+  }
+  .venueLink {
+    padding-block: 9px 13px;
+  }
+  .raceFigures {
+    margin-top: 14px;
+    grid-template-columns: 1.3fr 0.75fr 0.75fr 1.25fr;
+  }
+  .raceFigures div + div {
+    padding-left: 2.1vw;
+  }
+  .raceFigures dd {
+    font-size: clamp(12px, 3.45vw, 17px);
+  }
+  .raceFigures dt {
+    font-size: 11px;
+  }
+  .weekPanel h2,
+  .hubGrid .runSheet h2 {
+    font-size: clamp(16px, 4vw, 19px);
+    gap: 7px;
+  }
+  .weekSite .runSheet .select {
+    max-width: 34vw;
+  }
+  .weekSite .runSheet .select select {
+    height: 34px;
+    font-size: 11px;
+  }
+  .slot {
+    font-size: 13px;
+    grid-template-columns: 26px 1fr auto 30px;
+    gap: 8px;
+    padding: 9px 5px;
+    min-height: 61px;
+  }
+  .slot b {
+    grid-area: 2/2;
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .slot button,
+  .slot > span:last-child,
+  .slot > small,
+  .slot > svg {
+    grid-area: 1/4/3/5;
+  }
+  .slot time {
+    grid-area: 1/3/3/4;
+    font-size: 16px;
+  }
+  .slot .slotIcon {
+    grid-area: 1/1/3/2;
+  }
+  .slot:not(.firstSlot) > div {
+    grid-row: span 2;
+  }
+  .slot.firstSlot {
+    row-gap: 3px;
+  }
+  .slotIcon {
+    width: 26px;
+  }
+  .replayStrip {
+    flex-wrap: wrap;
+  }
+  .replayStrip p {
+    max-width: 86%;
+  }
+  .replayStrip:before {
+    width: 100%;
+    background-position: 72% center;
+    opacity: 0.6;
+  }
+  .weekButton {
+    font-size: 13px;
+  }
+  .lapControls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .lapRail {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .lapControls .weekButton {
+    height: 38px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .lapDriver {
+    display: block;
+  }
+  .lapDriver .raceFigures {
+    margin: 12px 0;
+  }
+  .lapDriver .trackWeather {
+    padding: 8px 0 0;
+    border-top: var(--edge);
+  }
+  .trackWeather .track {
+    height: 63px;
+    width: 26%;
+  }
+  .lapDriver .raceFigures div + div {
+    padding-left: 2vw;
+  }
+  .crossing .tablewrap {
+    margin-top: 14px;
+  }
+  .crossing :is(td, th):nth-child(2) {
+    position: sticky;
+    left: 0;
+    background: #191a20;
+  }
+  .crossing th:nth-child(2) {
+    z-index: 2;
+    top: 0;
+    background: #24252e;
+  }
+  .crossing tr:has([aria-pressed="true"]) td:nth-child(2) {
+    background: #28282e;
+  }
+}
+@media (max-width: 395px) {
+  .weekSite {
+    --pad: 12px;
+  }
+  .hubGrid .runSheet h2 svg {
+    display: none;
+  }
+  .hubSummary p {
+    font-size: 11px;
+  }
+  .raceFigures dd {
+    font-size: 11.5px;
+  }
+  .weekTools.hubTools {
+    gap: 6px;
+  }
+  .slot {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .raceFilters {
+    gap: 13px;
+  }
+  .listRounds .roundInfo {
+    flex-direction: column;
+    gap: 3px;
+    align-items: end;
+  }
+  .slot > small {
+    font-size: 10px;
+  }
+}
+.weekSite .cancelledSlot {
+  grid-template-columns: 2.6em 1fr auto auto auto;
+}
+.cancelledSlot > small {
+  grid-column: 5;
+}
+@media (max-width: 680px) {
+  .weekSite .cancelledSlot {
+    grid-template-columns: 26px 1fr auto auto;
+  }
+  .slot.cancelledSlot > small {
+    grid-column: 4;
+  }
+}
+@media (max-width: 399px) {
+  .raceFilters {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .raceFilters button {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: -0.015em;
+  }
+  .weekSite .weekActions .select select {
+    font-size: 11px;
+    padding-inline: 7px 23px;
+  }
+  .weekActions .viewSwitch button {
+    padding: 0 6px;
+  }
+}

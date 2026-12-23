@@ -1,24 +1,42 @@
+import {
+  RaceBanner,
+  SessionBoard,
+  weekendState,
+  FeedNote,
+  hasSprint,
+  useCompactControls,
+} from "./Weekend";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Play, Pause, RotateCcw, Download } from "lucide-react";
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  Download,
+  CalendarDays,
+  MapPin,
+  ArrowUpRight,
+  Radio,
+  FlagTriangleRight,
+} from "lucide-react";
 import {
   useApp,
   useParam,
   Select,
   Head,
-  Name,
   Track,
   Year,
   Tabs,
   Table,
   Countdown,
-  Stats,
+  Save,
+  Flag,
   Chart,
   Share,
   Loading,
 } from "./ui";
-import { season, last, get, pad, when, shortDate, csv } from "./api";
-import { Source, Sessions, Results } from "./Racing";
+import { season, get, pad, weekend, stamp, csv } from "./api";
+import { Results } from "./Racing";
 import events from "./sessions.json";
 const session = (id) => events.find((e) => e.id == id) || events[0];
 const circuit = (e) =>
@@ -61,102 +79,192 @@ function useData(url) {
     <Loading error={err && "Recording unavailable"} retry={() => run(n + 1)} />,
   ];
 }
+function RaceSummary({ r }) {
+  const { db, now, prefs } = useApp();
+  const c = db.circuits[r.circuit];
+  const { active, up, status } = weekendState(r, now);
+  const focus = active || up;
+  const winner = db.drivers[r.results.find((x) => x[2] === 1)?.[0]];
+  return (
+    <section className="weekPanel hubSummary">
+      <div className="weekRow">
+        <span className="raceLabel">
+          Round {pad(r.round)}
+          {hasSprint(r) && (
+            <>
+              {" "}
+              <i />
+              Sprint weekend
+            </>
+          )}
+        </span>
+        <Save
+          label={r.name + " " + r.year}
+          to={"/calendar/" + r.year + "/" + r.round}
+        />
+      </div>
+      <h2>
+        <Flag code={r.country} />
+        {r.name}
+      </h2>
+      <p>
+        <CalendarDays />
+        {weekend(r)}
+        <MapPin />
+        {c.place}
+      </p>
+      <div className="nextSession">
+        <div>
+          <strong>
+            {status}
+            {focus ? " · " + focus.name : ""}
+          </strong>
+          {up && !active ? (
+            <Countdown race={up} />
+          ) : winner ? (
+            <h3>
+              {winner.name}
+              <small>Race winner</small>
+            </h3>
+          ) : focus ? (
+            <h3>
+              {stamp(focus, prefs.tz)}
+              <small>Scheduled start</small>
+            </h3>
+          ) : null}
+        </div>
+        <Link aria-label="Explore circuit" to={"/circuits/" + c.id}>
+          <Track r={r} />
+        </Link>
+      </div>
+      <Link className="weekRow venueLink" to={"/circuits/" + c.id}>
+        {c.name}
+        <ArrowUpRight size={18} />
+      </Link>
+      <dl className="raceFigures">
+        {[
+          ["Length", r.length ? r.length + " km" : null],
+          ["Turns", r.turns],
+          ["Laps", r.laps],
+          ["Distance", r.distance ? r.distance + " km" : null],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v ?? "—"}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
 export function Live() {
   const { db, next, now } = useApp();
   const [view, change] = useParam("view", "Weekend"),
     [id, choose] = useParam("session", 9472),
     [year, Y] = useParam("year", season),
-    [round, R] = useParam("round", next?.round || 1);
+    [round, R] = useParam("round", +year === season ? next?.round || 1 : 1);
   const s = db.seasons[year] || db.seasons[season],
     r = s.races.find((x) => x.round == round) || s.races[0],
     e = session(id);
-  const current = r.sessions.find(
-      (x) =>
-        x.time &&
-        when(x) < now &&
-        now < (x.end ? Date.parse(x.end) : when(x) + 3600000),
-    ),
-    up = r.sessions.find((x) => when(x) > now && x.time && !x.cancelled);
+  const compact = useCompactControls();
+  const replay = view === "Race replay";
+  const closest =
+    events
+      .filter((x) => circuit(x) === r.circuit)
+      .sort((a, b) => b.year - a.year)[0] || events[0];
   return (
-    <div className="page">
-      <Head
-        tag={view === "Weekend" ? "Race hub" : "Historical · Recorded data"}
-        technical
-        image={view === "Weekend" ? "/img/sakhir.webp" : "/img/wide-0.webp"}
-        title="Live Race Centre"
-      >
-        <Tabs
-          value={view}
-          items={["Weekend", "Race replay"]}
-          onChange={change}
-        />
-      </Head>
-      {view === "Weekend" ? (
-        <>
-          <div className="tools">
-            <Year
-              value={year}
-              onChange={(v) => {
-                Y(v);
-                R(1);
-              }}
-            />
-            <Select
-              hide
-              label="Weekend"
-              value={r.round}
-              onChange={R}
-              items={s.races.map((x) => [x.round, x.name])}
-            />
-            <Link
-              className="textlink"
-              to={"/calendar/" + r.year + "/" + r.round}
-            >
-              Race details
-            </Link>
-          </div>
-          <div className="two">
-            <section className="panel">
-              <Sessions r={r} />
-              <Source />
-            </section>
-            <section className="panel circuitcard">
-              <div className="kicker">
-                {r.cancelled
-                  ? "Cancelled"
-                  : current
-                    ? "Scheduled now · " + current.name
-                    : up
-                      ? "Up next · " + up.name
-                      : "Completed"}
+    <div className="weekSite">
+      <RaceBanner live replay={replay} year={replay ? e.year : r.year}>
+        <div className="viewSwitch">
+          <button aria-pressed={!replay} onClick={() => change("Weekend")}>
+            <CalendarDays />
+            Weekend
+          </button>
+          <button aria-pressed={replay} onClick={() => change("Race replay")}>
+            <Play />
+            Race replay
+          </button>
+        </div>
+      </RaceBanner>
+      <div className="wrap">
+        {!replay ? (
+          <>
+            <div className="weekTools hubTools">
+              <div className="weekActions">
+                <Year
+                  value={r.year}
+                  onChange={(v) => {
+                    Y(v);
+                    R(1);
+                  }}
+                />
+                <Select
+                  hide
+                  label="Weekend"
+                  value={r.round}
+                  onChange={R}
+                  items={s.races.map((x) => [
+                    x.round,
+                    compact ? x.name.replace("Grand Prix", "GP") : x.name,
+                  ])}
+                />
               </div>
-              <h2 className="block">{r.name}</h2>
-              <div className="spread">
-                <Track r={r} />
-                {!current && up && <Countdown race={up} />}
+              <Link
+                className="weekButton"
+                title="Race details"
+                to={"/calendar/" + r.year + "/" + r.round}
+              >
+                Race details <ArrowUpRight size={17} />
+              </Link>
+            </div>
+            <div className="hubGrid">
+              <RaceSummary r={r} />
+              <SessionBoard r={r} />
+            </div>
+            {weekendState(r, now).status === "Completed" && (
+              <Results key={r.date} r={r} />
+            )}
+            <section className="replayStrip">
+              <div>
+                <span className="raceLabel">Race replay</span>
+                <h2>
+                  {closest.year} {closest.name}
+                </h2>
+                <p>
+                  Recorded laps, pit stops and race control messages. Real-time
+                  timing is unavailable.
+                </p>
               </div>
-              <p>
-                Real-time timing is unavailable. Explore recorded laps, pit
-                stops and race control messages.
-              </p>
-              <button className="btn sm" onClick={() => change("Race replay")}>
-                <Play /> Watch lap replay
+              <button
+                className="weekButton primary"
+                onClick={() => {
+                  choose(closest.id);
+                  change("Race replay");
+                  window.scrollTo(0, 0);
+                }}
+              >
+                <Play size={16} fill="currentColor" />
+                Watch lap replay
               </button>
             </section>
-          </div>
-          {when(r) < now && <Results key={r.date} r={r} />}
-        </>
-      ) : (
-        <>
-          <div className="spread">
-            <EventSelect e={e} change={choose} />
-            <Link className="textlink" to={"/telemetry?session=" + e.id}>
-              Analyse laps
-            </Link>
-          </div>
-          <Replay e={e} key={e.id} />
-        </>
-      )}
+            <FeedNote year={r.year}>
+              <Link to={"/calendar?year=" + r.year}>
+                Full calendar <ArrowUpRight size={16} />
+              </Link>
+            </FeedNote>
+          </>
+        ) : (
+          <>
+            <div className="weekTools hubTools">
+              <EventSelect e={e} change={choose} />
+              <Link className="weekButton" to={"/telemetry?session=" + e.id}>
+                Analyse laps <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <Replay e={e} key={e.id} />
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -188,42 +296,56 @@ function Replay({ e }) {
           .map((r) => [x.lap, e.drivers[r.num].code + " pitted · " + r.tyre]),
         ...x.messages.map((m) => [x.lap, m]),
       ]);
+  const selected = e.drivers[driver];
   return (
     <>
-      <section className="panel block">
-        <div className="spread">
+      <section className="weekPanel lapPlayer">
+        <div className="lapControls">
           <button
-            className="icon"
+            className="weekButton primary"
+            onClick={() => {
+              if (lap === e.laps - 1) set(0);
+              play(!playing);
+            }}
+          >
+            {playing ? <Pause /> : <Play fill="currentColor" />}
+            {playing ? "Pause" : "Play"}
+          </button>
+          <button
             aria-label="Restart"
             onClick={() => {
               play(false);
               set(0);
             }}
           >
-            <RotateCcw />
-          </button>
-          <button
-            className="btn orange sm"
-            onClick={() => {
-              if (lap === e.laps - 1) set(0);
-              play(!playing);
-            }}
-          >
-            {playing ? <Pause /> : <Play />}
-            {playing ? "Pause" : "Play"}
+            <RotateCcw size={18} />
           </button>
           <b>
             Lap {lap + 1} / {e.laps}
           </b>
-          <input
-            className="scrub"
-            type="range"
-            aria-label="Lap"
-            value={lap}
-            min="0"
-            max={e.laps - 1}
-            onChange={(v) => set(+v.target.value)}
-          />
+          <div className="lapRail">
+            <input
+              type="range"
+              aria-label="Lap"
+              value={lap}
+              min="0"
+              max={e.laps - 1}
+              onChange={(v) => set(+v.target.value)}
+            />
+            <div>
+              {data.frames
+                .filter((x) => x.rows.some((row) => row.pit))
+                .map((x) => (
+                  <button
+                    key={x.lap}
+                    title={"Pit stop · Lap " + x.lap}
+                    aria-label={"Pit stop on lap " + x.lap}
+                    style={{ left: ((x.lap - 1) * 100) / (e.laps - 1) + "%" }}
+                    onClick={() => set(x.lap - 1)}
+                  />
+                ))}
+            </div>
+          </div>
           <Select
             hide
             label="Playback speed"
@@ -232,30 +354,22 @@ function Replay({ e }) {
             onChange={S}
           />
         </div>
-        <div className="events">
-          {data.frames
-            .filter((x) => x.rows.some((r) => r.pit))
-            .map((x) => (
-              <button
-                key={x.lap}
-                title={"Pit stop · Lap " + x.lap}
-                aria-label={"Pit stop on lap " + x.lap}
-                style={{ left: ((x.lap - 1) * 98) / (e.laps - 1) + "%" }}
-                onClick={() => set(x.lap - 1)}
-              />
-            ))}
-        </div>
         <small>
-          Orange markers show laps with pit stops. Select a driver for sector
-          times.
+          Orange markers show pit stops. Select a driver to see sector times.
         </small>
       </section>
-      <div className="rankgrid">
-        <section className="panel">
-          <h2>Lap crossings</h2>
+      <div className="timingGrid">
+        <section className="weekPanel crossing">
+          <div className="weekRow">
+            <h2>
+              <FlagTriangleRight />
+              Lap crossings
+            </h2>
+            <span>{f.rows.length} drivers</span>
+          </div>
           <Table
             head={[
-              "P",
+              "Pos",
               "Driver",
               "± Grid",
               "Gap",
@@ -265,67 +379,91 @@ function Replay({ e }) {
               "Pits",
               "Best",
             ]}
-            rows={f.rows.map((r) => [
-              r.pos,
+            rows={f.rows.map((row) => [
+              pad(row.pos),
               <button
-                style={{ color: e.drivers[r.num].color }}
-                onClick={() => pick(r.num)}
+                style={{ "--team": e.drivers[row.num].color }}
+                onClick={() => pick(row.num)}
+                aria-pressed={+driver === row.num}
               >
-                {e.drivers[r.num].code}
+                {e.drivers[row.num].code}
               </button>,
-              r.change,
-              r.deficit
-                ? "+" + r.deficit + "L"
-                : r.pos === 1
+              row.change > 0 ? "+" + row.change : row.change,
+              row.deficit
+                ? "+" + row.deficit + "L"
+                : row.pos === 1
                   ? "Leader"
-                  : r.gap,
-              r.interval,
-              r.tyre,
-              r.age,
-              r.pits,
-              fmt(r.best),
+                  : row.gap,
+              row.interval,
+              <span className={"tyreDot " + row.tyre} title={row.tyre}>
+                {row.tyre?.[0] || "–"}
+              </span>,
+              row.age,
+              row.pits,
+              fmt(row.best),
             ])}
           />
         </section>
-        <div>
-          <section className="panel">
-            <h2>{e.drivers[driver].name}</h2>
+        <div className="driverFeed">
+          <section
+            className="weekPanel lapDriver"
+            style={{ "--team": selected.color }}
+          >
+            <div className="weekRow">
+              <h2>{selected.name}</h2>
+              <b>#{driver}</b>
+            </div>
+            <small>{selected.team}</small>
             {d ? (
-              <Stats
-                values={{
-                  Lap: fmt(d.time),
-                  S1: d.sectors[0],
-                  S2: d.sectors[1],
-                  S3: d.sectors[2],
-                }}
-              />
+              <dl className="raceFigures">
+                {[fmt(d.time), ...d.sectors].map((v, i) => (
+                  <div key={i}>
+                    <dt>{i ? "S" + i : "Lap"}</dt>
+                    <dd>{v ?? "—"}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : (
               <p>No crossing this lap.</p>
             )}
-            <div className="spread">
+            <div className="weekRow trackWeather">
               <Track r={{ circuit: circuit(e) }} />
-              <p>
+              <div>
                 {e.circuit}
-                <br />
-                {w && "Track " + w.track + "°C · Air " + w.air + "°C"}
-              </p>
+                {w && (
+                  <small>
+                    Track {w.track}°C · Air {w.air}°C
+                  </small>
+                )}
+              </div>
             </div>
           </section>
-          <section className="panel block">
-            <h2>Race control {f.flag ? "· " + f.flag : ""}</h2>
-            <Table
-              head={["Lap", "Event"]}
-              rows={log.slice(0, 16)}
-              empty="No messages yet"
-            />
+          <section className="weekPanel lapNews">
+            <h2>
+              <Radio />
+              Race control
+            </h2>
+            {f.flag && <strong>{f.flag}</strong>}
+            {log.length ? (
+              log.slice(0, 16).map(([n, msg], i) => (
+                <div key={i}>
+                  <b>Lap {n}</b>
+                  {msg}
+                </div>
+              ))
+            ) : (
+              <p>No messages yet</p>
+            )}
           </section>
         </div>
       </div>
-      <p className="source">
-        Historical lap crossings before post-race penalties.{" "}
-        <a href="/timing/CREDITS.txt">OpenF1 & Jolpica</a> ·{" "}
-        {new Date(e.updated).toLocaleString()}
-      </p>
+      <div className="feedNote">
+        <span>
+          Recorded lap crossings before post-race penalties ·{" "}
+          {new Date(e.updated).toLocaleString()}
+        </span>
+        <a href="/timing/CREDITS.txt">OpenF1 & Jolpica</a>
+      </div>
     </>
   );
 }

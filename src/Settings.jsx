@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp, Head, Select, Save, Portrait } from "./ui";
-import { Timezone } from "./Racing";
+import { Timezone } from "./Weekend";
 import { season } from "./api";
 const url = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_ANON_KEY;

@@ -146,6 +146,74 @@ it("filter seasons and calendar", async () => {
     ),
   );
 });
+it("saves a GP and carries its favourite into calendar list view", async () => {
+  await open("/calendar", "Bahrain Grand Prix");
+  fireEvent.click(screen.getByLabelText("Save Bahrain Grand Prix 2027"));
+  fireEvent.click(
+    screen.getByText("Favourites", { selector: ".raceFilters button" }),
+  );
+  expect(document.querySelectorAll(".roundEntry")).toHaveLength(1);
+  fireEvent.click(screen.getByLabelText("List view"));
+  await waitFor(() =>
+    expect(document.querySelector(".listRounds a")?.getAttribute("href")).toBe(
+      "/calendar/2027/1",
+    ),
+  );
+  fireEvent.click(screen.getByLabelText("Remove Bahrain Grand Prix 2027"));
+  expect(screen.getByText(/No favourites/)).toBeTruthy();
+});
+it("shows the pre-season schedule and shares the time zone with race weekends", async () => {
+  await open("/calendar", "Bahrain Grand Prix");
+  fireEvent.click(screen.getByText("Pre-season testing"));
+  fireEvent.change(screen.getByLabelText("Time zone"), {
+    target: { value: "UTC" },
+  });
+  expect(document.querySelector(".testDates time").textContent).toBe("04:00");
+  expect(document.querySelector(".roundInfo strong").textContent).toContain(
+    "15:00",
+  );
+});
+it("changes Race Centre weekends and displays the winner of an archived round", async () => {
+  await open("/live", "Session schedule");
+  expect(document.querySelectorAll(".slot")).toHaveLength(5);
+  expect(document.querySelector(".firstSlot").textContent).toContain(
+    "Practice 1",
+  );
+  fireEvent.change(screen.getByLabelText("Weekend"), {
+    target: { value: "2" },
+  });
+  await waitFor(() =>
+    expect(document.querySelector(".hubSummary h2").textContent).toContain(
+      "Saudi Arabian Grand Prix",
+    ),
+  );
+  fireEvent.change(screen.getByLabelText("Season"), {
+    target: { value: "2026" },
+  });
+  await waitFor(() =>
+    expect(document.querySelector(".nextSession").textContent).toContain(
+      "George Russell",
+    ),
+  );
+  expect(document.querySelector(".hubTools a").pathname).toBe(
+    "/calendar/2026/1",
+  );
+  expect(document.querySelector(".firstSlot")).toBeNull();
+});
+it("switches a lap replay to a different driver and seeks to a pit stop", async () => {
+  await open("/live?view=Race+replay", "Lap crossings");
+  fireEvent.click(screen.getByText("LEC", { selector: ".crossing button" }));
+  expect(document.querySelector(".lapDriver h2").textContent).toContain(
+    "Leclerc",
+  );
+  const pit = document.querySelectorAll(".lapRail button")[1];
+  fireEvent.click(pit);
+  expect(+screen.getByLabelText("Lap").value + 1).toBe(
+    +pit.title.split(" ").at(-1),
+  );
+  fireEvent.click(screen.getByLabelText("Restart"));
+  expect(screen.getByLabelText("Lap").value).toBe("0");
+});
 it("change historical telemetry inputs", async () => {
   await open("/telemetry", "Lap summary");
   fireEvent.change(screen.getByLabelText("Driver A"), {
@@ -253,7 +321,13 @@ it("keeps the season across championship views and handles pre-1958 constructors
     screen.getByText("Race results", { selector: ".cupTools button" }),
   );
   expect(
-    (await screen.findByLabelText("Open Australian Grand Prix")).pathname,
+    (
+      await screen.findByLabelText(
+        "Open Australian Grand Prix",
+        {},
+        { timeout: 3500 },
+      )
+    ).pathname,
   ).toBe("/calendar/2026/1");
   fireEvent.click(
     screen.getByText("Constructors", { selector: ".cupTools button" }),

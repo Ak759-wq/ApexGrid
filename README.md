@@ -15,6 +15,13 @@
 
 Choose a portrait on the homepage to switch drivers. Select the car to open its team in the **3D Garage**, the circuit to see its layout and records, or **Race Weekend** for the next session times. The car images show the team’s 2026 livery and may carry the other driver’s number.
 
+## Plan a race weekend
+
+| [Race Calendar](https://apexgrid-topaz.vercel.app/calendar) | [Live Race Centre](https://apexgrid-topaz.vercel.app/live) |
+| :--- | :--- |
+| [![Illustrated race weekends with dates, local start times and circuit layouts](docs/screenshots/calendar.png)](https://apexgrid-topaz.vercel.app/calendar) | [![The next Bahrain session, weekend schedule, countdown and circuit details](docs/screenshots/live.png)](https://apexgrid-topaz.vercel.app/live) |
+| Switch to the [compact list](https://apexgrid-topaz.vercel.app/calendar?layout=List), save races with the heart or check the sprint weekends. | Pick a weekend, set your time zone and download reminders for one session or all remaining sessions. |
+
 ## A lap around Bahrain
 
 [Open the 2024 Bahrain Grand Prix in Telemetry Lab](https://apexgrid-topaz.vercel.app/telemetry?session=9472&a=1&b=4&lapA=39&lapB=35). Max Verstappen's lap 39 took **1:32.608** on soft tyres. Lando Norris's lap 35 took **1:34.476** on hards. Where did the 1.868 seconds come from?
@@ -24,6 +31,8 @@ Choose a portrait on the homepage to switch drivers. Select the car to open its 
 Start with **Sector 2**. Verstappen gained 0.922 seconds there, nearly half the gap. Switch from **Speed** to **Brake** and **Throttle** to compare how the two drivers approached the corners. The laps came from different stints on different compounds, so the gap alone can't tell you how much came from driving technique.
 
 [Replay the race](https://apexgrid-topaz.vercel.app/live?view=Race%20replay&session=9472) to see the running order at each lap crossing, pit stops and race control messages.
+
+[![Recorded Bahrain lap crossings, pit stop markers and sector times](docs/screenshots/replay.png)](https://apexgrid-topaz.vercel.app/live?view=Race%20replay&session=9472)
 
 ## Meet the teams
 
@@ -112,6 +121,7 @@ React and React Router handle navigation. Vite builds the static site, SVG draws
 
 - [Home.jsx](src/Home.jsx) and [spotlight.json](src/spotlight.json) power the driver spotlight.
 - [api.js](src/api.js) handles feed refreshes, time zones and calendar exports.
+- [Weekend.jsx](src/Weekend.jsx) shares session status and schedule controls between the calendar and Race Centre.
 - [Lab.jsx](src/Lab.jsx) aligns sampled telemetry and runs the race replay.
 - [Garage.jsx](src/Garage.jsx) and [scene.js](src/scene.js) control the interactive car.
 - [Maintenance guide](docs/maintenance.md) covers archive updates, optional Supabase accounts, custom car models and testing.
@@ -124,4 +134,4 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
 - [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
 - The [driver directory](src/Grid.jsx), [driver profiles](src/DriverProfile.jsx), [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
-- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The championship trophy, floodlit circuit backdrop, four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.
+- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The race banners, destination illustrations, championship trophy, floodlit circuit backdrop, four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

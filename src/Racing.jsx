@@ -1,7 +1,21 @@
+import {
+  RaceBanner,
+  Timezone,
+  hasSprint,
+  SessionBoard,
+  FeedNote,
+} from "./Weekend";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   CalendarPlus,
+  LayoutGrid,
+  List,
+  ChevronDown,
+  CalendarDays,
+  Zap,
+  Trophy,
+  Clock3,
   ChevronRight,
   Download,
   MapPin,
@@ -53,22 +67,6 @@ export function Source() {
         <button onClick={() => location.reload()}>Retry update</button>
       )}
     </p>
-  );
-}
-export function Timezone() {
-  const { prefs, patch } = useApp();
-  return (
-    <Select
-      label="Time zone"
-      hide
-      value={prefs.tz || ""}
-      onChange={(tz) => patch({ tz })}
-      items={[
-        ["", "Local · " + Intl.DateTimeFormat().resolvedOptions().timeZone],
-        ["Asia/Kolkata", "IST · India"],
-        ["UTC", "UTC"],
-      ]}
-    />
   );
 }
 export function Sessions({ r }) {
@@ -133,20 +131,97 @@ export function Sessions({ r }) {
     </>
   );
 }
+const directions = [
+  "All races",
+  "Upcoming",
+  "Completed",
+  "Cancelled",
+  "Favourites",
+];
+const destinations = new Set(
+  "bahrain jeddah melbourne suzuka shanghai miami montreal monaco portimao silverstone spielberg spa-francorchamps hungaroring monza madring baku istanbul marina-bay austin mexico-city interlagos las-vegas lusail yas-marina".split(
+    " ",
+  ),
+);
+function Round({ r, status }) {
+  const { db, prefs } = useApp();
+  const url = "/calendar/" + r.year + "/" + r.round;
+  const next = status === "Next race" || status === "Scheduled now";
+  const winner = db.drivers[r.results.find((row) => row[2] === 1)?.[0]];
+  const cover = destinations.has(r.circuit)
+    ? "/venues/" + r.circuit + ".webp"
+    : "/img/" +
+      (r.year < 1980 ? "story3" : r.round % 2 ? "story2" : "cover-2") +
+      ".webp";
+  const start = r.time && !r.cancelled ? stamp(r, prefs.tz) : null;
+  return (
+    <article className={"roundEntry" + (next ? " featuredRound" : "")}>
+      <Link to={url}>
+        <div className="roundArt">
+          <img loading={r.round > 6 ? "lazy" : "eager"} alt="" src={cover} />
+        </div>
+        <div className="roundTags">
+          <span>Round {pad(r.round)}</span>
+          {hasSprint(r) && (
+            <span>
+              <Zap size={12} fill="currentColor" />
+              Sprint
+            </span>
+          )}
+        </div>
+        <div className="roundDates">{weekend(r).replace(" " + r.year, "")}</div>
+        <div className="roundHeading">
+          <h2>
+            <Flag code={r.country} />
+            {r.name}
+          </h2>
+          <small>{db.circuits[r.circuit]?.name}</small>
+        </div>
+        <Track r={r} />
+        <div className="roundInfo">
+          <span>
+            <i />
+            {status}
+          </span>
+          {winner ? (
+            <strong>
+              <Trophy />
+              {winner.name}
+            </strong>
+          ) : (
+            !r.cancelled && (
+              <strong>
+                <Clock3 />
+                {start
+                  ? stamp(r, prefs.tz, { weekday: "short" }) + " · " + start
+                  : "Time TBC"}
+              </strong>
+            )
+          )}
+          <ChevronRight size={17} />
+        </div>
+      </Link>
+      <Save label={r.name + " " + r.year} to={url} />
+    </article>
+  );
+}
 export function Calendar() {
-  const { db, next, now, prefs } = useApp(),
-    [year, setYear] = useParam("year", season),
+  const { db, next, now, prefs } = useApp();
+  const [year, setYear] = useParam("year", season),
     [filter, filterBy] = useState("All races"),
-    [view, show] = useState("List");
-  const races = db.seasons[year]?.races || [],
-    status = (r) =>
-      r.cancelled
-        ? "Cancelled"
-        : r === next
-          ? "Next race"
-          : when(r) < now
-            ? "Completed"
-            : "Upcoming";
+    [view, show] = useParam("layout", "Grid");
+  const races = db.seasons[year]?.races;
+  if (!races) return <Missing />;
+  const status = (r) =>
+    r.cancelled
+      ? "Cancelled"
+      : r === next
+        ? when(r) <= now
+          ? "Scheduled now"
+          : "Next race"
+        : when(r) < now
+          ? "Completed"
+          : "Upcoming";
   const list = races.filter(
     (r) =>
       filter === "All races" ||
@@ -155,51 +230,67 @@ export function Calendar() {
       (filter === "Favourites" &&
         prefs.saved?.["/calendar/" + year + "/" + r.round]),
   );
+  const testing =
+    +year === season &&
+    ["All races", "Upcoming"].includes(filter) &&
+    db.testing?.length &&
+    (Date.parse(db.testing.at(-1).end) || when(db.testing.at(-1))) > now;
   return (
-    <div className="page">
-      <Head
-        tag={"World Championship · " + races.length + " Grands Prix"}
-        image="/img/story0.webp"
-        title={
-          <>
-            Race calendar <em>{year}</em>
-          </>
-        }
-      >
-        <Year
-          value={year}
-          onChange={(y) => {
-            setYear(y);
-            filterBy("All races");
-          }}
-        />
-      </Head>
-      <div className="spread calendarBar">
-        <Tabs
-          value={filter}
-          onChange={filterBy}
-          items={[
-            "All races",
-            "Upcoming",
-            "Completed",
-            "Cancelled",
-            "Favourites",
-          ]}
-        />
-        <div className="flex">
-          <Timezone />
-          <Tabs value={view} onChange={show} items={["List", "Calendar"]} />
+    <div className="weekSite">
+      <RaceBanner year={year} races={races} />
+      <div className="wrap">
+        <div className="weekTools">
+          <div className="raceFilters">
+            {directions.map((text) => (
+              <button
+                key={text}
+                aria-pressed={filter === text}
+                onClick={() => filterBy(text)}
+              >
+                {text}
+              </button>
+            ))}
+          </div>
+          <div className="weekActions">
+            <Year
+              value={year}
+              onChange={(y) => {
+                setYear(y);
+                filterBy("All races");
+              }}
+            />
+            <Timezone />
+            <div className="viewSwitch">
+              {[
+                ["Grid", LayoutGrid],
+                ["List", List],
+              ].map(([name, Icon]) => (
+                <button
+                  key={name}
+                  aria-label={name + " view"}
+                  title={name + " view"}
+                  aria-pressed={view === name}
+                  onClick={() => show(name)}
+                >
+                  <Icon size={18} />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-      {+year === season &&
-        ["All races", "Upcoming"].includes(filter) &&
-        db.testing?.length > 0 &&
-        when(db.testing.at(-1)) > now && (
-          <details className="panel">
+        {testing && (
+          <details className="testDates">
             <summary>
-              Pre-season testing · Bahrain · 24–27 February 2027
+              <CalendarDays size={18} />
+              <strong>Pre-season testing</strong>
+              <span>
+                Bahrain ·{" "}
+                {weekend({ ...db.testing.at(-1), sessions: db.testing })}
+              </span>
+              <ChevronDown size={17} />
             </summary>
-            <Sessions
+            <SessionBoard
+              testing
               r={{
                 name: "Bahrain pre-season testing",
                 year: season,
@@ -209,37 +300,34 @@ export function Calendar() {
             />
           </details>
         )}
-      <div className={"calendar " + view}>
-        {list.map((r) => {
-          const url = "/calendar/" + year + "/" + r.round;
-          return (
-            <article key={url} className={r === next ? "next" : ""}>
-              <Link to={url}>
-                <small>R{pad(r.round)}</small>
-                <span>{weekend(r)}</span>
-                <strong>
-                  <Flag code={r.country} />
-                  {r.name}
-                </strong>
-                <Track r={r} />
-                <small>{db.circuits[r.circuit]?.name}</small>
-                <span className={r === next ? "accent" : ""}>
-                  {status(r)}
-                  <small>
-                    {r.time && !r.cancelled ? stamp(r, prefs.tz) : ""}
-                  </small>
-                </span>
-                <ChevronRight size={18} />
-              </Link>
-              <Save label={r.name + " " + year} to={url} />
-            </article>
-          );
-        })}
+        <div
+          className={
+            "rounds " + (view === "List" ? "listRounds" : "gridRounds")
+          }
+        >
+          {list.map((r) => (
+            <Round key={year + "-" + r.round} r={r} status={status(r)} />
+          ))}
+        </div>
+        {!list.length && (
+          <div className="weekPanel emptyRounds">
+            <CalendarDays />
+            <h2>No {filter.toLowerCase()} in this selection.</h2>
+            <p>
+              {filter === "Favourites"
+                ? "Use the heart on a race to save it here."
+                : "Try a different season or view all Grands Prix."}
+            </p>
+            <button
+              className="weekButton"
+              onClick={() => filterBy("All races")}
+            >
+              Show all races
+            </button>
+          </div>
+        )}
+        <FeedNote year={year} />
       </div>
-      {!list.length && (
-        <p className="empty">No {filter.toLowerCase()} in this selection.</p>
-      )}
-      <Source />
     </div>
   );
 }
