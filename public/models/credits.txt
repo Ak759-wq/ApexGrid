@@ -1,0 +1,45 @@
+ApexGrid · 2026 garage
+Community models for noncommercial fan viewing. These are representations of the cars, not official team CAD. Team and sponsor marks belong to their owners.
+
+Models by Dave Love SketchFab / Tyler_Dave
+https://sketchfab.com/Tyler_Dave
+Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/
+
+ferrari-sf26
+https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7
+
+mclaren-mcl40
+https://sketchfab.com/3d-models/2026-mclaren-mcl40-96214ad5624f42a0861f77008f8d29e7
+
+mercedes-w17
+https://sketchfab.com/3d-models/2026-mercedes-w17-b806f1e70aa343219e7158169549b97b
+
+redbull-rb22
+https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383
+
+aston-martin-amr26
+https://sketchfab.com/3d-models/2026-aston-martin-amr26-a50d1c7bc086455c9412470d93fc3fc7
+
+williams-fw48
+https://sketchfab.com/3d-models/2026-williams-fw48-4efa51e6d64a4192a83418f1b715c671
+
+haas-vf26
+https://sketchfab.com/3d-models/2026-haas-vf-26-1f41e03886724bc6acd16c92402989bc
+
+audi-r26
+https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac
+
+cadillac-mac26
+https://sketchfab.com/3d-models/2026-cadillac-mac-26-95bcd37aa7c649779efc33b90b6c023e
+
+Source GLBs and web conversion by the F1 Economics project (Rayman0106). Node transforms, wheel and wing assemblies, textures and transparency adjusted upstream. ApexGrid optimised the nine CC BY models with meshopt and WebP, removed unused data, and adjusted materials, lighting, presentation and part views at runtime. No endorsement is implied.
+
+Additional models loaded from the original public distribution
+Alpine A526 by Fongu · https://fongugp4.blogspot.com/
+Racing Bulls VCARB 03 by Isaint
+The two GP4 conversions use wheels from Tyler_Dave's RB22. They are streamed unmodified from the distributor via jsDelivr. Consult the authors before making new conversions or redistributing their art. The CC BY licence above only covers Tyler_Dave's work.
+
+Source credits, conversion notes and permission records
+https://github.com/Rayman0106/f1-economics-3d-deck/blob/c821c8e42c41c6234ece0288b860fe2f5e1f5551/assets/2026_ATTRIBUTION.md
+https://github.com/Rayman0106/f1-economics-3d-deck/blob/c821c8e42c41c6234ece0288b860fe2f5e1f5551/assets/licenses/alpine-a526
+https://github.com/Rayman0106/f1-economics-3d-deck/blob/c821c8e42c41c6234ece0288b860fe2f5e1f5551/assets/licenses/racing-bulls-vcarb03
