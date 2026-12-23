@@ -48,7 +48,7 @@ export function TeamMark({ team }) {
     />
   );
 }
-export function RacingSuit({ driver, side, loading }) {
+export function RacingSuit({ driver, side, loading, className = "" }) {
   const [failed, error] = useState(false);
   const code = pairs[driver.team]?.[driver.id];
   if (!code || failed)
@@ -60,7 +60,7 @@ export function RacingSuit({ driver, side, loading }) {
   const t = folder(driver.team);
   return (
     <img
-      className="racePose"
+      className={"racePose " + className}
       loading={loading}
       alt={driver.name}
       onError={() => error(true)}

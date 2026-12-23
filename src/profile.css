@@ -1,0 +1,925 @@
+/* Driver feature */
+.page.pilotPage {
+  padding-top: 0;
+  --lightTeam: color-mix(in srgb, var(--team) 73%, white);
+}
+.pilotHero {
+  isolation: isolate;
+  position: relative;
+  background:
+    linear-gradient(0deg, #090a0e 0%, transparent 40%),
+    radial-gradient(ellipse 41% 109% at 63% 8%, var(--team), transparent 93%),
+    linear-gradient(
+      125deg,
+      #0b0c13 5%,
+      color-mix(in srgb, var(--team) 29%, #080914) 57%,
+      #080914 98%
+    );
+}
+.pilotHero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      123deg,
+      transparent 35%,
+      #ffffff0b 35.1%,
+      transparent 43%,
+      #ffffff0e 43.1%,
+      transparent 55%,
+      transparent 69%,
+      #ffffff10 69.1%,
+      transparent 82%
+    ),
+    repeating-linear-gradient(123deg, #ffffff09 0 1px, transparent 1px 6px);
+  mask-image: linear-gradient(
+    100deg,
+    transparent 14%,
+    black 63%,
+    transparent 96%
+  );
+}
+.pilotHero {
+  margin-inline: calc(-1 * var(--inset));
+  padding-inline: var(--inset);
+  container-type: inline-size;
+}
+.pilotCanvas {
+  position: relative;
+  isolation: isolate;
+  height: 36cqw;
+  min-height: 365px;
+}
+.pilotBack,
+.pilotTeam,
+.pilotTeam a,
+.pilotControls,
+.pilotSwitch,
+.pilotSwitch a,
+.pilotCountry,
+.pilotKey,
+.pilotKey span,
+.pilotPanelHead,
+.pilotPanelHead button,
+.pilotEvent,
+.pilotFinish,
+.pilotCars a,
+.pilotAwards a {
+  display: flex;
+  align-items: center;
+}
+.pilotBack,
+.pilotSwitch {
+  position: absolute;
+  top: 2cqw;
+  z-index: 2;
+}
+.pilotBack {
+  gap: 9px;
+  min-height: 34px;
+  color: #e5e7ef;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pilotBack:hover,
+.pilotTeam a:hover,
+.pilotPanel a:hover {
+  color: var(--lightTeam);
+}
+.pilotSwitch {
+  right: 0;
+  gap: 8px;
+}
+.pilotSwitch a,
+.pilotControls .icon {
+  border: 1px solid #ffffff4d;
+  background: #0f101833;
+  backdrop-filter: blur(9px);
+  border-radius: 50%;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+.pilotSwitch svg {
+  width: 19px;
+}
+.pilotSwitch a:hover,
+.pilotControls .icon:hover {
+  background: #ffffff21;
+}
+.pilotInk {
+  position: absolute;
+  top: -2%;
+  left: 54%;
+  transform: translateX(-51%) skew(-10deg);
+  font:
+    900 27cqw/1 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.09em;
+  font-variation-settings: "wdth" 119;
+  color: #ffffff35;
+  -webkit-text-stroke: 1px #fff4;
+  mask-image: linear-gradient(black, transparent 92%);
+  z-index: -3;
+}
+.pilotCanvas .profileArt {
+  display: block;
+  background: none;
+  top: 3.8%;
+  width: 31%;
+  left: 46%;
+  right: auto;
+  height: 93%;
+  overflow: hidden;
+  mask-image: linear-gradient(black 62%, transparent 96%);
+  z-index: -2;
+}
+.pilotCanvas .profileArt .racePose {
+  width: 100%;
+  height: auto;
+  mask-image: none;
+  object-fit: contain;
+  filter: drop-shadow(-1cqw 0.5cqw 1cqw #0c112531);
+}
+.pilotCanvas .profileArt .archivePose,
+.pilotCanvas .profileArt .portrait:not(.racePose),
+.pilotCanvas .profileArt .silhouette {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-position: 50% 16%;
+  mask-image: radial-gradient(
+    ellipse 58% 65% at 50% 44%,
+    #000 50%,
+    transparent 88%
+  );
+}
+.pilotCanvas .profileArt .silhouette {
+  display: grid;
+  place-items: center;
+}
+.pilotCar {
+  position: absolute;
+  bottom: 2.7%;
+  width: 57%;
+  right: 0;
+  filter: drop-shadow(0 0.8cqw 0.65cqw #000a);
+}
+.pilotCar span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  font-weight: 600;
+  font-size: clamp(11px, 0.91cqw, 16px);
+  color: #ebedf7;
+}
+.pilotCar:hover span {
+  color: var(--lightTeam);
+}
+.pilotCar:hover .livery {
+  transform: translateY(-3%);
+}
+.pilotCopy {
+  position: absolute;
+  top: 46.5%;
+  transform: translateY(-50%);
+  width: 46%;
+}
+.pilotCountry {
+  font: 500 clamp(12px, 1.1cqw, 19px) var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  gap: 12px;
+}
+.pilotCountry .flag {
+  width: 1.48em;
+  height: 1.48em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.pilotCountry b {
+  color: var(--lightTeam);
+  font:
+    750 1.2em Numbers,
+    sans-serif;
+  letter-spacing: 0;
+  border-left: 1px solid #fff5;
+  padding-left: 14px;
+}
+.pilotCopy h1 {
+  font:
+    550 min(4.75cqw, calc(67cqw / var(--given)))/1.08 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.047em;
+  margin: 1.25cqw 0 1.6cqw;
+}
+.pilotCopy h1 strong {
+  display: block;
+  font:
+    810 min(6.9cqw, calc(73cqw / var(--letters)))/1.02 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.062em;
+  overflow-wrap: anywhere;
+}
+.pilotTeam,
+.pilotTeam a {
+  font-size: clamp(14px, 1.31cqw, 23px);
+  line-height: 1.1;
+  gap: 0.75em;
+}
+.pilotTeam a {
+  font-weight: 730;
+}
+.pilotTeam .constructorMark {
+  height: 1.52em;
+  max-width: 3.2em;
+}
+.pilotTeam span {
+  color: #dee0eb;
+  border-left: 1px solid #fff4;
+  padding-left: 1em;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.pilotControls {
+  position: absolute;
+  bottom: 11%;
+  gap: 12px;
+}
+.pilotPage .pilotControls .btn {
+  border-radius: 9px;
+  gap: 10px;
+  font-size: clamp(14px, 1.1cqw, 18px);
+  min-height: 46px;
+  padding: 0 21px;
+}
+.pilotControls .icon {
+  width: 46px;
+  height: 46px;
+}
+.pilotControls .icon[aria-pressed="true"] {
+  background: #fff;
+  color: #ee3245;
+}
+.pilotCanvas .titlePlaque {
+  position: absolute;
+  right: 0;
+  bottom: auto;
+  top: 29%;
+  display: flex;
+  max-width: 23%;
+  padding: 0;
+  margin: 0;
+  text-align: right;
+  gap: 0.65cqw;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  text-shadow: 0 1px 10px #07080c55;
+}
+.pilotCanvas .titlePlaque svg {
+  width: clamp(23px, 2.4cqw, 43px);
+  height: auto;
+  filter: drop-shadow(0 2px 10px #ffd04740);
+}
+.pilotCanvas .titlePlaque strong {
+  font:
+    700 clamp(16px, 1.69cqw, 30px)/1.15 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.pilotCanvas .titlePlaque small {
+  font:
+    500 clamp(12px, 1.04cqw, 19px)/1.55 Numbers,
+    sans-serif;
+  color: #f4f4f7;
+  letter-spacing: 0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.pilotCanvas a.titlePlaque:hover strong {
+  color: #ffdd60;
+}
+.inArchive .profileArt {
+  width: 39%;
+  left: 42%;
+  top: 1%;
+  height: 99%;
+}
+.inArchive .pilotInk {
+  font-size: 23cqw;
+}
+.pilotPage .careerBand {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--team) 8%, #14151c),
+    #14151b
+  );
+  border: 1px solid #ffffff1c;
+  border-radius: 16px;
+  margin: 8px 0 22px;
+  padding: clamp(19px, 1.6vw, 32px) 0;
+}
+.pilotPage .careerBand > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 0;
+  gap: 6px;
+}
+.pilotPage .careerBand dd {
+  font:
+    700 clamp(24px, 2.1vw, 39px)/1 Numbers,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+.pilotPage .careerBand dt {
+  font-size: clamp(12px, 0.99vw, 17px);
+  gap: 7px;
+  color: #c8cad2;
+  font-weight: 540;
+}
+.pilotPage .careerBand dt svg {
+  width: 1.12em;
+  height: 1.12em;
+  color: var(--lightTeam);
+}
+.pilotPage .careerBand > div:first-child :is(svg, dd) {
+  color: #ffda58;
+}
+.pilotPage .profileNav {
+  align-items: center;
+  margin: 0 0 24px;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+.pilotPage .profileNav .tabs {
+  flex: 1;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+}
+.pilotPage .profileNav .tabs button {
+  flex-shrink: 0;
+  padding-inline: 0;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.pilotPage .profileNav .tabs button.selected {
+  border-color: var(--lightTeam);
+}
+.pilotPage .select select {
+  border-radius: 9px;
+  font-size: 14px;
+  background: #16171d;
+  padding-block: 0;
+  height: 43px;
+  min-height: 0;
+}
+.pilotMobileSections {
+  display: none;
+}
+/* Overview and career views */
+.pilotOverview,
+.pilotAwards,
+.pilotCars {
+  display: grid;
+  gap: clamp(14px, 1.5vw, 30px);
+}
+.pilotOverview {
+  grid-template-columns: 1.02fr 1.21fr 0.95fr;
+}
+.pilotPanel,
+.pilotPage > .panel.block {
+  min-width: 0;
+  padding: clamp(19px, 1.65vw, 32px);
+  background: linear-gradient(135deg, #191a21, #121319);
+  border: 1px solid #ffffff19;
+  border-radius: 15px;
+}
+.pilotPage .pilotPanel h2 {
+  font:
+    730 clamp(18px, 1.43vw, 28px)/1.2 ArchivoWide,
+    sans-serif;
+  letter-spacing: -0.033em;
+  margin: 0;
+}
+.pilotPanelHead,
+.pilotKey,
+.pilotFacts div {
+  justify-content: space-between;
+  gap: 10px;
+}
+.pilotPanelHead button {
+  font-size: 13px;
+  gap: 7px;
+  color: var(--lightTeam);
+}
+.pilotPanelHead .select select {
+  height: 33px;
+  font-size: 13px;
+  padding-left: 10px;
+  padding-right: 31px;
+}
+.pilotFacts {
+  margin: 18px 0 0;
+}
+.pilotFacts div {
+  display: flex;
+  border-top: 1px solid #fff1;
+  align-items: baseline;
+  padding: 9px 0;
+  font-size: clamp(13px, 1vw, 17px);
+}
+.pilotFacts div:last-child {
+  padding-bottom: 0;
+}
+.pilotFacts dt,
+.pilotEvent span,
+.pilotKey,
+.pilotCars span,
+.pilotFinish small {
+  color: #acafbc;
+}
+.pilotFacts dd {
+  font-weight: 650;
+  margin: 0;
+  text-align: right;
+}
+.pilotFinish {
+  gap: 12px;
+  border-top: 1px solid #ffffff10;
+  padding: 10px 0;
+  font-weight: 670;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.pilotFinish:first-of-type {
+  margin-top: 18px;
+}
+.pilotFinish:last-of-type {
+  padding-bottom: 0;
+}
+.pilotFinish .flag,
+.pilotEvent .flag {
+  width: 27px;
+  height: 19px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.pilotFinish b {
+  margin-left: auto;
+  background: #ffffff0a;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font:
+    700 14px Numbers,
+    sans-serif;
+}
+.pilotFinish b.won {
+  color: #ffd755;
+  background: #ffd75518;
+}
+.pilotFinish small {
+  font-size: 0.85em;
+}
+.pilotPlot {
+  margin: 45px 0 32px;
+  display: grid;
+  grid-template-columns: repeat(var(--years), 1fr);
+  gap: clamp(2px, 0.37vw, 9px);
+  height: clamp(125px, 10vw, 198px);
+  background: repeating-linear-gradient(
+    0deg,
+    #ffffff10 0 1px,
+    transparent 1px 25%
+  );
+}
+.pilotPlot button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+.pilotPlot button i {
+  display: block;
+  position: relative;
+  width: 96%;
+  max-width: 42px;
+  background: linear-gradient(
+    var(--lightTeam),
+    color-mix(in srgb, var(--team) 45%, #191b22)
+  );
+  border-radius: 4px 4px 0 0;
+}
+.pilotPlot button .titleYear {
+  background: linear-gradient(#ffd661, #9f6b1f);
+}
+.pilotPlot button:is(:hover, :focus-visible) i {
+  background: #fff;
+}
+.pilotPlot b,
+.pilotPlot small {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    600 12px Numbers,
+    sans-serif;
+}
+.pilotPlot small {
+  top: calc(100% + 7px);
+  font-size: 11px;
+}
+.pilotKey {
+  font-size: 12px;
+  padding-top: 6px;
+}
+.pilotKey span {
+  gap: 6px;
+}
+.pilotKey i {
+  height: 8px;
+  width: 8px;
+  border-radius: 2px;
+  background: var(--bright);
+}
+.pilotPage .panel.block {
+  margin: 0;
+}
+.pilotPage .panel table .flag {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.pilotEvent {
+  gap: 20px;
+  border-bottom: 1px solid #ffffff15;
+  padding: 19px 0;
+}
+.pilotEvent:last-child {
+  border: none;
+}
+.pilotEvent strong {
+  color: var(--lightTeam);
+  font:
+    700 21px Numbers,
+    sans-serif;
+}
+.pilotEvent div {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.pilotEvent svg:last-child {
+  margin-left: auto;
+}
+.pilotEvent svg:not(:last-child),
+.pilotAwards svg {
+  color: var(--bright);
+}
+.pilotAwards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pilotAwards strong {
+  display: block;
+  font:
+    700 38px Numbers,
+    sans-serif;
+  color: var(--lightTeam);
+}
+.pilotAwards .pilotPanel h2 {
+  margin: 12px 0;
+}
+.pilotAwards a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 5px 10px 0 0;
+}
+.pilotAwards a svg {
+  color: #bbb;
+}
+.pilotCars {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pilotCars section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--paint) 16%, #17181f),
+    #17181f
+  );
+}
+.pilotCars .pilotPanel h2 {
+  margin: 8px 0;
+}
+.pilotCars a {
+  gap: 6px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.pilotCars a:has(.livery) {
+  width: 46%;
+  flex-direction: column;
+}
+@media (max-width: 1150px) {
+  .pilotPage .profileNav .tabs {
+    display: none;
+  }
+  .pilotMobileSections {
+    display: block;
+  }
+  .pilotPage .profileNav {
+    justify-content: space-between;
+  }
+  .pilotOverview {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .pilotOverview .pilotPanel:last-child {
+    grid-column: 1/-1;
+  }
+  .pilotCanvas .profileArt {
+    width: 34%;
+    left: 44%;
+  }
+  .pilotPage .careerBand dt {
+    gap: 5px;
+  }
+}
+@media (max-width: 920px) {
+  .pilotCanvas {
+    min-height: 320px;
+  }
+  .pilotCanvas .profileArt {
+    width: 39%;
+    left: 42%;
+    top: 9%;
+  }
+  .pilotCanvas .titlePlaque {
+    top: 26%;
+  }
+  .pilotCanvas .titlePlaque strong {
+    font-size: 14px;
+  }
+  .pilotCanvas .titlePlaque small {
+    font-size: 11px;
+  }
+  .pilotPage .careerBand dt svg {
+    display: none;
+  }
+  .pilotPage .careerBand dd {
+    font-size: 22px;
+  }
+  .pilotControls {
+    bottom: 7%;
+  }
+  .pilotPage .pilotControls .btn,
+  .pilotControls .icon {
+    min-height: 40px;
+    height: 40px;
+  }
+  .pilotAwards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pilotCars {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .pilotCanvas {
+    height: calc(84cqw + 141px);
+    min-height: 0;
+  }
+  .pilotSwitch,
+  .pilotBack {
+    top: 14px;
+  }
+  .pilotBack {
+    font-size: 13px;
+  }
+  .pilotSwitch a {
+    height: 34px;
+    width: 34px;
+  }
+  .pilotCopy {
+    top: calc(56px + 25cqw);
+    width: 60%;
+  }
+  .pilotCountry {
+    font-size: clamp(9px, 2.6cqw, 14px);
+    gap: 1.65cqw;
+    letter-spacing: 0.07em;
+  }
+  .pilotCountry b {
+    padding-left: 2cqw;
+  }
+  .pilotCopy h1 {
+    font-size: min(7.5cqw, calc(88cqw / var(--given)));
+    margin: 3.4cqw 0;
+  }
+  .pilotCopy h1 strong {
+    font-size: min(9.35cqw, calc(96cqw / var(--letters)));
+  }
+  .pilotTeam,
+  .pilotTeam a {
+    font-size: clamp(11px, 3.3cqw, 17px);
+    gap: 1.7cqw;
+  }
+  .pilotTeam span {
+    padding-left: 1.7cqw;
+  }
+  .pilotTeam .constructorMark {
+    max-width: 8cqw;
+  }
+  .pilotCanvas .profileArt {
+    top: 53px;
+    width: 57%;
+    left: 48%;
+    height: 71cqw;
+    mask-image: linear-gradient(black 67%, transparent 96%);
+    pointer-events: none;
+  }
+  .pilotInk {
+    top: 49px;
+    font-size: 51cqw;
+    left: 65%;
+    letter-spacing: -0.08em;
+  }
+  .pilotCar span {
+    bottom: auto;
+    top: calc(100% + 2cqw);
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .pilotCar {
+    top: calc(56px + 52cqw);
+    width: 100%;
+    bottom: auto;
+  }
+  .pilotCanvas .titlePlaque {
+    top: auto;
+    bottom: 17px;
+    max-width: 45%;
+    gap: 4px;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .pilotCanvas .titlePlaque strong {
+    font-size: clamp(11px, 3.28cqw, 18px);
+    color: #ffdb68;
+  }
+  .pilotCanvas .titlePlaque small {
+    font-size: clamp(10px, 2.92cqw, 15px);
+    line-height: 1.24;
+  }
+  .pilotCanvas .titlePlaque svg {
+    display: none;
+  }
+  .pilotControls {
+    bottom: 20px;
+    gap: 7px;
+  }
+  .pilotPage .pilotControls .btn {
+    font-size: clamp(11px, 3.1cqw, 14px);
+    padding: 0 2.6cqw;
+    gap: 5px;
+  }
+  .pilotControls .icon {
+    width: 40px;
+  }
+  .pilotControls svg {
+    width: 17px;
+  }
+  .pilotHero {
+    overflow: hidden;
+    background:
+      linear-gradient(0deg, #090a0e 12%, transparent 52%),
+      radial-gradient(
+        ellipse 74% 76% at 82% 21%,
+        color-mix(in srgb, var(--team) 85%, #080a10),
+        transparent 91%
+      ),
+      #10121b;
+  }
+  .inArchive .pilotCanvas {
+    height: calc(57cqw + 148px);
+  }
+  .inArchive .profileArt {
+    width: 54%;
+    left: 51%;
+    height: 63cqw;
+  }
+  .pilotPage .careerBand {
+    grid-template-columns: repeat(12, 1fr);
+    padding: 15px 5px;
+    margin: 4px 0 15px;
+    row-gap: 17px;
+  }
+  .pilotPage .careerBand > div {
+    grid-column: span 3;
+    gap: 3px;
+    min-width: 0;
+  }
+  .pilotPage .careerBand > div:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+  .pilotPage .careerBand > div:nth-child(5) {
+    padding: 0;
+    border: 0;
+  }
+  .pilotPage .careerBand dt {
+    font-size: clamp(10px, 3vw, 14px);
+  }
+  .pilotPage .careerBand dd {
+    font-size: clamp(20px, 5vw, 30px);
+  }
+  .pilotPage .profileNav {
+    margin-bottom: 15px;
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pilotPage .profileNav .select,
+  .pilotPage .profileNav .select span {
+    display: block;
+    min-width: 0;
+  }
+  .pilotPage .profileNav .select select {
+    width: 100%;
+    font-size: clamp(12px, 3.55vw, 15px);
+    padding: 0 23px 0 10px;
+  }
+  .pilotPage .profileNav .select svg {
+    right: 7px;
+    width: 14px;
+  }
+  .pilotOverview,
+  .pilotAwards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pilotPage .pilotPanel h2 {
+    font-size: 18px;
+  }
+  .pilotPlot b {
+    font-size: 10px;
+  }
+  .pilotPanel {
+    padding: 18px;
+  }
+  .pilotCars section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pilotCars a:has(.livery) {
+    width: 100%;
+  }
+  .pilotEvent {
+    gap: 11px;
+  }
+  .pilotEvent strong {
+    font-size: 17px;
+  }
+  .pilotEvent span {
+    font-size: 13px;
+  }
+  .pilotEvent div {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+  }
+  .pilotPage .panel.block {
+    padding: 7px;
+  }
+}
+@media (max-width: 375px) {
+  .pilotPage .pilotControls .btn svg {
+    display: none;
+  }
+  .pilotPage .pilotControls .btn {
+    padding: 0 8px;
+  }
+  .pilotTeam {
+    flex-wrap: wrap;
+    max-width: 90%;
+  }
+  .pilotCanvas .titlePlaque strong {
+    font-size: 10.6px;
+  }
+  .pilotCanvas .titlePlaque small {
+    font-size: 9.4px;
+  }
+}

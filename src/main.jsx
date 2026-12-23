@@ -33,6 +33,7 @@ import "./edition.css";
 import "./paddock.css";
 import "./lineup.css";
 import "./drivers.css";
+import "./profile.css";
 const routes = {
   teams: lazy(() => import("./Teams")),
   calendar: lazy(() =>

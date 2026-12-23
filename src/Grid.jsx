@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   Trophy,
@@ -19,8 +19,6 @@ import {
 } from "lucide-react";
 import {
   useApp,
-  DriverArt,
-  uniform,
   useParam,
   Head,
   Flag,
@@ -34,11 +32,18 @@ import {
   Missing,
 } from "./ui";
 import Duel from "./Duel";
+import {
+  DriverHero,
+  DriverOverview,
+  DriverCars,
+  DriverTimeline,
+  DriverAwards,
+} from "./DriverProfile";
 import { pairs, RacingSuit, TeamMark } from "./Lineup";
 import { season, last, color, country, norm } from "./api";
 const rate = (n, s) => (s ? +((100 * n) / s).toFixed(1) : null);
 const byYear = (db) => Object.keys(db.seasons).reverse();
-function DriverCard({ driver, year }) {
+function DriverCard({ driver, year, compareWith }) {
   const { db } = useApp();
   const { id, name, surname, country, wins, titles, podiums } = driver;
   const team = driver.slot?.team || driver.team;
@@ -48,7 +53,8 @@ function DriverCard({ driver, year }) {
     : "";
   const number = driver.slot?.number ?? driver.number;
   const opponent =
-    id === "max-verstappen" ? "lewis-hamilton" : "max-verstappen";
+    compareWith ||
+    (id === "max-verstappen" ? "lewis-hamilton" : "max-verstappen");
   return (
     <article className="griditem driverTile" style={{ "--team": color(team) }}>
       <Link
@@ -407,28 +413,36 @@ function Person({ team, id }) {
     lineup =
       db.seasons[s?.year]?.drivers.filter((x) => x.team === t && x.id !== id) ||
       [];
-  const results = db.races
-    .filter((r) => tab === "Race history" || r.year == s?.year)
-    .flatMap((r) =>
-      r.results
-        .filter((x) => x[team ? 1 : 0] === id)
-        .map((x) => [
+  const races = db.races.flatMap((r) =>
+    r.results.filter((x) => x[team ? 1 : 0] === id).map((x) => ({ r, x })),
+  );
+  const results = ["Season results", "Race history"].includes(tab)
+    ? races
+        .filter(({ r }) => tab === "Race history" || r.year == s?.year)
+        .map(({ r, x }) => [
           <Link to={"/calendar/" + r.year + "/" + r.round}>
-            {r.year} {r.name}
+            <Flag code={r.country} /> {r.year} {r.name}
           </Link>,
           <Name team={!team} id={x[team ? 0 : 1]} />,
           x[4],
           x[2] || x[6],
           x[5] || x[10],
           x[3],
-        ]),
-    )
-    .reverse();
+        ])
+        .reverse()
+    : [];
+  const sections = [
+    "Overview",
+    "Career stats",
+    "Season results",
+    "Timeline",
+    "Achievements",
+    team ? "Lineup" : "Teammates",
+    "Cars",
+    "Race history",
+  ];
   const years = seasons.filter((x) => +x.year <= last),
     titles = years.filter((x) => x.position === 1);
-  const featured = !team && uniform[id] && uniform[id] === t;
-  const number = s?.number ?? d.number;
-  const splitName = !team && d.name.endsWith(d.surname) && d.name !== d.surname;
   const career = [
     [Trophy, "Titles", d.titles],
     [FlagTriangleRight, "Wins", d.wins],
@@ -439,21 +453,16 @@ function Person({ team, id }) {
     [Star, "Points", d.points],
   ];
   return (
-    <div className="page dossier" style={{ "--team": color(t) }}>
-      <section
-        className={
-          "profileCover" +
-          (featured ? " driverStudio" : team ? " coverTeam" : " coverDriver")
-        }
-      >
-        {!team && number != null && (
-          <span className="profileNo" aria-hidden="true">
-            {number}
-          </span>
-        )}
-        <div className="profileArt">
-          {team ? (
-            db.photos["team-" + id] ? (
+    <div
+      className={team ? "page dossier" : "page pilotPage"}
+      style={{ "--team": color(t) }}
+    >
+      {!team ? (
+        <DriverHero d={d} team={t} s={s} titles={titles} />
+      ) : (
+        <section className="profileCover coverTeam">
+          <div className="profileArt">
+            {db.photos["team-" + id] ? (
               <img
                 className="portrait"
                 alt={d.name}
@@ -461,80 +470,50 @@ function Person({ team, id }) {
               />
             ) : (
               <img className="portrait" src="/img/story3.webp" alt="" />
-            )
-          ) : (
-            <DriverArt id={id} team={t} />
-          )}
-        </div>
-        <div className="profileCopy">
-          <Link className="backlink" to={"/" + dir}>
-            <ArrowLeft size={18} /> All {dir}
-          </Link>
-          <div className="nation">
-            <Flag code={d.country} />
-            {country(d.country)}
-            {!team && number != null && <b>#{number}</b>}
-          </div>
-          <h1>
-            {splitName ? (
-              <>
-                {d.name.slice(0, -d.surname.length)}
-                <em>{d.surname}</em>
-              </>
-            ) : (
-              d.name
             )}
-          </h1>
-          <p>
-            {team ? d.fullName : <Name id={t} team />} <span /> {d.first}–
-            {d.last}
-          </p>
-          <div className="profileCommands">
-            {team ? (
+          </div>
+          <div className="profileCopy">
+            <Link className="backlink" to={"/" + dir}>
+              <ArrowLeft size={18} /> All {dir}
+            </Link>
+            <div className="nation">
+              <Flag code={d.country} />
+              {country(d.country)}
+            </div>
+            <h1>{d.name}</h1>
+            <p>
+              {d.fullName} <span /> {d.first}–{d.last}
+            </p>
+            <div className="profileCommands">
               <Link className="btn primary" to={"/garage?team=" + id}>
                 <Box />
                 Enter garage
               </Link>
-            ) : (
-              <Link
-                className="btn primary"
-                to={
-                  "/compare?a=" +
-                  id +
-                  "&b=" +
-                  (id === "max-verstappen"
-                    ? "lewis-hamilton"
-                    : "max-verstappen")
-                }
-              >
-                <ArrowRightLeft /> Compare driver
-              </Link>
-            )}
-            <Save to={"/" + dir + "/" + id} label={d.name} />
-          </div>
-        </div>
-        {!d.titles && (
-          <div className="titlePlaque">
-            <Trophy />
-            <div>
-              <strong>{d.podiums} podiums</strong>
-              <small>{d.starts} race starts</small>
+              <Save to={"/" + dir + "/" + id} label={d.name} />
             </div>
           </div>
-        )}
-        {d.titles > 0 && (
-          <Link to="/champions" className="titlePlaque">
-            <Trophy aria-hidden="true" />
-            <div>
-              <strong>{d.titles}× World Champion</strong>
-              <small>
-                {titles.map((y) => y.year).join(" · ") ||
-                  (team ? "Constructors" : "Drivers")}
-              </small>
+          {!d.titles && (
+            <div className="titlePlaque">
+              <Trophy />
+              <div>
+                <strong>{d.podiums} podiums</strong>
+                <small>{d.starts} race starts</small>
+              </div>
             </div>
-          </Link>
-        )}
-      </section>
+          )}
+          {d.titles > 0 && (
+            <Link to="/champions" className="titlePlaque">
+              <Trophy aria-hidden="true" />
+              <div>
+                <strong>{d.titles}× World Champion</strong>
+                <small>
+                  {titles.map((y) => y.year).join(" · ") || "Constructors"}
+                </small>
+              </div>
+            </Link>
+          )}
+        </section>
+      )}
       <dl className="careerBand" aria-label="Career statistics">
         {career.map(([Icon, label, value]) => (
           <div key={label}>
@@ -542,25 +521,23 @@ function Person({ team, id }) {
               <Icon size={17} />
               {label}
             </dt>
-            <dd>{value ?? "—"}</dd>
+            <dd>{value?.toLocaleString("en-US") ?? "—"}</dd>
           </div>
         ))}
       </dl>
       <div className="spread profileNav">
-        <Tabs
-          value={tab}
-          onChange={set}
-          items={[
-            "Overview",
-            "Career stats",
-            "Season results",
-            "Timeline",
-            "Achievements",
-            team ? "Lineup" : "Teammates",
-            "Cars",
-            "Race history",
-          ]}
-        />
+        <Tabs value={tab} onChange={set} items={sections} />
+        {!team && (
+          <div className="pilotMobileSections">
+            <Select
+              hide
+              label="Profile section"
+              value={tab}
+              items={sections}
+              onChange={set}
+            />
+          </div>
+        )}
         {s && (
           <Select
             hide
@@ -571,34 +548,37 @@ function Person({ team, id }) {
           />
         )}
       </div>
-      {tab === "Overview" && (
+      {!team && (
+        <>
+          {tab === "Overview" && (
+            <DriverOverview
+              d={d}
+              years={years}
+              races={races}
+              set={set}
+              change={change}
+            />
+          )}
+          {tab === "Timeline" && (
+            <DriverTimeline races={races} titles={titles} />
+          )}
+          {tab === "Cars" && <DriverCars seasons={seasons} />}
+          {tab === "Achievements" && <DriverAwards years={years} />}
+        </>
+      )}
+      {team && tab === "Overview" && (
         <div className="two">
           <div className="panel">
             <div className="bioName">
-              {!team && <Portrait id={id} />}
               <h2>{d.fullName}</h2>
             </div>
             <Table
               head={["Career", "Details"]}
               rows={[
-                ...(!team
-                  ? [
-                      ["Born", d.birth],
-                      ["Birthplace", d.place],
-                    ]
-                  : []),
                 ["Nationality", country(d.country)],
                 ["First season", d.first],
                 ["Best championship finish", d.best],
                 ["Win rate", d.starts ? rate(d.wins, d.starts) + "%" : "—"],
-                ...(!team
-                  ? [
-                      [
-                        "Podium rate",
-                        d.starts ? rate(d.podiums, d.starts) + "%" : "—",
-                      ],
-                    ]
-                  : []),
               ]}
             />
           </div>
@@ -623,7 +603,8 @@ function Person({ team, id }) {
           </div>
         </div>
       )}
-      {["Career stats", "Achievements", "Timeline", "Cars"].includes(tab) && (
+      {(tab === "Career stats" ||
+        (team && ["Achievements", "Timeline", "Cars"].includes(tab))) && (
         <div className="panel block">
           <Table
             head={[
@@ -673,16 +654,26 @@ function Person({ team, id }) {
         </div>
       )}
       {["Lineup", "Teammates"].includes(tab) && (
-        <div className="gallery">
-          {lineup.map((x) => (
-            <Link className="subject" key={x.id} to={"/drivers/" + x.id}>
-              <Portrait id={x.id} />
-              <h3>{db.drivers[x.id]?.name}</h3>
-            </Link>
-          ))}
+        <div className={team ? "gallery" : "driverResults gridView"}>
+          {!lineup.length && <p>No teammates recorded for this season.</p>}
+          {lineup.map((x) =>
+            !team ? (
+              <DriverCard
+                key={x.id}
+                driver={{ ...db.drivers[x.id], slot: x }}
+                year={s.year}
+                compareWith={id}
+              />
+            ) : (
+              <Link className="subject" key={x.id} to={"/drivers/" + x.id}>
+                <Portrait id={x.id} />
+                <h3>{db.drivers[x.id]?.name}</h3>
+              </Link>
+            ),
+          )}
         </div>
       )}
-      {car && (
+      {team && car && (
         <div className="panel block spread">
           <div>
             <small>

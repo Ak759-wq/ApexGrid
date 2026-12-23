@@ -286,6 +286,48 @@ it("shows title years and switches between the featured profile and archive phot
   fireEvent.click(screen.getByText("Compare driver"));
   await screen.findByText("Race starts");
 });
+it("links the profile to the right car, teammate, highlights and season results", async () => {
+  await open("/drivers/fernando-alonso?year=2027", "Win rate");
+  expect(document.querySelector(".profileArt .racePose").src).toContain(
+    "feralo01",
+  );
+  expect(screen.getByLabelText("Open 2026 AMR26 in 3D Garage").search).toBe(
+    "?team=aston-martin",
+  );
+  expect(screen.getByLabelText("Next driver").pathname).toBe(
+    "/drivers/lance-stroll",
+  );
+  const selectSection = (value) =>
+    fireEvent.change(screen.getByLabelText("Profile section"), {
+      target: { value },
+    });
+  selectSection("Teammates");
+  expect(screen.getByLabelText("Compare Lance Stroll").search).toBe(
+    "?a=lance-stroll&b=fernando-alonso",
+  );
+  selectSection("Cars");
+  expect(
+    document.querySelector(".pilotCars a[href='/garage?team=aston-martin']"),
+  ).toBeTruthy();
+  selectSection("Timeline");
+  expect(screen.getByText("First win").closest("a").pathname).toContain(
+    "/calendar/2003/",
+  );
+  selectSection("Achievements");
+  expect(
+    screen.getByText("Best championship finish").nextElementSibling.textContent,
+  ).toBe("P1");
+  selectSection("Overview");
+  fireEvent.change(screen.getByLabelText("Career metric"), {
+    target: { value: "podiums" },
+  });
+  fireEvent.click(screen.getByLabelText("2023 · 8 podiums"));
+  await waitFor(() =>
+    expect(screen.getByLabelText("Season").value).toBe("2023"),
+  );
+  expect(screen.getByLabelText("Profile section").value).toBe("Season results");
+  expect(document.querySelectorAll("main tbody tr")).toHaveLength(22);
+});
 it("uses a featured portrait in Leclerc’s profile and preserves favourites", async () => {
   await open("/drivers/charles-leclerc", "Win rate");
   expect(document.querySelector(".profileArt .portrait").alt).toBe(
