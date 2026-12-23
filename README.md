@@ -45,6 +45,12 @@ Search by name or filter by team and nationality. Switch views to scan the same 
 
 Select a bar under **Career form** to open that year’s race results. Gold marks championship seasons. **Timeline** links each milestone to the race or season, and **Teammates** lets you compare the pairing from the selected year. On current profiles, select the team car to open it in the 3D Garage.
 
+### Championship standings
+
+[![The 2026 drivers’ podium, season totals and points progression](docs/screenshots/standings.png)](https://apexgrid-topaz.vercel.app/standings)
+
+Select a season to see the drivers’ or constructors’ standings. Pick a round on the chart to compare the top three at that point in the season, then open the Grand Prix results. Download season totals or points by round as a CSV.
+
 ## Explore the archive
 
 | [Compare drivers](https://apexgrid-topaz.vercel.app/compare) | [Explore a circuit](https://apexgrid-topaz.vercel.app/circuits/bahrain) |
@@ -118,4 +124,4 @@ ApexGrid is an independent, noncommercial fan project unaffiliated with Formula 
 - [Replay and telemetry methodology](public/timing/CREDITS.txt) · OpenF1 and Jolpica extracts, CC BY-NC-SA 4.0.
 - [3D car credits](public/models/credits.txt) · Nine models by Dave Love (Tyler_Dave), CC BY 4.0. Alpine and Racing Bulls by Fongu and Isaint are streamed from the original public distribution.
 - The [driver directory](src/Grid.jsx), [driver profiles](src/DriverProfile.jsx), [team posters](src/Teams.jsx) and [driver comparisons](src/Duel.jsx) use 2026 imagery hosted by [Formula 1](https://www.formula1.com/en/teams). The [lineup component](src/Lineup.jsx) falls back to local archive photos where available. Team and championship marks belong to their respective owners.
-- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The floodlit circuit backdrop, four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.
+- [Photo credits](https://apexgrid-topaz.vercel.app/credits) · Wikimedia Commons authors and individual licences are listed in the [photo catalogue](public/data/photos.json). The championship trophy, floodlit circuit backdrop, four spotlight portraits, covers and selected banners use AI-assisted artwork. Hamilton's cutout adapts a supplied design reference.

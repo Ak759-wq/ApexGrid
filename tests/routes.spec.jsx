@@ -229,6 +229,45 @@ it("opens the first podium entry for the standings year", async () => {
   await screen.findByText("Win rate", {}, { timeout: 3500 });
   expect(screen.getByLabelText("Season").value).toBe("2026");
 });
+it("inspects a championship round and switches to per-round points", async () => {
+  await open("/standings?year=2026", "Kimi Antonelli");
+  expect(
+    document.querySelector(".cupStage .racePose").getAttribute("src"),
+  ).toContain("andant01");
+  fireEvent.change(screen.getByLabelText("Chart round"), {
+    target: { value: "0" },
+  });
+  expect(screen.getByLabelText("Open selected Grand Prix").pathname).toBe(
+    "/calendar/2026/1",
+  );
+  expect(document.querySelector(".cupLegend b").textContent).toBe("18 PTS");
+  fireEvent.click(screen.getByText("Points by round", { selector: "button" }));
+  expect(
+    document.querySelector(".roundMatrix tbody tr:first-child td:nth-child(3)")
+      .textContent,
+  ).toBe("29");
+});
+it("keeps the season across championship views and handles pre-1958 constructors", async () => {
+  await open("/standings?year=2026", "Kimi Antonelli");
+  fireEvent.click(
+    screen.getByText("Race results", { selector: ".cupTools button" }),
+  );
+  expect(
+    (await screen.findByLabelText("Open Australian Grand Prix")).pathname,
+  ).toBe("/calendar/2026/1");
+  fireEvent.click(
+    screen.getByText("Constructors", { selector: ".cupTools button" }),
+  );
+  await screen.findByText("Constructor standings");
+  expect(document.querySelector(".cupStage img.livery").alt).toContain("W17");
+  expect(document.querySelector(".cupCard").getAttribute("href")).toBe(
+    "/constructors/mercedes?year=2026",
+  );
+  fireEvent.change(screen.getByLabelText("Season"), {
+    target: { value: "1950" },
+  });
+  await screen.findByText("The constructors’ championship began in 1958.");
+});
 it("opens the desktop menu, navigates into telemetry and returns via the phone links", async () => {
   await open("/", "Bahrain");
   fireEvent.click(screen.getByText("More"));

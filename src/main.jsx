@@ -43,9 +43,7 @@ const routes = {
   drivers: lazy(() => import("./Grid").then((m) => ({ default: m.Grid }))),
   profile: lazy(() => import("./Grid").then((m) => ({ default: m.Profile }))),
   compare: lazy(() => import("./Grid").then((m) => ({ default: m.Compare }))),
-  standings: lazy(() =>
-    import("./Archive").then((m) => ({ default: m.Standings })),
-  ),
+  standings: lazy(() => import("./Standings")),
   champions: lazy(() =>
     import("./Archive").then((m) => ({ default: m.Champions })),
   ),

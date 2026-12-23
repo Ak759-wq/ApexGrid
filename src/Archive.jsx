@@ -17,7 +17,8 @@ import {
   Chart,
   Missing,
 } from "./ui";
-import { season, last, color, country, shortDate, norm, csv } from "./api";
+import { score } from "./scoring";
+import { season, last, country, shortDate, norm, csv } from "./api";
 function RaceList({ year }) {
   const { db } = useApp();
   return (
@@ -36,37 +37,7 @@ function RaceList({ year }) {
     />
   );
 }
-function score(y) {
-  return (
-    (y >= 2010
-      ? "25–18–15–12–10–8–6–4–2–1"
-      : y >= 2003
-        ? "10–8–6–5–4–3–2–1"
-        : y >= 1991
-          ? "10–6–4–3–2–1"
-          : y >= 1961
-            ? "9–6–4–3–2–1"
-            : y == 1960
-              ? "8–6–4–3–2–1"
-              : "8–6–4–3–2") +
-    " for full-distance races." +
-    (y >= 2022
-      ? " Sprints award 8 through 1."
-      : y == 2021
-        ? " Sprints awarded 3–2–1."
-        : "") +
-    (y <= 1959
-      ? " One point for fastest lap, shared in a tie."
-      : y >= 2019 && y <= 2024
-        ? " One fastest-lap point for a top-ten finisher."
-        : "") +
-    (y <= 1990
-      ? " Dropped scores could affect title totals. The table uses recorded championship points."
-      : "") +
-    (y == 2014 ? " The finale awarded double points." : "")
-  );
-}
-function Ranking({ year, history = false }) {
+function Ranking({ year }) {
   const { db } = useApp(),
     [tab, view] = useParam("view", "Drivers");
   const t = tab === "Constructors",
@@ -100,44 +71,6 @@ function Ranking({ year, history = false }) {
         </div>
       ) : (
         <>
-          {!history && (
-            <div className="podiumLine">
-              {ranked.slice(0, 3).map((x) => {
-                const info = db[key][x.id],
-                  photoId = (t ? "team-" : "") + x.id;
-                return (
-                  <Link
-                    to={
-                      (t ? "/constructors/" : "/drivers/") +
-                      x.id +
-                      "?year=" +
-                      year
-                    }
-                    key={x.id}
-                    style={{ "--team": color(t ? x.id : x.team) }}
-                  >
-                    {db.photos[photoId] &&
-                      (t ? (
-                        <img
-                          className="portrait"
-                          src={"/photos/" + photoId + ".webp"}
-                          alt=""
-                        />
-                      ) : (
-                        <DriverArt id={x.id} team={x.team} />
-                      ))}
-                    <small>
-                      <i />P{x.position}
-                    </small>
-                    <strong>{info.name}</strong>
-                    <span>
-                      {x.points} <b>PTS</b>
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
           <div className="rankgrid">
             <section className="panel">
               <h2>
@@ -223,33 +156,6 @@ function Ranking({ year, history = false }) {
         </>
       )}
     </>
-  );
-}
-export function Standings() {
-  const { db } = useApp(),
-    [year, change] = useParam("year", db.standings ? season : last);
-  return db.seasons[year] ? (
-    <div className="page">
-      <Head
-        image="/img/story1.webp"
-        tag="F1 championship"
-        title={
-          <>
-            Championship <em>Standings</em>
-          </>
-        }
-      >
-        <Year value={year} onChange={change} />
-      </Head>
-      <Ranking year={year} />
-      <p className="source">
-        {+year === season && db.standings
-          ? "Jolpica · " + new Date(db.standings).toLocaleString()
-          : "F1DB · 22 Dec 2026"}
-      </p>
-    </div>
-  ) : (
-    <Missing />
   );
 }
 const decades = Array.from({ length: 8 }, (_, i) => 1950 + i * 10);
@@ -475,7 +381,7 @@ export function History() {
           "Constructors’ champion": c ? <Name team id={c.id} /> : null,
         }}
       />
-      <Ranking year={year} history />
+      <Ranking year={year} />
       <h2 className="block">Race calendar</h2>
       <RaceList year={year} />
     </div>

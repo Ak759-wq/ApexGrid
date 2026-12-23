@@ -1,0 +1,1123 @@
+.championship {
+  --edge: 1px solid #ffffff1a;
+  --space: clamp(17px, 1.55vw, 30px);
+  --pad: clamp(18px, 1.7vw, 34px);
+  --silver: #b3b6c4;
+  --display: ArchivoWide, sans-serif;
+  --board: #14151b;
+  color: white;
+  background: #090a0e;
+}
+.championship :is(h1, h2) {
+  font-family: var(--display);
+  font-weight: 750;
+  line-height: 1.07;
+  letter-spacing: -0.039em;
+  margin: 0;
+  text-transform: none;
+}
+.championship :is(a, button):hover {
+  color: white;
+}
+.cupHero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at left bottom, #42121c, transparent 58%), #0f0d13;
+  border-bottom: var(--edge);
+}
+.cupHero:before {
+  position: absolute;
+  content: "";
+  inset: 0 0 0 auto;
+  width: min(66%, 1330px);
+  background: url(/studio/championship.webp) right 21% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 41%);
+  z-index: -1;
+}
+.cupHero .wrap {
+  padding-block: clamp(34px, 3.1vw, 64px);
+}
+.cupEyebrow,
+.cupFacts,
+.cupFacts span,
+.cupTools,
+.cupTools > div,
+.cupTools button,
+.cupPlace,
+.cupName div,
+.cupPanelHead,
+.cupToggle,
+.cupTeam,
+.rankIdentity,
+.cupLegend div,
+.cupLegend span,
+.cupPanel h2,
+.rankDownload,
+.cupSource,
+.cupSource a,
+.cupEmpty a,
+.resultGP {
+  display: flex;
+  align-items: center;
+}
+.cupEyebrow {
+  font: 600 clamp(11px, 0.86vw, 17px) var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  gap: 14px;
+}
+.cupEyebrow:before {
+  content: "";
+  width: 23px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff3946 0 5px,
+    transparent 5px 9px
+  );
+  transform: skew(-27deg);
+  margin-left: 3px;
+}
+.cupEyebrow i {
+  height: 3px;
+  width: 3px;
+  background: #ff6a6d;
+  border-radius: 50%;
+}
+.championship h1 {
+  font-size: clamp(40px, 4.18vw, 82px);
+  margin: 0.32em 0 0.4em;
+  letter-spacing: -0.044em;
+}
+.championship h1 span {
+  font-weight: 510;
+}
+.cupFacts span {
+  gap: 9px;
+  color: #d9dbe4;
+  line-height: 1.2;
+  font-weight: 570;
+  font-size: clamp(13px, 1.04vw, 20px);
+}
+.cupFacts span + span {
+  margin-left: 1.3em;
+  border-left: 1px solid #ffffff40;
+  padding-left: 1.3em;
+}
+.cupFacts svg {
+  width: 1.22em;
+  height: 1.22em;
+}
+.cupTools {
+  justify-content: space-between;
+  margin: clamp(16px, 1.4vw, 25px) 0 var(--space);
+  gap: 16px;
+}
+.cupTools > div {
+  gap: 7px;
+  padding: 5px;
+  border: var(--edge);
+  background: #121319;
+  border-radius: 13px;
+}
+.cupTools button {
+  gap: 10px;
+  color: var(--silver);
+  font-weight: 630;
+  font-size: clamp(14px, 1.02vw, 18px);
+  padding: 0 1.35em;
+  border-radius: 9px;
+  min-height: clamp(40px, 3vw, 55px);
+}
+.cupTools button[aria-pressed="true"],
+.cupTools button[aria-pressed="true"]:hover {
+  background: #f6f6f9;
+  color: #12131a;
+}
+.cupTools button[aria-pressed="true"] svg {
+  color: #db2231;
+}
+.championship .select select {
+  background: #15161c;
+  border: 1px solid #ffffff2c;
+  border-radius: 10px;
+  min-height: 0;
+  height: clamp(44px, 3.4vw, 60px);
+  font-size: clamp(14px, 1.06vw, 19px);
+  font-weight: 620;
+  padding: 0 44px 0 17px;
+}
+.championship .select svg {
+  right: 15px;
+}
+.championship .select select:hover {
+  border-color: #ffffff68;
+}
+/* Each card scales against the width of one podium place. */
+.podiumLine {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+  margin-bottom: clamp(24px, 2.15vw, 44px);
+}
+.cupCard {
+  container-type: inline-size;
+  --metal: #ffd763;
+  display: block;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid color-mix(in srgb, var(--paint) 39%, #25252a);
+  background: #16171c;
+}
+.cupCard:nth-child(2) {
+  --metal: #e1e6f3;
+}
+.cupCard:nth-child(3) {
+  --metal: #ffb680;
+}
+.cupCard:hover {
+  border-color: var(--paint);
+  transform: translateY(-3px);
+}
+.cupStage {
+  height: 47cqw;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse 82% 120% at 91% 20%,
+      color-mix(in srgb, var(--paint) 86%, #080912),
+      transparent 90%
+    ),
+    linear-gradient(
+      115deg,
+      #12151c,
+      color-mix(in srgb, var(--paint) 34%, #0d1119)
+    );
+}
+.cupStage:before,
+.cupStage:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+.cupStage:before {
+  z-index: -3;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 47%,
+      #ffffff17 47.2%,
+      transparent 61%,
+      #fff1 61.2%,
+      transparent 80%
+    ),
+    repeating-linear-gradient(125deg, #ffffff10 0 1px, transparent 1px 5px);
+  mask-image: linear-gradient(95deg, transparent 10%, black 88%);
+}
+.cupStage:after {
+  z-index: -1;
+  background: linear-gradient(0deg, #11121866, transparent 41%);
+}
+.cupDigit {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  font: 900 36cqw/1 var(--display);
+  letter-spacing: -0.08em;
+  transform: skew(-9deg);
+  color: #ffffff29;
+  -webkit-text-stroke: 1px #ffffff44;
+  mask-image: linear-gradient(#000, transparent);
+  z-index: -3;
+}
+.cupStage > .racePose {
+  position: absolute;
+  z-index: -2;
+  width: 54%;
+  right: 0;
+  top: 2.2%;
+  filter: drop-shadow(-1cqw 0 2cqw #0a0c1f3b);
+  mask-image: linear-gradient(black 48%, transparent 71%);
+}
+.cupStage > .archivePose,
+.cupStage > .portrait,
+.cupStage > .silhouette {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 17%;
+  mask-image: linear-gradient(90deg, transparent, #000 54%);
+  display: grid;
+  place-items: center;
+}
+.cupPlace {
+  position: absolute;
+  top: 4.7cqw;
+  left: 5.4cqw;
+  gap: 0.52em;
+  border: 1px solid color-mix(in srgb, var(--metal) 44%, transparent);
+  padding: 0.3em 0.72em;
+  border-radius: 7px;
+  font:
+    700 clamp(13px, 3.78cqw, 23px)/1.16 Numbers,
+    sans-serif;
+  color: var(--metal);
+  background: color-mix(in srgb, var(--metal) 14%, #08090ed6);
+}
+.cupPlace svg {
+  height: 1em;
+  width: 1em;
+}
+.cupName {
+  position: absolute;
+  bottom: 5cqw;
+  left: 5.4cqw;
+  max-width: 52%;
+  text-shadow: 0 2px 10px #08071466;
+}
+.cupName span {
+  font: 530 5.1cqw/1.18 var(--display);
+  letter-spacing: -0.03em;
+}
+.cupName strong {
+  display: block;
+  font: 780 min(8.3cqw, calc(86cqw / var(--letters)))/1.05 var(--display);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.cupName div {
+  margin-top: 2.6cqw;
+  gap: 0.54em;
+  color: #f0f1f5;
+  font-size: clamp(12px, 3.57cqw, 21px);
+  font-weight: 620;
+  line-height: 1.2;
+}
+.cupName .constructorMark {
+  height: 1.4em;
+  max-width: 3em;
+}
+.cupCard dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3.5cqw 0;
+  position: relative;
+  margin: 0;
+  border-top: var(--edge);
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--paint) 9%, #121319),
+    #121319
+  );
+}
+.cupCard dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 1cqw;
+}
+.cupCard dl > div + div {
+  border-left: var(--edge);
+}
+.cupCard dt {
+  font:
+    570 clamp(11px, 3.1cqw, 18px)/1.25 Manrope,
+    sans-serif;
+  color: #c3c5d1;
+}
+.cupCard dd {
+  margin: 0;
+  font:
+    700 6.1cqw/1 Numbers,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.cupCard:first-child dl > div:first-child dd {
+  color: var(--metal);
+}
+.factoryModel .cupName {
+  top: 5.6cqw;
+  left: 26cqw;
+  bottom: auto;
+  max-width: 58%;
+}
+.factoryModel .cupName strong {
+  font-size: min(6.15cqw, calc(73cqw / var(--letters)));
+}
+.factory .cupName div {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.championship .constructorColor {
+  border-left: 4px solid var(--paint);
+  height: 1em;
+}
+.cupLogo {
+  position: absolute;
+  right: 5cqw;
+  top: 4.5cqw;
+}
+.cupLogo img {
+  max-width: 12cqw;
+  height: 8cqw;
+}
+.cupStage .livery {
+  position: absolute;
+  width: 92%;
+  bottom: 5cqw;
+  left: 4%;
+  filter: drop-shadow(0 1.5cqw 1.2cqw #0009);
+  transition: transform 0.28s;
+}
+.cupStage .photoCar {
+  width: 100%;
+  height: 66%;
+  left: 0;
+  bottom: 0;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, #000 25%);
+}
+.factory:hover .livery {
+  transform: translateX(1%);
+}
+/* Season totals */
+.cupGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
+  gap: var(--space);
+  align-items: start;
+}
+.cupGrid aside {
+  display: grid;
+  min-width: 0;
+  gap: var(--space);
+}
+.cupPanel {
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #18191f, #121319);
+  border: var(--edge);
+  border-radius: 16px;
+  padding: var(--pad);
+}
+.cupPanelHead,
+.cupLegend div,
+.cupSource {
+  justify-content: space-between;
+  gap: 12px;
+}
+.championship h2 {
+  gap: 10px;
+  font-size: clamp(20px, 1.53vw, 32px);
+  letter-spacing: -0.032em;
+  line-height: 1.2;
+}
+.cupPanel h2 svg {
+  color: #ff4954;
+  height: 1.05em;
+  width: 1.05em;
+  flex: none;
+}
+.rankDownload,
+.cupTrend .cupPanelHead a {
+  justify-content: center;
+  gap: 7px;
+  background: #ffffff07;
+  border: var(--edge);
+  padding: 0 11px;
+  height: 34px;
+  border-radius: 8px;
+  font-weight: 650;
+  color: #e0e1ec;
+  font-size: 13px;
+}
+.rankDownload:hover,
+.cupTrend .cupPanelHead a:hover {
+  background: #ffffff1a;
+}
+.cupToggle {
+  gap: 26px;
+  margin-top: 8px;
+}
+.cupToggle button {
+  color: var(--silver);
+  font-size: clamp(13px, 1vw, 17px);
+  font-weight: 640;
+  border-bottom: 2px solid transparent;
+  padding: 12px 0;
+}
+.cupToggle button[aria-pressed="true"] {
+  border-color: #ff3a48;
+  color: white;
+}
+.cupScroll {
+  overflow: auto;
+  scrollbar-color: #5f606b #111217;
+  margin: 0 calc(-1 * var(--pad));
+  max-height: 1020px;
+}
+.cupScroll table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  text-align: left;
+}
+.cupScroll :is(th, td) {
+  text-align: left;
+  padding: 12px 8px;
+  white-space: normal;
+  border: 0;
+  border-bottom: 1px solid #ffffff10;
+  font-size: clamp(13px, 1.01vw, 18px);
+  font-weight: 560;
+}
+.cupScroll th,
+.resultHeader {
+  font:
+    700 clamp(10px, 0.79vw, 15px)/1.4 Manrope,
+    sans-serif;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: #b7baca;
+  background: #212229;
+}
+.cupScroll th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 14px;
+}
+.cupScroll :is(th, td):first-child {
+  padding-left: var(--pad);
+}
+.cupScroll :is(th, td):last-child {
+  padding-right: var(--pad);
+}
+.cupScroll tr:hover td {
+  background: #ffffff06;
+}
+.cupScroll:not(.roundMatrix) :is(th, td):nth-child(n + 4) {
+  text-align: right;
+}
+.cupScroll:not(.roundMatrix) td:nth-child(6) {
+  color: var(--silver);
+}
+.cupScroll td > b,
+.cupScroll td > strong,
+.cupLegend b,
+.cupResults article > b {
+  font:
+    700 1.1em Numbers,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.cupScroll td > b,
+.cupResults article > b {
+  color: #b6b9c8;
+}
+.cupScroll tr:first-child td > b,
+.cupScroll tr:first-child td > strong {
+  color: #ffda63;
+}
+.cupScroll tr:nth-child(3) td > b {
+  color: #f7b381;
+}
+.rankIdentity,
+.cupTeam {
+  gap: 10px;
+  width: fit-content;
+}
+.rankIdentity {
+  font-weight: 670;
+}
+.rankIdentity small,
+.resultGP small {
+  font-size: 0.83em;
+  color: var(--silver);
+  font-weight: 520;
+}
+.rankIdentity small {
+  display: none;
+}
+.rankFace {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--paint) 58%, #121318),
+    #171921
+  );
+  width: clamp(35px, 2.7vw, 50px);
+  height: clamp(35px, 2.7vw, 50px);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rankFace .racePose {
+  width: 155%;
+  height: 100%;
+  max-width: none;
+  flex: none;
+  object-fit: cover;
+  object-position: 50% 2%;
+}
+.rankFace .portrait,
+.rankFace .silhouette {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.rankFace.teamFace {
+  background: #ffffff09;
+}
+.rankFace .constructorMark {
+  width: 74%;
+  height: 65%;
+  object-fit: contain;
+}
+.cupTeam {
+  color: #d7d8e1;
+  font-size: 0.95em;
+  gap: 8px;
+}
+.cupTeam i {
+  width: 3px;
+  height: 1em;
+  border-radius: 2px;
+  flex: none;
+}
+.cupScroll a:hover,
+.cupResults a:hover,
+.cupSource a:hover {
+  color: #ff8992;
+}
+.cupFoot,
+.cupSource,
+.cupScoring p,
+.cupResults .cupPanelHead span,
+.resultStatus {
+  font-size: clamp(12px, 0.94vw, 16px);
+  color: var(--silver);
+  margin: 18px 0 0;
+}
+.cupSource {
+  margin-block: 24px;
+}
+.cupSource a,
+.cupEmpty a {
+  gap: 6px;
+  color: white;
+}
+.roundMatrix :is(th, td) {
+  text-align: right;
+  min-width: 66px;
+}
+.roundMatrix :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  min-width: 200px;
+  z-index: 1;
+  text-align: left;
+  background: #191a21;
+  box-shadow: 6px 0 14px #08091035;
+}
+.roundMatrix th:first-child {
+  z-index: 3;
+  background: #212229;
+}
+/* Championship graph */
+.cupTrend .cupPanelHead {
+  margin: 20px 0 16px;
+}
+.cupTrend .cupPanelHead a {
+  display: grid;
+  width: 36px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.championship .cupTrend .select select {
+  height: 36px;
+  padding-inline: 10px 34px;
+  font-size: 13px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.cupTrend .select {
+  min-width: 0;
+}
+.cupTrend > svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.cupTrend text {
+  font:
+    500 13px Numbers,
+    sans-serif;
+  fill: #aeb4c4;
+}
+.cupLegend {
+  margin-top: 10px;
+}
+.cupLegend div {
+  border-top: 1px solid #fff1;
+  padding: 11px 0;
+  font-size: clamp(13px, 1.03vw, 19px);
+  font-weight: 640;
+}
+.cupLegend div:last-child {
+  padding-bottom: 0;
+}
+.cupLegend span {
+  gap: 10px;
+}
+.cupLegend i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.cupLegend small {
+  display: inline;
+  color: var(--silver);
+  font:
+    600 0.68em Manrope,
+    sans-serif;
+}
+.cupScoring ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0;
+  gap: 8px;
+  margin: 12px 0;
+}
+.cupScoring li {
+  text-align: center;
+  display: grid;
+  gap: 2px;
+  padding: 9px 1px;
+  border-radius: 7px;
+  background: #ffffff07;
+}
+.cupScoring li:first-child,
+.cupScoring h2 svg {
+  color: #ffda63;
+}
+.cupScoring li b {
+  font:
+    700 18px Numbers,
+    sans-serif;
+}
+.cupScoring small {
+  font-size: 11px;
+}
+.cupScoring p {
+  margin-top: 13px;
+  line-height: 1.5;
+}
+.cupEmpty {
+  text-align: center;
+  padding-block: 55px;
+}
+.cupEmpty > svg {
+  color: var(--bright);
+}
+.cupEmpty h2,
+.cupEmpty a {
+  justify-content: center;
+  margin: 20px auto 0;
+}
+.cupResults .cupPanelHead {
+  margin-bottom: 22px;
+}
+.cupResults .cupPanelHead span,
+.resultStatus {
+  margin: 0;
+}
+.cupResults article,
+.resultHeader {
+  display: grid;
+  grid-template-columns: 7% 27% 23% 21% 1fr 22px;
+  align-items: center;
+}
+.resultHeader {
+  margin-inline: calc(-1 * var(--pad));
+  padding: 14px var(--pad);
+}
+.cupResults article {
+  padding-block: 14px;
+  font-size: clamp(13px, 1vw, 19px);
+  font-weight: 560;
+  border-bottom: 1px solid #ffffff13;
+}
+.cupResults article > a {
+  padding-right: 10px;
+}
+.cupResults article > a:last-child {
+  color: #bbbec9;
+}
+.resultGP {
+  gap: 12px;
+  font-weight: 680;
+}
+.resultGP .flag {
+  width: 2em;
+  height: 1.33em;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.resultGP small {
+  display: block;
+  margin-top: 3px;
+}
+.resultStatus {
+  grid-column: span 2;
+}
+
+@media (max-width: 1100px) {
+  .cupGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cupGrid aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .cupScroll {
+    max-height: 660px;
+  }
+  .cupHero:before {
+    width: 60%;
+  }
+  .championship h1 {
+    font-size: 4.5vw;
+  }
+  .cupPlace {
+    font-size: 4cqw;
+  }
+  .cupTools button {
+    padding: 0 1em;
+    gap: 6px;
+  }
+  .cupName div {
+    font-size: 4.15cqw;
+  }
+  .cupStage {
+    height: 51cqw;
+  }
+  .cupStage > .racePose {
+    width: 59%;
+    right: -3%;
+  }
+}
+@media (max-width: 900px) {
+  .championship {
+    --space: 12px;
+    --pad: 16px;
+  }
+  .cupTools button svg {
+    display: none;
+  }
+  .cupCard {
+    border-radius: 12px;
+  }
+  .cupResults article,
+  .resultHeader {
+    grid-template-columns: 10% 34% 24% 1fr 18px;
+  }
+  .resultHeader span:last-child,
+  .cupResults .cupTeam {
+    display: none;
+  }
+  .cupResults .rankIdentity small {
+    display: block;
+  }
+  .resultStatus {
+    grid-column: span 1;
+  }
+  .cupTrend .select span {
+    display: flex;
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) {
+  .championship {
+    position: relative;
+    --pad: 14px;
+  }
+  .cupHero:before {
+    width: 76%;
+    background-position: 45% 20%;
+    mask-image: linear-gradient(90deg, transparent, #000 83%);
+  }
+  .cupHero .wrap {
+    padding-block: 69px 22px;
+  }
+  .cupEyebrow {
+    display: none;
+  }
+  .championship h1 {
+    font-size: clamp(25px, 7.7vw, 45px);
+    margin: 0 0 0.5em;
+    line-height: 1.01;
+  }
+  .championship h1 span {
+    display: block;
+  }
+  .cupFacts span {
+    font-size: clamp(11px, 2.92vw, 14px);
+    gap: 5px;
+  }
+  .cupFacts span + span {
+    padding-left: 0.8em;
+    margin-left: 0.8em;
+  }
+  .cupTools {
+    margin-top: 12px;
+  }
+  .cupTools .select {
+    position: absolute;
+    top: 18px;
+  }
+  .cupTools .select select {
+    height: 36px;
+    font-size: 13px;
+    padding: 0 31px 0 11px;
+    background: #141319bf;
+    border-radius: 8px;
+  }
+  .cupTools .select svg {
+    right: 9px;
+  }
+  .cupTools > div {
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 2px;
+    padding: 4px;
+  }
+  .cupTools button {
+    font-size: clamp(12px, 3.23vw, 15px);
+    flex: auto;
+    justify-content: center;
+    padding: 0 0.3em;
+    min-height: 38px;
+  }
+  .cupGrid aside {
+    grid-template-columns: 1fr;
+  }
+  .cupScroll {
+    max-height: 590px;
+  }
+  .cupScroll :is(th, td) {
+    padding: 12px 5px;
+  }
+  .cupScroll:not(.roundMatrix) :is(td, th):nth-child(3) {
+    display: none;
+  }
+  .rankIdentity small {
+    display: block;
+  }
+  .rankIdentity {
+    gap: 7px;
+    line-height: 1.35;
+  }
+  .rankFace {
+    width: 31px;
+    height: 31px;
+  }
+  .roundMatrix :is(td, th):first-child {
+    min-width: 145px;
+  }
+  .roundMatrix :is(td, th) {
+    min-width: 54px;
+  }
+  .championship h2 {
+    font-size: clamp(17px, 4.8vw, 21px);
+  }
+  .cupResults .cupPanelHead {
+    margin-bottom: 10px;
+  }
+  .cupResults .cupPanelHead span {
+    font-size: 11px;
+  }
+  .cupResults article {
+    grid-template-columns: 30px 1fr 20px;
+    row-gap: 7px;
+  }
+  .resultHeader {
+    display: none;
+  }
+  .cupResults article > b {
+    align-self: start;
+  }
+  .cupResults article > a:last-child {
+    grid-area: 1/3/4/4;
+    padding: 0;
+  }
+  .resultTrack,
+  .cupResults .rankIdentity,
+  .resultStatus {
+    grid-column: 2;
+  }
+  .resultTrack {
+    color: #c9cbd3;
+    padding-left: 38px;
+    font-size: 12px;
+  }
+  .cupResults .rankIdentity {
+    margin-top: 5px;
+  }
+  .cupResults .rankIdentity:after {
+    content: "Winner";
+    color: #ffda63;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .cupSource {
+    flex-wrap: wrap;
+  }
+  .cupPanel {
+    border-radius: 12px;
+  }
+  .podiumLine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+  .cupCard:first-child {
+    grid-column: 1/-1;
+  }
+  .cupPlace {
+    font-size: clamp(11px, 4cqw, 18px);
+  }
+  .cupStage {
+    height: 47cqw;
+  }
+  .cupStage > .racePose {
+    width: 54%;
+    right: 0;
+  }
+  .cupName div {
+    font-size: 3.8cqw;
+  }
+  .cupCard:not(:first-child) .cupStage {
+    height: 85cqw;
+  }
+  .cupCard:not(:first-child) .cupStage > .racePose {
+    width: 82%;
+    right: -8%;
+  }
+  .cupCard:not(:first-child) .cupStage > :is(.portrait, .silhouette) {
+    width: 78%;
+    height: 90%;
+  }
+  .cupCard:not(:first-child) .cupStage:after {
+    background: linear-gradient(
+      0deg,
+      #111218 0%,
+      #111218cb 23%,
+      transparent 62%
+    );
+  }
+  .cupCard:not(:first-child) .cupName {
+    max-width: 90%;
+    bottom: 6cqw;
+  }
+  .cupCard:not(:first-child) .cupName span {
+    font-size: clamp(12px, 6.7cqw, 16px);
+  }
+  .cupCard:not(:first-child) .cupName strong {
+    font-size: min(10.6cqw, calc(136cqw / var(--letters)));
+  }
+  .cupCard:not(:first-child) .cupName div {
+    font-size: clamp(11px, 6cqw, 15px);
+  }
+  .cupCard:not(:first-child) .cupDigit {
+    font-size: 49cqw;
+  }
+  .cupCard:not(:first-child) .cupPlace {
+    padding: 0.3em 0.5em;
+    font-size: clamp(10px, 6cqw, 15px);
+  }
+  .cupCard:not(:first-child) dl {
+    padding: 5cqw 0;
+  }
+  .cupCard:not(:first-child) dt {
+    font-size: clamp(9px, 4.8cqw, 12px);
+  }
+  .cupCard:not(:first-child) dd {
+    font-size: clamp(14px, 8.6cqw, 21px);
+  }
+  .factoryModel:not(:first-child) .cupName {
+    left: 5.4cqw;
+    top: auto;
+  }
+  .factoryModel:not(:first-child) .livery {
+    width: 104%;
+    left: -2%;
+    bottom: 27cqw;
+  }
+  .factoryModel:not(:first-child) .cupLogo img {
+    height: 13cqw;
+    max-width: 22cqw;
+  }
+}
+@media (max-width: 530px) {
+  .cupScroll:not(.roundMatrix) :is(td, th):nth-child(5) {
+    display: none;
+  }
+  .cupScroll :is(td, th) {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .cupScroll th {
+    letter-spacing: 0.035em;
+    font-size: 10px;
+  }
+  .cupHero:before {
+    width: 82%;
+    background-position: 20% 20%;
+    mask-image:
+      linear-gradient(90deg, transparent 15%, #0009 55%, black 86%),
+      linear-gradient(0deg, transparent, black 36%);
+    mask-composite: intersect;
+  }
+  .rankDownload {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .cupScroll :is(td, th):first-child {
+    padding-left: 10px;
+  }
+  .cupScroll :is(td, th):last-child {
+    padding-right: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .championship {
+    --space: 8px;
+    --pad: 11px;
+  }
+  .cupScroll .rankFace,
+  .rankDownload span {
+    display: none;
+  }
+  .cupCard:not(:first-child) dt {
+    font-size: 8.5px;
+  }
+  .cupName div {
+    font-size: 4.2cqw;
+  }
+}

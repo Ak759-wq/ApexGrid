@@ -436,88 +436,6 @@ td .name {
   border-radius: 50%;
   box-shadow: 0 0 0 1px #ffffff20;
 }
-.podiumLine {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
-  margin: 0 0 32px;
-}
-.podiumLine > a {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  gap: 9px;
-  border: 1px solid #ffffff24;
-  border-radius: 6px;
-  background:
-    radial-gradient(
-      ellipse at 100% 0%,
-      color-mix(in srgb, var(--team), #0e0e14 20%),
-      transparent 85%
-    ),
-    #13141a;
-  padding: clamp(20px, 2vw, 42px);
-  min-height: clamp(170px, 13.5vw, 260px);
-}
-.podiumLine .portrait {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: 53%;
-  object-fit: cover;
-  object-position: 50% 9%;
-  mask-image: linear-gradient(90deg, transparent, #000 53%);
-  z-index: -2;
-}
-.podiumLine > a:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #0c0d13bc, transparent 67%);
-  z-index: -1;
-}
-.podiumLine small {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  color: #fff;
-  font: 600 1.1rem Numbers;
-}
-.podiumLine i {
-  width: 4px;
-  height: 1em;
-  transform: skew(-18deg);
-  background: var(--team);
-}
-.podiumLine strong {
-  font-size: clamp(1.22rem, 1.68vw, 2.1rem);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  color: white;
-  text-shadow: 0 2px 8px #0008;
-}
-.podiumLine span {
-  color: #fff;
-  font: 550 1.25rem Numbers;
-}
-.podiumLine b {
-  font-size: 0.77rem;
-  letter-spacing: 0.09em;
-  color: #ccc;
-}
-.podiumLine > a:first-child span,
-.podiumLine > a:first-child b {
-  color: var(--bright);
-}
-.podiumLine > a:hover {
-  border-color: var(--team);
-  transform: translateY(-3px);
-}
 .page .rankgrid .championLead {
   border-top: 2px solid var(--bright);
 }
@@ -848,9 +766,6 @@ main[data-section="profile"] .page .panel .spread {
   .profileCopy h1 {
     font-size: 6.6vw;
   }
-  .podiumLine {
-    gap: 15px;
-  }
 }
 @media (max-width: 1000px) and (min-width: 926px) {
   .bar nav {
@@ -970,20 +885,6 @@ main[data-section="profile"] .page .panel .spread {
   .page .head.tech h1,
   main[data-section="drivers"] .page .head h1 {
     font-size: clamp(2.8rem, 5.55vw, 3.75rem);
-  }
-  .podiumLine {
-    gap: 12px;
-  }
-  .podiumLine > a {
-    padding: 16px;
-    min-height: 140px;
-  }
-  .podiumLine strong {
-    font-size: 1.24rem;
-  }
-  .podiumLine small,
-  .podiumLine span {
-    font-size: 1rem;
   }
   .titlePlaque {
     max-width: 27%;
@@ -1174,36 +1075,6 @@ main[data-section="profile"] .page .panel .spread {
   }
   .careerBand dt {
     color: #b4b4be;
-  }
-  .podiumLine {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .podiumLine > a {
-    min-height: 116px;
-    gap: 5px;
-    padding: 15px 20px;
-  }
-  .podiumLine .portrait {
-    width: 42%;
-    object-position: 50% 9%;
-  }
-  .podiumLine .cutout {
-    object-fit: contain;
-    object-position: bottom;
-    height: 97%;
-    top: auto;
-    bottom: 0;
-  }
-  .podiumLine strong {
-    font-size: 1.34rem;
-  }
-  .podiumLine span {
-    font-size: 1.04rem;
-  }
-  .podiumLine small {
-    font-size: 0.9rem;
   }
   main[data-section="telemetry"] .head.tech:before {
     opacity: 0.25;
